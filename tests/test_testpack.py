@@ -81,10 +81,11 @@ def evaluation() -> dict:
 
 
 def test_low_risk_cases_trigger_no_rule(evaluation) -> None:
+    # llm_review hits (penalty, compensation ...) only flag wording for the model.
     stray = [
-        (row["case_id"], row["actual_themes"])
+        (row["case_id"], row["rules_without_llm_review"])
         for row in evaluation["cases"]
-        if row["expected_risk_level"] == "低風險" and row["actual_themes"] != [NO_HIGH_RISK_THEME]
+        if row["expected_risk_level"] == "低風險" and row["rules_without_llm_review"]
     ]
     assert stray == []
 

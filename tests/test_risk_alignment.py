@@ -167,18 +167,57 @@ def test_llm_checklist_goes_to_the_prompt_and_dry_run_report(tmp_path) -> None:
     assert f"規則未判斷，請人工檢查：{context.llm_checklist[0]}" in report
 
 
-def test_penalty_clauses_are_high_risk_but_limits_on_them_are_not(tmp_path) -> None:
+def test_penalty_wordings_are_flagged_for_the_model_whatever_the_cap(tmp_path) -> None:
+    """User decision 2026-11-30: any penalty, compensation, forfeiture or late
+    interest wording is flagged, caps or not; the model judges it, and without a
+    model it counts as a risk. Only sentences saying no penalty is charged pass."""
     service = _service(tmp_path)
 
     def penalty(text: str) -> list[str]:
         context = service.build_context("買方與賣方約定價金。" + text, contract_type="sale")
-        return [f.clause_excerpt for f in context.risk_findings if f.rule_id == "shared_high_penalty"]
+        return [f.clause_excerpt for f in context.risk_findings
+                if f.rule_id == "shared_high_penalty" and f.llm_review]
 
-    assert penalty("違約金如顯失公平，雙方同意得由法院酌減。") == []
-    assert penalty("違約金不得超過契約總價百分之十。") == []
-    assert penalty("違約金如顯失公平得酌減。乙方遲延者每日按價金千分之一計付違約金。") == [
-        "乙方遲延者每日按價金千分之一計付違約金。"
-    ]
+    assert penalty("違約金不得超過契約總價百分之十。") == ["違約金不得超過契約總價百分之十。"]
+    assert penalty("乙方應給付不超過新臺幣伍拾萬元之懲罰性違約金。") != []
+    assert penalty("每逾一日之賠償金以遲延部分總金額千分之三累積計付，但最高不超過百分之二十。") != []
+    assert penalty("依當月承攬報酬百分之十至百分之四十計罰。") != []
+    assert penalty("買受人已繳價金全部沒收。") != []
+    assert penalty("逾期付款者，按年息百分之五計付遲延利息。") != []
+    assert penalty("乙方得隨時提前清償，甲方不收取違約金。") == []
+    assert penalty("屆期完成點交後，雙方互不負任何賠償責任。") == []
+
+    context = service.build_context(
+        "買方與賣方約定價金。乙方遲延者每日按價金千分之一計付違約金。", contract_type="sale"
+    )
+    # Counting the flagged hit, one high-risk rule makes it medium risk; without
+    # it the level is what the same contract gets with no penalty clause.
+    assert context.risk_level == "中風險"
+    assert context.risk_level_without_llm_review == service.build_context(
+        "買方與賣方約定價金。", contract_type="sale"
+    ).risk_level
+    report = service.generate_markdown_report(
+        "買方與賣方約定價金。乙方遲延者每日按價金千分之一計付違約金。", contract_type="sale"
+    )
+    # Without a model the hit is shown as a plain risk, with no hand-off wording.
+    assert "約定違約金、賠償、罰款、沒收或遲延利息（高風險）" in report
+    assert "需你判斷" not in report and "交給 LLM" not in report
+
+
+def test_llm_review_findings_are_marked_in_the_model_prompt(tmp_path) -> None:
+    from src.legal_contract_assistant.llm import REPORT_SYSTEM_PROMPT, _build_user_prompt
+
+    service = _service(tmp_path)
+    flagged = service.build_context(
+        "買方與賣方約定價金。乙方遲延者每日按價金千分之一計付違約金。", contract_type="sale"
+    )
+    prompt = _build_user_prompt(flagged)
+    assert "【需你判斷】約定違約金" in prompt
+    assert "低風險（已檢查）" in prompt
+    assert "【需你判斷】" in REPORT_SYSTEM_PROMPT
+
+    plain = service.build_context("買方與賣方約定價金。", contract_type="sale")
+    assert "低風險（已檢查）" not in _build_user_prompt(plain)
 
 
 def test_deposit_cap_reads_decimal_months(tmp_path) -> None:

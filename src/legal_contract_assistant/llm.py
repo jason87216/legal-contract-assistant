@@ -25,7 +25,7 @@ REPORT_SYSTEM_PROMPT = """\
 3. 不得憑空捏造法條、判決、主管機關函釋或引用來源。
 4. 資料庫未提供依據時，必須標示「需人工確認」。
 5. 必須引用使用到的法條或資料來源。
-6. 不得推翻結構化資料中已抽出的事實；若合約文字與結構化資料看似衝突，標示「需人工確認」。
+6. 不得推翻結構化資料中已抽出的事實；若合約文字與結構化資料看似衝突，標示「需人工確認」。規則風險中標為【需你判斷】的項目例外：由你依條款上下文判定「有風險」或「低風險」。
 7. 每個風險都要區分狀態：「合約已明確約定」、「合約未約定」或「需人工確認」。
 8. 法條只能使用輸入中的 related_articles；不得自由補充未提供的法條、判決或函釋。
 """
@@ -656,19 +656,32 @@ def _build_user_prompt(context: "ReviewContext") -> str:
     risk_themes = "\n".join(f"- {theme}" for theme in context.risk_themes)
     llm_checklist = "\n".join(f"- {item}" for item in getattr(context, "llm_checklist", ()))
     risk_findings = "\n".join(
-        f"- {finding.theme}（{finding.level}）\n"
+        f"- {'【需你判斷】' if getattr(finding, 'llm_review', False) else ''}{finding.theme}（{finding.level}）\n"
         f"  觸發條款：「{finding.clause_excerpt}」\n"
         f"  對應法條：{finding.citations}\n"
         + (f"  適用說明：{finding.basis_note}\n" if finding.basis_note else "")
         + f"  規則建議：{finding.suggestion}"
         for finding in getattr(context, "risk_findings", ())
     )
+    needs_judgment = any(
+        getattr(finding, "llm_review", False) for finding in getattr(context, "risk_findings", ())
+    )
+    judgment_rules = (
+        "- 標為【需你判斷】的風險，規則只認出用詞（例如違約金、賠償、沒收、遲延利息），"
+        "有沒有風險要由你依條款上下文判定：是否雙方對等、金額與實際損害是否相當、是否只是限制或排除這類責任。"
+        "每項都要引述觸發條款原句，判定「有風險」或「低風險」並說明理由；判定低風險的仍要列出，標示「低風險（已檢查）」。\n"
+        f"- 整體風險等級：下方的「{context.risk_level}」把【需你判斷】的項目都算成風險；"
+        f"若這些項目你全部判定為低風險，整體等級為「{getattr(context, 'risk_level_without_llm_review', '') or context.risk_level}」。"
+        "請依你的判定在兩者之間決定，並說明依據（高風險規則 3 條以上為高風險，1 到 2 條為中風險）。\n"
+        if needs_judgment
+        else ""
+    )
 
     return f"""請根據以下結構化資料產生 Markdown 合約審查報告。
 
 強制規則：
 - 不得推翻結構化資料中已抽出的事實；例如結構化資料或合約文字已列出期限時，不得改稱未定期限。
-- 每個風險都要標示狀態：「合約已明確約定」、「合約未約定」或「需人工確認」。
+{judgment_rules}- 每個風險都要標示狀態：「合約已明確約定」、「合約未約定」或「需人工確認」。
 - 法條只能使用下方 related_articles、candidate_articles 或工具查詢結果；不得自由補充未提供的法條、判決或函釋。
 - 若工具查詢仍未命中精確法條，只能寫「本地快取與工具查詢未命中精確法條，需人工補查」，不得宣稱沒有相關法條。
 - 每個命中的風險，引用法條以下方「風險與法條對應」中該風險自己的對應法條為主，不得把其他風險的法條配給它。

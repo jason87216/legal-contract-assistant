@@ -97,8 +97,9 @@ def test_classifier_recognizes_new_types(kind: str) -> None:
 def test_clean_contract_triggers_no_rule(service, kind: str) -> None:
     context = service.build_context(CLEAN[kind], contract_type=kind)
 
-    assert [f.rule_id for f in context.risk_findings] == []
-    assert context.risk_level == "低風險"
+    # llm_review hits only flag wording (e.g. late interest) for the model.
+    assert [f.rule_id for f in context.risk_findings if not f.llm_review] == []
+    assert context.risk_level_without_llm_review == "低風險"
     assert context.missing_items == ()
 
 

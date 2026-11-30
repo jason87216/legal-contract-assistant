@@ -6,10 +6,18 @@
 
 | 資料 | 位置 | 用途 | 能否用來調整規則 |
 | --- | --- | --- | --- |
-| 調整集 | `tw_contract_review_testpack_v1.zip`（90 筆）、`eval/generated_cases/`（Antigravity 產生 110 筆）、`eval/judgment_clauses.jsonl`（判決書引述的條款 30 條，2026-11-26 起）、`eval/contract_testset/`（題庫案例寫成的整份合約 31 份，2026-11-27 起） | 回歸測試：改規則後不能變差 | 可以；分數不代表準確率 |
+| 調整集 | `tw_contract_review_testpack_v1.zip`（90 筆）、`eval/generated_cases/`（Antigravity 產生 110 筆）、`eval/judgment_clauses.jsonl`（判決書引述的條款 30 條，2026-11-26 起）、`eval/contract_testset/`（題庫案例寫成的整份合約 31 份，2026-11-27 起）、`eval/judgment_heldout.jsonl`（判決條款 32 條，2026-11-30 起，見第 5b 步） | 回歸測試：改規則後不能變差 | 可以；分數不代表準確率 |
 | 範本集（待建） | 官方定型化契約範本 | 誤報：合法條款不應被判成風險 | 只能謹慎修誤報 |
 
-判決集、題庫合約集第一次評分時，規則都沒有依它們調整過，那次的分數記在第 5、6 步；之後依結果改了規則，所以改列調整集。不再另建未見過的測試集（使用者決定，2026-11-27），規則在沒看過的資料上的表現只看這兩次第一次評分。
+判決集、題庫合約集、第二批判決條款第一次評分時，規則都沒有依它們調整過，那次的分數記在第 5、5b、6 步；之後依結果改了規則或分工，所以都改列調整集。規則在沒看過的資料上的表現，只有這三次第一次評分。
+
+## 規則與 LLM 的分工（使用者決定，2026-11-30）
+
+- 違約金、賠償、罰款、計罰、沒收、遲延利息：規則只負責標出，不看有沒有上限、酌減等字眼；有沒有風險由 LLM 依上下文判斷，判定沒有風險時報告標「低風險（已檢查）」。這類規則在種子檔標 `"llm_review": true`（`shared_high_penalty`、`labor_high_resignation_penalty`、`sale_high_deposit_forfeited`、`lease_high_deposit_forfeit`）。
+- 沒有 LLM 時（noop），這些命中照規則列為風險，報告不提「交給 LLM」。
+- 其他規則照舊由規則判斷，包括利率、押金上限等有明確界線的規則（Codex 與 Antigravity 都指出這類規則仍有適用範圍與數值讀取的問題，見已知限制）。
+- 字面上看不出的風險（雙方代理、加班起算時點）加進 `llm_checklist_seed.json`。
+- 評測裡，`llm_review` 規則在正常條款或低風險案例上的命中不算誤報，另外列出數量（報告寫「標出交 LLM」）；測試包的風險等級落在「全部判低風險」與「全部算風險」之間就算對。沒有 LLM 時這些命中在產品上會顯示為風險，數量就是報告裡列的那個。
 
 ## 整份合約的風險等級
 
@@ -123,6 +131,27 @@ $key = $env:LCA_GEMINI_API_KEY
 - 部分條款是判決轉述的約定內容而非契約原文（`source_kind`），口語寫法較多。
 - 法院條文只列判決書明文引用的實體法條；判決沒引用時留空，不算進涵蓋率。
 
+### 5b. 規則：第二批判決條款 32 條
+
+```powershell
+.venv\Scripts\python.exe -m scripts.evaluate_judgments --heldout --clauses eval/judgment_heldout.jsonl --out reports/judgment_heldout.md
+```
+
+資料在 `eval/judgment_heldout.jsonl`：20 份 114 年度判決摘出的 32 條（租賃 7、勞動 3、承攬 9、買賣 7、借貸 2、委任 4），不與第 5 步重複，不含當事人姓名。原本要當未見過的測試集：標註由 Claude Code 擬、使用者審核確認後才第一次跑規則；預期規則也在跑規則前，由 Claude Code 依規則主題指定（使用者沒有逐條審）。
+
+| 指標 | 第一次評分（2026-11-30） | 改標註與分工後 |
+| --- | --- | --- |
+| 風險條款被抓到 | 10/19 | 10/16 |
+| 正常條款誤報 | 1/12 | 0/12（另 3 條標出交 LLM） |
+| 不計分 | 1 條 | 4 條 |
+
+第一次評分後的修改：
+- 標註：H-work-7 改為正常（違約金設有上限，原擬標錯）；H-sale-2、H-work-8、H-lease-4 改為交 LLM、不計入規則分數。只回頭檢查了漏抓與誤報的條款，所以改標只會讓分數變好。
+- 分工：違約金類改由 LLM 判斷（見「規則與 LLM 的分工」）。
+- 因此只有第一次評分算規則在沒看過的資料上的表現。
+
+剩下的漏抓：H-lease-7、H-labor-2、H-labor-3、H-mandate-1 有對應規則但沒觸發；H-work-6（承攬契約的競業限制）、H-mandate-2（雙方代理）沒有對應規則。沒有依這些漏抓改規則。
+
 ### 6. 規則：題庫合約 31 份
 
 ```powershell
@@ -227,7 +256,7 @@ $key = $env:LCA_GEMINI_API_KEY
 
 把以下檔案帶回（或推上 GitHub）即可分析：
 
-- `reports/evaluation.md`、`reports/generated_cases.md`、`reports/judgment_clauses.md`、`reports/contract_testset.md`、`reports/retrieval_evaluation.md`
+- `reports/evaluation.md`、`reports/generated_cases.md`、`reports/judgment_clauses.md`、`reports/judgment_heldout.md`、`reports/contract_testset.md`、`reports/retrieval_evaluation.md`
 - `reports/llm_eval/<結果資料夾>/` 整個資料夾（含 `raw/`，可重新計分）
 
 ## 尚未完成
@@ -237,7 +266,11 @@ $key = $env:LCA_GEMINI_API_KEY
 | 範本集：官方範本轉文字，跑規則看誤報 | 待建 |
 | 判決集：6 類合約各 5 條短條款 | 已審核，依審核調整規則後改列調整集 |
 | 判決集計分 | 已完成（`scripts/evaluate_judgments.py`） |
-| 題庫合約集：考題種子寫成整份合約 31 份 | 已計分，依結果調整規則後改列調整集（`scripts/evaluate_contracts.py`） || LLM 第二階段：評審模型、檢查清單判斷、規則外的風險 | 待做；評審需先與人工判斷校準 |
+| 題庫合約集：考題種子寫成整份合約 31 份 | 已計分，依結果調整規則後改列調整集（`scripts/evaluate_contracts.py`） |
+| 第二批判決條款 32 條 | 已計分；改標註與分工後改列調整集 |
+| 違約金類改由 LLM 判斷 | 規則、提示詞、評測已改；LLM 實際判斷還沒跑過（要 Gemini key） |
+| 系統層評測：判決條款 62 條經規則加 LLM，計最後呈現的判斷 | 待寫；要量 LLM 否決的真／假風險，並用有無規則標記的配對比較量錨定 |
+| LLM 第二階段：評審模型、檢查清單判斷、規則外的風險 | 待做；評審需先與人工判斷校準 |
 
 ## 已知限制
 
@@ -245,3 +278,6 @@ $key = $env:LCA_GEMINI_API_KEY
 - 「規則風險有寫進報告」是字面近似判斷，可能低估換句話說的報告。
 - 引用法條擷取以「法規名稱＋第 N 條」為準；沒寫法規名稱的條號（例如合約第五條）不計。
 - LLM 結果會隨模型版本與溫度變動，記錄時要寫明模型名稱與日期。
+- 明確界線類規則仍有讀取問題（2026-11-30 Codex 指出、Claude Code 驗證）：「年利率 16.5%」「押金 2.5 個月」不觸發，「不得收取押金三個月租金」會觸發；押金上限只適用住宅租賃、競業規定只適用勞工（Antigravity 指出）。使用者決定這類規則維持由規則判斷，尚未修。
+- 單條評測與整份合約不同：規則的 `requires` 看整段輸入，例如 H-labor-2 單條寫「員工」，加班規則要求的「勞工」等字樣不在同一段，單條時不觸發。
+- 標註口徑：違約金類條款的「風險／正常」標註保留給 LLM 評測當答案，規則層只看有沒有標出。

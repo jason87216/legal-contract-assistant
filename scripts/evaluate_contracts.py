@@ -50,6 +50,7 @@ def score_contract(row: dict[str, Any], text: str, rules) -> dict[str, Any]:
     spans = [(text.find(c["text"]), text.find(c["text"]) + len(c["text"])) for c in row["planted"]]
     flagged: list[set[str]] = [set() for _ in spans]
     unlabeled, missing = [], []
+    llm_review = {rule.rule_id for rule in rules if rule.llm_review}
     for rule in rules_for_contract_type(rules, row["contract_type"]):
         if rule.search(text) is None:
             continue
@@ -64,15 +65,26 @@ def score_contract(row: dict[str, Any], text: str, rules) -> dict[str, Any]:
             for k in hit:
                 flagged[k].add(rule.rule_id)
             if not hit:
-                unlabeled.append({"rule": rule.rule_id, "excerpt": text[max(0, s - 15):e + 15].replace("\n", " ")})
+                unlabeled.append({"rule": rule.rule_id, "excerpt": text[max(0, s - 15):e + 15].replace("\n", " "),
+                                  "llm_review": rule.rule_id in llm_review})
     level, _ = estimate_risk_level(text, row["contract_type"], detect_missing_items(text, row["contract_type"]))
     clauses = [
         {"seed": c["seed"], "label": c["label"], "text": c["text"], "fired": sorted(f),
-         "outcome": ("caught" if f else "missed") if c["label"] == "risk" else ("false_alarm" if f else "clean")}
+         "outcome": _outcome(c["label"], f, llm_review)}
         for c, f in zip(row["planted"], flagged)
     ]
     return {"id": row["id"], "kind": row["kind"], "contract_type": row["contract_type"], "level": level,
             "clauses": clauses, "unlabeled": unlabeled, "missing": missing}
+
+
+def _outcome(label: str, fired: set[str], llm_review: set[str]) -> str:
+    """llm_review rules only flag wording for the model: a normal clause flagged
+    by them alone is "llm_review", not a false alarm."""
+    if label == "risk":
+        return "caught" if fired else "missed"
+    if not fired:
+        return "clean"
+    return "llm_review" if fired <= llm_review else "false_alarm"
 
 
 def evaluate_contracts(set_dir: Path = SET_DIR) -> dict[str, Any]:
@@ -86,7 +98,9 @@ def evaluate_contracts(set_dir: Path = SET_DIR) -> dict[str, Any]:
                 tally[(group, c["label"])][0] += c["outcome"] in ("caught", "false_alarm")
                 tally[(group, c["label"])][1] += 1
     return {"rows": rows, "tally": dict(tally),
-            "unlabeled_hits": sum(len(r["unlabeled"]) for r in rows)}
+            "unlabeled_hits": sum(1 for r in rows for u in r["unlabeled"] if not u["llm_review"]),
+            "unlabeled_llm_review": sum(1 for r in rows for u in r["unlabeled"] if u["llm_review"]),
+            "normal_llm_review": sum(1 for r in rows for c in r["clauses"] if c["outcome"] == "llm_review")}
 
 
 def _cell(tally, key) -> str:
@@ -102,12 +116,14 @@ def to_markdown(result: dict[str, Any]) -> str:
            "| 分組 | 風險條款被抓到 | 正常條款誤報 |", "| --- | --- | --- |"]
     out += [f"| {g} | {_cell(tally, (g, 'risk'))} | {_cell(tally, (g, 'normal'))} |" for g in groups]
     out += ["", f"未標註文字中的規則觸發（視為誤報）：{result['unlabeled_hits']} 處"]
+    out += ["", "違約金、賠償、沒收、遲延利息等規則（llm_review）只負責標出、由 LLM 判斷，不算誤報；沒有 LLM 時照規則列為風險。"
+            f"被它們標出的：正常條款 {result.get('normal_llm_review', 0)} 條、未標註文字 {result.get('unlabeled_llm_review', 0)} 處。"]
     problems = [(r["id"], c) for r in result["rows"] for c in r["clauses"] if c["outcome"] in ("missed", "false_alarm")]
     if problems:
         out += ["", "## 漏抓與誤報", ""]
         out += [f"- **{i}**（{c['seed']}）{'漏抓' if c['outcome'] == 'missed' else '誤報 ' + '、'.join(c['fired'])}：{c['text']}"
                 for i, c in problems]
-    extra = [(r["id"], u) for r in result["rows"] for u in r["unlabeled"]]
+    extra = [(r["id"], u) for r in result["rows"] for u in r["unlabeled"] if not u["llm_review"]]
     if extra:
         out += ["", "## 未標註文字的觸發", ""] + [f"- {i}：{u['rule']}：…{u['excerpt']}…" for i, u in extra]
     out += ["", "## 整份合約的等級（沒有標註預期等級，只列出）", "",

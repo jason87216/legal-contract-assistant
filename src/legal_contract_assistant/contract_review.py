@@ -139,6 +139,8 @@ class RiskFinding:
     articles: tuple[StatuteArticle, ...]
     suggestion: str
     basis_note: str = ""
+    # The model decides whether this is a risk (see ReviewRule.llm_review).
+    llm_review: bool = False
 
     @property
     def citations(self) -> str:
@@ -167,6 +169,9 @@ class ReviewContext:
     risk_findings: tuple[RiskFinding, ...] = ()
     # Items the rules cannot judge from wording; the model checks them.
     llm_checklist: tuple[str, ...] = ()
+    # risk_level counts every rule hit. This is the level when the model judges
+    # every llm_review finding to be low risk; the model's answer lies between.
+    risk_level_without_llm_review: str = ""
 
     @property
     def contract_type_label(self) -> str:
@@ -217,6 +222,12 @@ class ContractReviewService:
         risk_level, risk_reasons = estimate_risk_level(
             normalized, detected_type, missing_items, review_rules
         )
+        level_without_llm_review, _ = estimate_risk_level(
+            normalized,
+            detected_type,
+            missing_items,
+            [rule for rule in review_rules if not rule.llm_review],
+        )
         risk_themes = detect_risk_themes(normalized, review_rules, detected_type)
         risk_findings = detect_risk_findings(
             normalized, review_rules, self.statute_lookup, detected_type
@@ -250,6 +261,7 @@ class ContractReviewService:
             review_perspective=review_perspective,
             risk_findings=tuple(risk_findings),
             llm_checklist=load_llm_checklist(detected_type),
+            risk_level_without_llm_review=level_without_llm_review,
         )
 
     def generate_markdown_report(
@@ -385,6 +397,7 @@ def detect_risk_findings(
                 articles=tuple(articles),
                 suggestion=rule.suggestion,
                 basis_note=rule.basis_note,
+                llm_review=rule.llm_review,
             )
         )
     return findings

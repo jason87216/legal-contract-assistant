@@ -25,6 +25,9 @@ class ReviewRule:
     # Evaluate the rule only when the contract also contains this pattern
     # (e.g. a deposit rule only for contracts that mention a deposit).
     requires: str = ""
+    # The wording is flagged but whether it is a risk depends on context: the
+    # model decides; without a model the hit counts as a risk like any other.
+    llm_review: bool = False
 
     @property
     def contract_type(self) -> str:
@@ -62,6 +65,7 @@ def load_seed_review_rules() -> list[ReviewRule]:
             basis_note=item.get("basis_note", ""),
             kind=item.get("kind", "match"),
             requires=item.get("requires", ""),
+            llm_review=bool(item.get("llm_review", False)),
         )
         for item in raw_rules
     ]
