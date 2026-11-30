@@ -290,10 +290,10 @@ def load_selected_cases(path: Path = CASES_FILE) -> list[dict[str, Any]]:
 
 
 def _baseline_report(model: str, api_key: str, contract: str, temperature: float) -> str:
-    url = f"{GEMINI_URL}/models/{quote(model, safe='')}:generateContent?key={quote(api_key, safe='')}"
+    url = f"{GEMINI_URL}/models/{quote(model, safe='')}:generateContent"
     payload = llm._post_json(
         url,
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         body={
             "systemInstruction": {"parts": [{"text": BASELINE_SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": BASELINE_TASK.format(contract=contract)}]}],

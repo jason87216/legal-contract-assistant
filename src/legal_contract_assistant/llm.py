@@ -512,7 +512,7 @@ class GeminiLLMProvider:
             or "https://generativelanguage.googleapis.com/v1beta"
         ).rstrip("/")
         model = quote(self.model_config.model, safe="")
-        url = f"{base_url}/models/{model}:generateContent?key={quote(self.api_key, safe='')}"
+        url = f"{base_url}/models/{model}:generateContent"
         body = {
             "systemInstruction": {
                 "parts": [{"text": context.prompt}],
@@ -530,7 +530,7 @@ class GeminiLLMProvider:
         }
         payload = _post_json(
             url,
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key},
             body=body,
         )
         candidates = payload.get("candidates", [])
@@ -559,8 +559,8 @@ class GeminiLLMProvider:
             or "https://generativelanguage.googleapis.com/v1beta"
         ).rstrip("/")
         model = quote(self.model_config.model, safe="")
-        url = f"{base_url}/models/{model}:generateContent?key={quote(self.api_key, safe='')}"
-        headers = {"Content-Type": "application/json"}
+        url = f"{base_url}/models/{model}:generateContent"
+        headers = {"Content-Type": "application/json", "x-goog-api-key": self.api_key}
         contents: list[dict[str, Any]] = [
             {
                 "role": "user",
@@ -889,7 +889,8 @@ def _post_json(url: str, headers: dict[str, str], body: dict) -> dict:
         with urlopen(request, timeout=120) as response:
             return json.loads(response.read().decode("utf-8"))
     except URLError as exc:
-        raise RuntimeError(f"Model API is unavailable at {url}.") from exc
+        # Drop the query string so a credential passed there never reaches logs.
+        raise RuntimeError(f"Model API is unavailable at {url.split('?', 1)[0]}.") from exc
 
 
 def _generation_warning(

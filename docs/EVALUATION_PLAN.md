@@ -48,7 +48,7 @@ LCA_GEMINI_API_KEY=你的key
 
 ```powershell
 $key = $env:LCA_GEMINI_API_KEY
-(Invoke-RestMethod "https://generativelanguage.googleapis.com/v1beta/models?key=$key").models.name
+(Invoke-RestMethod "https://generativelanguage.googleapis.com/v1beta/models" -Headers @{ "x-goog-api-key" = $key }).models.name
 ```
 
 ## 要執行的測試（依序）
