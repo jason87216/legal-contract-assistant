@@ -97,7 +97,7 @@ def test_oversized_upload_rejected() -> None:
     ("contract.txt", "出租人與承租人約定租期。".encode(), "text/plain"),
     ("contract.docx", _docx_bytes("出租人與承租人約定租期。"), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
     ("contract.pdf", _pdf_bytes("Lease agreement"), "application/pdf"),
-])
+], ids=["txt", "docx", "pdf"])
 def test_upload_formats_reach_review_endpoint(tmp_path, filename: str, payload: bytes, content_type: str) -> None:
     client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path))
     response = client.post("/api/review",
