@@ -1,0 +1,10 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "nvidia",
+  "runs": 1,
+  "temperature": 0.2,
+  "cases": [
+    "sale_01"
+  ],
+  "started": "2026-12-01T02:04:53"
+}

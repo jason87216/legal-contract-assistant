@@ -1,0 +1,50 @@
+{
+  "note": "Only checks literal metadata occurrence and surrounding text; does not change inputs or score correctness.",
+  "occurrences": [
+    {
+      "case_id": "sale_01",
+      "in_contract_text": true,
+      "context": "aw.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=358\n\nextracted_keywords:\ncase_id, sale_01, contract_type, 買賣, expected_risk_level, scenario, expected_risk_themes, note, 交付, 價金, 付款, 驗收, 檢查, 書面通知, 瑕疵, 保固, 維修, 解除\n\n---\ncase_id: sale_01\ncontract_type: 買賣\nexpected_risk_level: 低風險\nscen"
+    },
+    {
+      "case_id": "sale_11",
+      "in_contract_text": true,
+      "context": "aw.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=362\n\nextracted_keywords:\ncase_id, sale_11, contract_type, 買賣, expected_risk_level, scenario, 交付, expected_risk_themes, 期限, note, 價金, 付款, 驗收, 檢查, 書面通知, 瑕疵, 保固, 維修\n\n---\ncase_id: sale_11\ncontract_type: 買賣\nexpected_risk_level: 中風險\nscen"
+    },
+    {
+      "case_id": "sale_21",
+      "in_contract_text": true,
+      "context": "aw.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=362\n\nextracted_keywords:\ncase_id, sale_21, contract_type, 買賣, expected_risk_level, scenario, expected_risk_themes, 瑕疵, note, 退換, 交付, 價金, 付款, 驗收, 檢查, 書面通知, 保固, 維修\n\n---\ncase_id: sale_21\ncontract_type: 買賣\nexpected_risk_level: 高風險\nscen"
+    },
+    {
+      "case_id": "lease_01",
+      "in_contract_text": true,
+      "context": "w.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=440\n\nextracted_keywords:\ncase_id, lease_01, contract_type, 租賃, expected_risk_level, scenario, expected_risk_themes, note, 出租人, 承租人, 房屋, 設備清單, 點交, 租期, 續租, 租金, 押金, 付款\n\n---\ncase_id: lease_01\ncontract_type: 租賃\nexpected_risk_level: 低風險\ns"
+    },
+    {
+      "case_id": "lease_11",
+      "in_contract_text": true,
+      "context": "w.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=455\n\nextracted_keywords:\ncase_id, lease_11, contract_type, 租賃, expected_risk_level, scenario, 押金, 返還, expected_risk_themes, note, 出租人, 承租人, 房屋, 設備清單, 點交, 租期, 續租, 租金\n\n---\ncase_id: lease_11\ncontract_type: 租賃\nexpected_risk_level: 中風險\ns"
+    },
+    {
+      "case_id": "lease_21",
+      "in_contract_text": true,
+      "context": "w.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=440\n\nextracted_keywords:\ncase_id, lease_21, contract_type, 租賃, expected_risk_level, scenario, 押金, expected_risk_themes, note, 出租人, 承租人, 房屋, 設備清單, 點交, 租期, 續租, 租金, 付款\n\n---\ncase_id: lease_21\ncontract_type: 租賃\nexpected_risk_level: 高風險\ns"
+    },
+    {
+      "case_id": "labor_01",
+      "in_contract_text": true,
+      "context": "://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=30\n\nextracted_keywords:\ncase_id, labor_01, contract_type, expected_risk_level, scenario, expected_risk_themes, note, 雇主, 勞工, 職務, 定期契約, 不定期契約, 工作地點, 工資, 獎金, 薪資, 工時, 休假\n\n---\ncase_id: labor_01\ncontract_type: 勞動\nexpected_risk_level"
+    },
+    {
+      "case_id": "labor_11",
+      "in_contract_text": true,
+      "context": "://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=30\n\nextracted_keywords:\ncase_id, labor_11, contract_type, expected_risk_level, scenario, expected_risk_themes, note, 雇主, 勞工, 職務, 定期契約, 不定期契約, 工作地點, 工資, 獎金, 薪資, 工時, 休假\n\n---\ncase_id: labor_11\ncontract_type: 勞動\nexpected_risk_level"
+    },
+    {
+      "case_id": "labor_21",
+      "in_contract_text": true,
+      "context": "s://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=5\n\nextracted_keywords:\ncase_id, labor_21, contract_type, expected_risk_level, scenario, 薪資, 加班費, 加班, expected_risk_themes, note, 工時, 工資, 雇主, 勞工, 職務, 定期契約, 不定期契約, 工作地點\n\n---\ncase_id: labor_21\ncontract_type: 勞動\nexpected_risk_leve"
+    }
+  ]
+}

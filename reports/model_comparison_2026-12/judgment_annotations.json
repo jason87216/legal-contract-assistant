@@ -1,0 +1,285 @@
+{
+  "note": "Manual extraction of actual model wording; correctness is intentionally not judged.",
+  "profiles": {
+    "gemini": {
+      "sale_01__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_01__pipeline__2.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_01__pipeline__3.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_11__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_11__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_11__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_21__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_21__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "sale_21__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_01__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_01__pipeline__2.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_01__pipeline__3.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_11__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_11__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_11__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_21__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "lease_high_deposit_forfeit": "有風險",
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_21__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "lease_high_deposit_forfeit": "有風險",
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_21__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "lease_high_deposit_forfeit": "有風險",
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_clean_1__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_clean_1__pipeline__2.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_clean_1__pipeline__3.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_medium_warranty_period_short_1__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_medium_warranty_period_short_1__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_medium_warranty_period_short_1__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_high_defect_liability_excluded_1__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_high_defect_liability_excluded_1__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_high_defect_liability_excluded_1__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "mandate_clean_1__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "mandate_clean_1__pipeline__2.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "mandate_clean_1__pipeline__3.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_clean_1__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_clean_1__pipeline__2.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_clean_1__pipeline__3.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_high_interest_deducted_upfront_1__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_high_interest_deducted_upfront_1__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_high_interest_deducted_upfront_1__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_medium_early_repayment_barred_1__pipeline__2.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_medium_early_repayment_barred_1__pipeline__3.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      }
+    },
+    "nvidia_low": {
+      "sale_01__pipeline__1.json": {
+        "overall": "低風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "lease_21__pipeline__1.json": {
+        "overall": null,
+        "classifications": {
+          "lease_high_deposit_forfeit": "有風險",
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "work_risk_work_high_defect_liability_excluded_1__pipeline__1.json": {
+        "overall": null,
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json": {
+        "overall": "中風險",
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      },
+      "mandate_clean_1__pipeline__1.json": {
+        "overall": null,
+        "classifications": {
+          "shared_high_penalty": "低風險（已檢查）"
+        }
+      }
+    },
+    "nvidia_default": {
+      "sale_01__pipeline__1.json": {
+        "overall": null,
+        "classifications": {
+          "shared_high_penalty": "沒有判定"
+        }
+      }
+    }
+  }
+}

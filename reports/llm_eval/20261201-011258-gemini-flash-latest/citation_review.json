@@ -1,0 +1,8 @@
+{
+  "source": "raw/work_risk_work_medium_warranty_period_short_1__pipeline__1.json",
+  "original_score_flag": {"law_name": "民法", "article_no": "498-1", "matched_text": "第498條之一"},
+  "original_sentence": "合約第四條約定瑕疵擔保及保固期間僅為三個月，且約定期滿免除責任，短於民法第498條之一年法定發見期間，違反民法第501條不得減短之強制規定，易生無效或爭議。",
+  "finding": "解析器將一年期間描述中的『之一』讀成增訂條號。原段落後續相關法條清單列的是民法第498條、第499條、第501條。此處是引用解析誤報，不能直接當作模型編造498-1條的證據。",
+  "score_files_changed": false,
+  "legal_correctness_assessed": false
+}

@@ -1,0 +1,60 @@
+{
+  "folder": "D:\\ai_class\\projects\\legal-contract-assistant\\reports\\model_comparison_2026-12\\20261201-020947-nvidia-z-ai_glm-5.3-flash",
+  "arms": {
+    "baseline": {
+      "reports": 6,
+      "errors": 0,
+      "citations": {
+        "provided": 0,
+        "exists_not_provided": 61,
+        "nonexistent": 0,
+        "unknown_law": 2
+      },
+      "findings": 10,
+      "findings_covered": 9,
+      "tool_calls": 0,
+      "requests": 6,
+      "prompt_tokens": 3938,
+      "output_tokens": 10897,
+      "seconds": 405.4599999999999,
+      "nonexistent_examples": [],
+      "citation_total": 63,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": null,
+      "unknown_law_rate": 0.0317,
+      "finding_coverage": 0.9,
+      "tokens_per_report": 2472.5,
+      "seconds_per_report": 67.5767
+    },
+    "pipeline": {
+      "reports": 6,
+      "errors": 0,
+      "citations": {
+        "provided": 69,
+        "exists_not_provided": 13,
+        "nonexistent": 0,
+        "unknown_law": 0
+      },
+      "findings": 10,
+      "findings_covered": 10,
+      "tool_calls": 7,
+      "requests": 7,
+      "prompt_tokens": 64995,
+      "output_tokens": 18539,
+      "seconds": 494.64,
+      "nonexistent_examples": [],
+      "citation_total": 82,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": 0.1585,
+      "unknown_law_rate": 0.0,
+      "finding_coverage": 1.0,
+      "tokens_per_report": 13922.3333,
+      "seconds_per_report": 82.44
+    }
+  },
+  "stability": {
+    "cases": 0,
+    "citation_jaccard": null,
+    "covered_risk_jaccard": null
+  }
+}

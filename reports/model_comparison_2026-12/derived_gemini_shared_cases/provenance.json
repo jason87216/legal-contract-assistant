@@ -1,0 +1,38 @@
+{
+  "kind": "derived subset, not a new model run",
+  "source_files": [
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\labor_11__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\labor_11__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\labor_11__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\labor_11__pipeline__3.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\lease_21__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\lease_21__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\lease_21__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\lease_21__pipeline__3.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\loan_risk_loan_medium_early_repayment_barred_1__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\loan_risk_loan_medium_early_repayment_barred_1__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\loan_risk_loan_medium_early_repayment_barred_1__pipeline__3.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\mandate_clean_1__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\mandate_clean_1__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\mandate_clean_1__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\mandate_clean_1__pipeline__3.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\sale_01__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\sale_01__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\sale_01__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\sale_01__pipeline__3.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\work_risk_work_high_defect_liability_excluded_1__baseline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\work_risk_work_high_defect_liability_excluded_1__pipeline__1.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\work_risk_work_high_defect_liability_excluded_1__pipeline__2.json",
+    "20261201-020455-gemini-gemini-3.8-flash\\raw\\work_risk_work_high_defect_liability_excluded_1__pipeline__3.json"
+  ],
+  "cases": [
+    "sale_01",
+    "lease_21",
+    "labor_11",
+    "work_risk_work_high_defect_liability_excluded_1",
+    "mandate_clean_1",
+    "loan_risk_loan_medium_early_repayment_barred_1"
+  ],
+  "pipeline_runs_per_case": 3
+}
