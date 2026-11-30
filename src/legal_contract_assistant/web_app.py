@@ -20,6 +20,7 @@ from .llm import (
     NoopLLMProvider,
     OpenAICompatibleLLMProvider,
 )
+from .statute_retrievers import make_statute_retriever
 from .statute_tools import StatuteRetrievalTool
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -144,6 +145,7 @@ def create_app(
         base_url: Annotated[str, Form()] = "",
         long_contract: Annotated[bool, Form()] = False,
         review_perspective: Annotated[str, Form()] = "neutral",
+        retrieval_mode: Annotated[str, Form()] = "standard",
         use_llm: Annotated[bool, Form()] = False,
         file: UploadFile | None = File(default=None),
     ) -> dict[str, Any]:
@@ -169,11 +171,22 @@ def create_app(
 
         service = ContractReviewService()
         service.initialize()
-        context = service.build_context(
-            contract_text,
-            contract_type=selected_contract_type,
-            review_perspective=review_perspective,
+        try:
+            statute_retriever = make_statute_retriever(retrieval_mode, service.statute_lookup)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Unsupported retrieval mode") from exc
+        service = ContractReviewService(
+            statute_lookup=service.statute_lookup,
+            statute_retriever=statute_retriever,
         )
+        try:
+            context = service.build_context(
+                contract_text,
+                contract_type=selected_contract_type,
+                review_perspective=review_perspective,
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
         statute_tools = StatuteRetrievalTool(service.statute_lookup)
 
         model_config = _model_config_for_request(
@@ -214,6 +227,7 @@ def create_app(
                 "provider": model_config.provider,
                 "model": model_config.model,
                 "used_llm": used_llm,
+                "retrieval_mode": retrieval_mode,
                 "long_contract": long_contract,
                 "max_output_tokens": model_config.max_output_tokens,
                 "stop_reason": stop_reason,

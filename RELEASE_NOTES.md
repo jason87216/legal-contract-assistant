@@ -1,6 +1,8 @@
 # Release Notes
+中文備註：Release 筆記
 
 ## Legal Contract Assistant GUI MVP
+中文備註：Legal 合約 Assistant 圖形介面 MVP
 
 這是台灣合約審查 Agent 的本機 GUI 技術預覽版。使用者解壓 zip 後，可用 PowerShell 啟動本機網頁介面，選擇合約模式、貼上或上傳 `.txt` 合約，並產生 Markdown 審查報告。
 

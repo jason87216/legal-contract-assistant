@@ -12,7 +12,7 @@ from .review_rules import risk_level_patterns
 from .review_rules import risk_theme_citations
 from .review_rules import risk_theme_patterns
 from .statute_lookup import StatuteLookupService
-from .statute_tools import StatuteRetrievalTool
+from .statute_retrievers import CacheStatuteRetriever, StatuteRetriever
 from .statutes import StatuteArticle
 
 if TYPE_CHECKING:
@@ -113,6 +113,7 @@ class ReviewContext:
 @dataclass(frozen=True)
 class ContractReviewService:
     statute_lookup: StatuteLookupService = field(default_factory=StatuteLookupService)
+    statute_retriever: StatuteRetriever | None = None
 
     def initialize(self) -> None:
         self.statute_lookup.initialize()
@@ -128,8 +129,8 @@ class ContractReviewService:
         confidence = "high" if contract_type else "low"
         focus_topics = detect_focus_topics(normalized)
         missing_items = detect_missing_items(normalized, detected_type)
-        retrieval_tool = StatuteRetrievalTool(self.statute_lookup)
-        candidate_result = retrieval_tool.retrieve_candidate_articles(
+        retriever = self.statute_retriever or CacheStatuteRetriever(self.statute_lookup)
+        candidate_result = retriever.retrieve_candidate_articles(
             normalized,
             contract_mode=None if detected_type == "unknown" else detected_type,
             limit=12,

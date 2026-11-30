@@ -14,3 +14,5 @@ build/
 .cache/
 _trash/
 使用說明.md
+demo_data/rag_demo.db
+demo_data/rag_sources/statutes/*.md

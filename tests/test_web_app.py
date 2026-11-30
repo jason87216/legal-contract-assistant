@@ -102,6 +102,76 @@ def test_review_endpoint_auto_does_not_classify_contract_type(tmp_path) -> None:
     body = response.json()
     assert body["contract_type"] == "unknown"
     assert body["generation"]["tool_call_count"] == 0
+    assert body["generation"]["retrieval_mode"] == "standard"
+
+
+def test_review_endpoint_rejects_unsupported_retrieval_mode(tmp_path) -> None:
+    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path))
+
+    response = client.post(
+        "/api/review",
+        data={
+            "text": "tenant rent repair maintenance",
+            "contract_type": "auto",
+            "retrieval_mode": "unknown_mode",
+            "provider": "noop",
+            "use_llm": "false",
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Unsupported retrieval mode"
+
+
+def test_review_endpoint_uses_requested_retrieval_mode(tmp_path, monkeypatch) -> None:
+    captured = {}
+
+    class FakeRetriever:
+        def retrieve_candidate_articles(self, contract_text, contract_mode=None, limit=12):  # noqa: ANN001
+            captured["contract_text"] = contract_text
+            captured["contract_mode"] = contract_mode
+            captured["limit"] = limit
+            return {
+                "contract_mode": contract_mode or "unknown",
+                "keywords": ["修繕"],
+                "articles": [
+                    {
+                        "law_name": "民法",
+                        "article_no": "1",
+                        "score": 0.9,
+                        "match_reason": "fake_rag",
+                    }
+                ],
+            }
+
+    def fake_make_statute_retriever(retrieval_mode, lookup_service):  # noqa: ANN001
+        captured["retrieval_mode"] = retrieval_mode
+        captured["lookup_service"] = lookup_service
+        return FakeRetriever()
+
+    monkeypatch.setattr(
+        "src.legal_contract_assistant.web_app.make_statute_retriever",
+        fake_make_statute_retriever,
+    )
+    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path))
+
+    response = client.post(
+        "/api/review",
+        data={
+            "text": "房屋租賃契約約定修繕責任。",
+            "contract_type": "lease",
+            "retrieval_mode": "rag_demo",
+            "provider": "noop",
+            "use_llm": "false",
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert captured["retrieval_mode"] == "rag_demo"
+    assert captured["contract_mode"] == "lease"
+    assert body["generation"]["retrieval_mode"] == "rag_demo"
+    assert body["candidate_articles"][0]["match_reason"] == "fake_rag"
 
 
 def test_review_endpoint_generates_party_a_clause_examples(tmp_path) -> None:
