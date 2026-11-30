@@ -193,3 +193,54 @@ def test_deposit_cap_reads_decimal_months(tmp_path) -> None:
     assert over_cap("押金為3.5個月租金。")
     assert over_cap("押金為三個月租金。")
     assert over_cap("押金為12個月租金。")
+
+
+# Wordings from the contract test set (eval/ 2026-11-27): (type, clause, rule, fires)
+CONTRACT_SET_WORDINGS = [
+    ("loan", "借款人屆期未清償時，抵押物座落○○地號土地所有權直接移轉給貸與人。", "loan_medium_collateral_forfeiture", True),
+    ("sale", "買方因可歸責於己的事由致契約不能履行時，已付定金不予返還。", "sale_high_deposit_forfeited", True),
+    ("labor", "乙方若因公發生職業災害致傷病，同意僅由勞工保險給付補償，甲方無須再負擔任何雇主職災補償責任。",
+     "labor_high_occupational_injury_waived", True),
+    ("work", "因物價大幅波動致工料成本增加時，承攬人均不得請求調整契約總價。", "work_medium_price_adjustment_barred", True),
+    ("work", "本工程之瑕疵擔保責任期間定為十年。", "work_medium_warranty_period_overlong", True),
+    ("work", "本工程之保固期間為一年。", "work_medium_warranty_period_overlong", False),
+    ("work", "施工期間之工安事故，不論定作人有無指示不當或監督過失，全由承攬人承擔全部責任。",
+     "work_high_owner_fault_shifted", True),
+    ("mandate", "委託人無論於何時終止本契約，均應給付全額約定報酬。", "mandate_high_full_fee_on_termination", True),
+    ("labor", "乙方離職後一年內不得從事與甲方相同之工作，且甲方無須給付離職後競業禁止補償金。",
+     "labor_high_noncompete_unlawful", True),
+    ("work", "定作人得無條件單方通知解除本契約，且不補償承攬人已支出之成本。",
+     "work_high_termination_without_compensation", True),
+    ("work", "若定作人主觀認定未達驗收標準，得拒絕給付全部承攬報酬。", "work_medium_acceptance_at_owner_discretion", True),
+    ("lease", "房屋稅、地價稅及出租人因本租賃所生之綜合所得稅，概由承租人全數代為負擔。", "lease_medium_taxes_on_tenant", True),
+    ("lease", "營業所生之一切水電費、瓦斯費及稅捐由乙方自行負擔。", "lease_medium_taxes_on_tenant", False),
+    ("lease", "承租人遺留於房屋內之任何物品，出租人得不經催告逕行處分或丟棄。", "lease_medium_left_property_disposal", True),
+    ("lease", "雙方應就修繕項目及預算事先協商後進行修繕。", "lease_medium_repair_by_later_agreement", False),
+    ("lease", "修繕費用由雙方另行協商。", "lease_medium_repair_by_later_agreement", True),
+    ("lease", "乙方受破產宣告或存款帳戶遭拒絕往來時，甲方得立即以書面終止契約。", "lease_high_landlord_terminate_at_will", False),
+    ("lease", "承租人遲付租金達二個月租額時，出租人得逕行終止契約，無須催告。", "lease_high_landlord_terminate_at_will", True),
+    ("lease", "屆期完成點交後，雙方互不負任何賠償或違約責任。", "shared_high_liability_fully_excluded", False),
+    ("loan", "乙方得隨時提前清償，甲方不收取違約金。", "shared_high_penalty", False),
+    ("loan", "甲方不得向乙方加收任何提前清償違約金或手續費。", "loan_medium_early_repayment_barred", False),
+    ("loan", "借款人在借款期間內不得提前清償。", "loan_medium_early_repayment_barred", True),
+    ("loan", "乙方得提前清償本金，惟預扣之利息不予退還。", "loan_high_interest_deducted_upfront", False),
+    ("labor", "乙方離職時應交回任職期間保管之公司財物與識別證件。", "labor_high_deposit_or_documents_held", False),
+    ("labor", "甲方得保管乙方之身分證。", "labor_high_deposit_or_documents_held", True),
+    ("labor", "工作危害健康經通知改善無效、不依勞動契約給付報酬者，乙方得終止契約。", "labor_high_disguised_contracting", False),
+    ("labor", "乙方如有勞動基準法第十二條第一項各款事由，甲方得不經預告終止勞動契約。", "labor_medium_dismissal_at_will", False),
+    ("labor", "甲方得因業務緊縮，無須預告逕行通知乙方終止勞動契約。", "labor_medium_dismissal_at_will", True),
+]
+CONTEXT = {"loan": "借款人向貸與人借款。", "sale": "買方與賣方約定價金。", "lease": "出租人與承租人約定租金。",
+           "labor": "雇主僱用勞工，按月給付工資。", "work": "承攬人為定作人完成工作。", "mandate": "委任人委任受任人處理事務。"}
+
+
+def test_contract_set_wordings() -> None:
+    from src.legal_contract_assistant.review_rules import load_seed_review_rules, triggered_rules
+
+    rules = load_seed_review_rules()
+    wrong = [
+        (rule_id, text)
+        for kind, text, rule_id, fires in CONTRACT_SET_WORDINGS
+        if (rule_id in {h.rule.rule_id for h in triggered_rules(CONTEXT[kind] + text, rules, kind)}) != fires
+    ]
+    assert wrong == []
