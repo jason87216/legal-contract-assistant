@@ -4,8 +4,8 @@ Every judgment clause (eval/judgment_clauses.jsonl = tuning set,
 eval/judgment_heldout.jsonl = held-out set; scored separately) gets a final
 verdict:
 - a non-llm_review rule fires -> risk (the rules decide, no model call);
-- only llm_review rules fire (penalty, compensation, forfeiture, late
-  interest) -> the LLM's verdict on those items;
+- only llm_review rules fire (items requiring context) -> the LLM's verdict
+  on those items;
 - no rule fires -> normal.
 "missing" rules are left out as in evaluate_judgments, since one clause never
 holds the rest of a contract. Clauses labelled rule_scope "skip" are not scored.
@@ -14,11 +14,11 @@ Only the clauses handed to the LLM are sent to the model. Each one runs through
 the product flow unchanged (build_context, the Gemini provider, its prompt and
 statute tools), so the prompt also carries the "not stated" items a lone clause
 triggers; they do not affect the score, which reads only the verdict on the
-【需你判斷】 items. The verdict is read from the report (parse_verdict): right
-after the rule theme and after the quoted trigger text, the first of 有風險 /
-低風險 (or 沒有風險 / 無風險), questions such as 有沒有風險 excluded. Reports
-where it cannot be found, or where two places disagree, are listed, not guessed.
-Checked against the 42 items hand-sorted from the 2026-12-01 Gemini run: all agree.
+【需你判斷】 items. The verdict is read from the matching report item
+(parse_verdict): explicit verdict fields, or a verdict on its heading. A full
+quote locates an item even when its heading abbreviates the rule theme. Short
+unlabelled verdicts after the quote are also supported. Neighboring items and
+contract text are not verdicts. Missing or conflicting verdicts are not guessed.
 
     python -m scripts.evaluate_system run [--runs 2] [--ids A,B | --set templates | --all]
     python -m scripts.evaluate_system run --provider openai --reasoning-effort low --timeout 240
@@ -82,10 +82,40 @@ SAMPLE_IDS = (
 _NOISE = re.compile(r"[\s*`>#|_~「」『』\"“”…\.。，,：:；;、（）()\-—]")
 # 有沒有風險 / 是否有風險 / 有無風險 are questions, not verdicts.
 _VERDICT = re.compile(r"低風險|(?<!有)沒有風險|(?<!有)無風險|(?<![否沒])有風險")
+_ITEM_HEADING = re.compile(r"^\s{0,3}(?:#{1,6}\s+|\d+[.)、]\s+|[-*]\s+|\|)")
+_LINE_PREFIX = re.compile(r"^\s*(?:#{1,6}\s+|\d+[.)、]\s+|[-*+]\s+)")
+_FIELD_PREFIXES = (
+    "判定", "判斷", "結論", "狀態", "合約狀態", "觸發", "引述", "風險判定", "實質判定",
+    "LLM判定", "風險等級", "引用法條", "對應法條", "相關法條", "適用說明", "理由",
+)
+_DECISION_FIELD = re.compile(
+    r"^(?:(?:LLM|實質|風險)?(?:判定|判斷)(?:結果)?|風險等級|結論|檢查結果|需你判斷)"
+    rf"(?:為|是)?[【\[]?(?:{_VERDICT.pattern})", re.IGNORECASE,
+)
 
 
 def _flat(text: str) -> str:
     return _NOISE.sub("", text)
+
+
+def _line_content(line: str) -> str:
+    return _flat(_LINE_PREFIX.sub("", line))
+
+
+def _report_items(report: str) -> list[str]:
+    """Keep verdict fields with their item; stop at the next heading/list item."""
+    items, lines = [], []
+    for line in report.splitlines():
+        if line.lstrip().startswith("|") or (
+            _ITEM_HEADING.match(line) and not _line_content(line).startswith(_FIELD_PREFIXES)
+        ):
+            if lines:
+                items.append("\n".join(lines))
+            lines = []
+        lines.append(line)
+    if lines:
+        items.append("\n".join(lines))
+    return items
 
 
 def _verdicts_after(flat: str, anchor: str, reach: int) -> set[str]:
@@ -102,14 +132,62 @@ def _verdicts_after(flat: str, anchor: str, reach: int) -> set[str]:
 def parse_verdict(report: str, excerpt: str, theme: str = "", window: int = 60) -> str:
     """'risk', 'low', 'unparsed' (no verdict found) or 'conflict'.
 
-    Looks after the quoted trigger text, and right after the rule theme, where
-    Gemini usually puts the verdict on the item heading. Every place found must
-    agree; otherwise the item is a conflict for a person to read.
+    Read explicit fields within an item matched by the full quote or heading
+    theme, including fields before the quote. The legacy short prose fallback
+    stays inside that item and starts after the full excerpt, not its prefix.
     """
-    flat, key = _flat(report), _flat(excerpt)
-    verdicts = _verdicts_after(flat, key[:12], len(key) + window)
-    flat_theme = _flat(theme)
-    verdicts |= _verdicts_after(flat, flat_theme, len(flat_theme) + 20)
+    key, flat_theme = _flat(excerpt), _flat(theme)
+    verdicts: set[str] = set()
+    for item in _report_items(report):
+        lines = item.splitlines()
+        cells = re.split(r"(?<!\\)\|", lines[0].strip().strip("|")) if lines[0].lstrip().startswith("|") else []
+        flat, heading = _flat(item), _line_content(cells[0] if cells else lines[0])
+        quoted = bool(key and key in flat)
+        named = bool(flat_theme and flat_theme in heading)
+        if not (quoted or named):
+            continue
+        explicit: set[str] = set()
+        labelled, grades = set(), set()
+        for cell in cells[1:]:
+            for index, part in enumerate(re.split(r"<br\s*/?>", cell, flags=re.IGNORECASE)):
+                content = _line_content(part).lstrip("【[")
+                values = {"risk" if m.group() == "有風險" else "low" for m in _VERDICT.finditer(content)}
+                if _DECISION_FIELD.match(content):
+                    labelled |= values
+                elif index == 0 and _VERDICT.match(content):
+                    grades |= values
+        explicit |= labelled or grades
+        if named:
+            # A summary can name several items; keep each semicolon-delimited
+            # judgment with the theme it actually follows.
+            for part in re.split(r"[;；]", cells[0] if cells else lines[0]):
+                content = _flat(part)
+                pos = content.find(flat_theme)
+                if pos >= 0:
+                    content = content[pos + len(flat_theme):]
+                    explicit |= {"risk" if m.group() == "有風險" else "low" for m in _VERDICT.finditer(content)}
+        elif re.match(r"風險[一二三四五六七八九十\d]", heading) or "需你判斷" in heading:
+            # A heading's quoted contract wording is not the model's verdict.
+            title = re.sub(r"「[^」]*」|『[^』]*』|“[^”]*”", "", cells[0] if cells else lines[0])
+            explicit |= {"risk" if m.group() == "有風險" else "low" for m in _VERDICT.finditer(_flat(title))}
+        for line in lines:
+            content = _line_content(line)
+            if _DECISION_FIELD.match(content):
+                explicit |= {"risk" if m.group() == "有風險" else "low" for m in _VERDICT.finditer(content)}
+        if explicit:
+            verdicts |= explicit
+        elif quoted:
+            # Keep contract wording (including expanded quotes) and overall
+            # grades out of the short, unlabelled-prose fallback.
+            prose = "\n".join(
+                line for line in lines if not _line_content(line).startswith(("整體", "總體"))
+            )
+            prose = re.sub(
+                r"「[^」]*」|『[^』]*』|“[^”]*”",
+                lambda match: excerpt if key in _flat(match.group()) else match.group(),
+                prose,
+            )
+            verdicts |= _verdicts_after(_flat(prose), key, len(key) + window)
     if len(verdicts) == 1:
         return verdicts.pop()
     return "conflict" if verdicts else "unparsed"
@@ -346,10 +424,11 @@ def to_markdown(summary: dict[str, Any]) -> str:
     out = [
         "# 系統層評測（條款：規則＋LLM）",
         "",
-        "每條條款最後呈現的判斷：一般規則觸發即為風險；只有違約金類（llm_review）規則觸發時，採用 LLM 對【需你判斷】項目的判定；"
+        "每條條款最後呈現的判斷：一般規則觸發即為風險；只有需上下文判斷的 llm_review 規則觸發時，採用 LLM 對【需你判斷】項目的判定；"
         "沒有規則觸發為正常。只把交給 LLM 的條款送進產品流程；單條條款缺少合約其他部分，LLM 判斷時的資訊比實際合約少。"
-        "判定從報告中規則主題緊接的文字與被引述的觸發原句後面讀出（排除「有沒有風險」等問句），讀不到或前後矛盾時列為無法解析，不代為推測。"
-        "解析方式曾以 2026-12-01 在家 Gemini 回覆的 42 項人工整理結果核對，42 項一致。",
+        "解析器先用完整引述或主題定位項目區塊／表格列，再讀取明確判定欄位或標題判定，支援判定出現在引述前方。"
+        "相鄰項目、引述內容與整體等級不當成該項判定；讀不到或判定矛盾時列為無法解析，不代為推測。"
+        "以既有人工摘錄及格式回歸測試核對解析；這只驗證文字擷取，不是法律正確性評分。",
         "",
         f"結果資料夾：`{summary['folder']}`",
     ]

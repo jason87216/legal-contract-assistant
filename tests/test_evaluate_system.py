@@ -2,6 +2,8 @@ import argparse
 import json
 import re
 
+import pytest
+
 from scripts import evaluate_system as ev
 from src.legal_contract_assistant import llm
 
@@ -37,6 +39,114 @@ def test_parse_verdict_does_not_guess() -> None:
     # The rule's own note, printed after the quote in the no-LLM report, is a question, not a verdict.
     note = f"觸發條款：「{excerpt}」\n對應法條：民法第250條\n適用說明：有沒有風險要看上下文，是否有風險由 LLM 判斷。"
     assert ev.parse_verdict(note, excerpt) == "unparsed"
+
+
+@pytest.mark.parametrize("style, expected", [
+    ("gemini_heading", "low"), ("gemini_long_quote", "risk"), ("nvidia_heading", "risk"),
+])
+def test_parse_verdict_reads_explicit_fields_in_the_matched_item(style, expected) -> None:
+    theme = "約定違約金、賠償、罰款、沒收或遲延利息"
+    excerpt = "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。"
+    if style == "gemini_heading":
+        report = (
+            f"3. **【需你判斷】{theme}（高風險項目經檢驗）**\n"
+            "   - **狀態**：合約已明確約定\n"
+            "   - **判定結果**：**低風險（已檢查）**\n"
+            f"   - **觸發條款原句**：「{excerpt}」\n"
+        )
+    elif style == "gemini_long_quote":
+        excerpt = "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。"
+        report = (
+            f"1. **【需你判斷】{theme}**\n"
+            f"   - **觸發條款原句**：「{excerpt}本罰款得由甲方於應付乙方之工程款中扣除，乙方不得異議。"
+            "但因甲方之因素或不可歸責於乙方之事由而遲延者，不在此限。」\n"
+            "   - **狀態**：**合約已明確約定**\n"
+            "   - **風險判定**：**有風險**\n"
+        )
+    else:
+        report = (
+            "### 風險一：約定違約金／賠償【需你判斷】→ 判定：**有風險**\n"
+            f"- 觸發條款原句：「{excerpt}」\n"
+            "- 狀態：**合約已明確約定**\n"
+            "- 判定理由：" + "條款須依合約上下文與責任對等性審查。" * 8 + "綜合判定為有風險。\n"
+        )
+    assert ev.parse_verdict(report, excerpt, theme) == expected
+
+
+def test_parse_verdict_does_not_read_a_neighbor_or_overall_grade() -> None:
+    excerpt = "乙方遲延交付時，應賠償甲方因此所受之實際損害。"
+    report = (
+        "## 整體風險\n整體低風險。\n"
+        f"### 風險一：賠償\n觸發條款：「{excerpt}」\n狀態：已約定。\n"
+        "### 風險二：押金\n判定：有風險。\n"
+    )
+    assert ev.parse_verdict(report, excerpt) == "unparsed"
+
+
+def test_parse_verdict_ignores_verdict_words_inside_the_contract_quote() -> None:
+    excerpt = "雙方確認已充分審閱本契約並知悉本條約定有風險，仍同意依約履行。"
+    report = f"### 風險一\n觸發條款：「{excerpt}」\n狀態：已約定。"
+    assert ev.parse_verdict(report, excerpt) == "unparsed"
+
+
+def test_parse_verdict_ignores_verdict_words_in_an_expanded_quote() -> None:
+    excerpt = "乙方遲延交付時，應賠償甲方因此所受之實際損害。"
+    report = f"### 風險一\n觸發條款：「{excerpt}雙方均確認此約定沒有風險。」\n狀態：已約定。"
+    assert ev.parse_verdict(report, excerpt) == "unparsed"
+
+
+def test_parse_verdict_does_not_use_an_overall_grade_after_the_quote() -> None:
+    excerpt = "乙方遲延交付時，應賠償甲方因此所受之實際損害。"
+    report = f"### 合約簡介\n引述：「{excerpt}」\n整體風險：低風險。"
+    assert ev.parse_verdict(report, excerpt) == "unparsed"
+
+
+def test_parse_verdict_distinguishes_clauses_with_the_same_prefix() -> None:
+    excerpt = "任一方遲延履行主要義務時，經催告七日後始負賠償責任。"
+    report = "### 風險一\n觸發條款：「任一方遲延履行主要義務時，應立即給付全部違約金。」\n判定：有風險。"
+    assert ev.parse_verdict(report, excerpt) == "unparsed"
+
+
+def test_parse_verdict_keeps_conflicting_explicit_fields_unresolved() -> None:
+    excerpt = "承租人遲延給付租金，應按年利率百分之八計付利息。"
+    report = f"### 風險一\n觸發條款：「{excerpt}」\n判定：有風險。\n結論：低風險。"
+    assert ev.parse_verdict(report, excerpt) == "conflict"
+
+
+@pytest.mark.parametrize("cell", ["低風險（已檢查）", "**【需你判斷：低風險】**"], ids=["grade_cell", "explicit_cell"])
+def test_parse_verdict_reads_only_the_matching_table_row(cell) -> None:
+    theme = "約定違約金、賠償、罰款、沒收或遲延利息"
+    excerpt = "可歸責於一方致他方受損害者，仍得依法請求賠償。"
+    report = (
+        "### 風險檢核\n| 主題 | 判定 | 說明 |\n| --- | --- | --- |\n"
+        f"| **{theme}** | {cell} | 觸發條款：「{excerpt}」<br>判定理由：責任對等。 |\n"
+        "| 押金沒收 | 有風險 | 押金不論何種原因均不退還。 |\n"
+    )
+    assert ev.parse_verdict(report, excerpt, theme) == "low"
+
+
+def test_parse_verdict_reads_a_plain_bullet_heading() -> None:
+    theme = "約定違約金、賠償、罰款、沒收或遲延利息"
+    excerpt = "終止契約時，應賠償對方實際所受之損害。"
+    report = (
+        "- **命中風險主題檢視**：\n"
+        f"  - 【需你判斷】{theme}（判定：**低風險（已檢查）**）\n"
+        f"    - 觸發條款：「{excerpt}」\n"
+        "    - 判定理由：責任對等。\n"
+    )
+    assert ev.parse_verdict(report, excerpt, theme) == "low"
+
+
+def test_parse_verdict_keeps_multiple_themes_in_a_summary_separate() -> None:
+    penalty = "約定違約金、賠償、罰款、沒收或遲延利息"
+    deposit = "押金不退還或得沒收"
+    report = (
+        f"- 經上下文實質判定：「{deposit}」判定為有風險；「{penalty}」判定為低風險。\n"
+        f"### {deposit}\n觸發條款：「押金均不退還。」\n判定結果：有風險。\n"
+        f"### {penalty}\n觸發條款：「賠償實際損害。」\n判定結果：低風險。\n"
+    )
+    assert ev.parse_verdict(report, "押金均不退還。", deposit) == "risk"
+    assert ev.parse_verdict(report, "賠償實際損害。", penalty) == "low"
 
 
 def test_sample_is_the_agreed_ten_clauses_handed_to_the_llm() -> None:

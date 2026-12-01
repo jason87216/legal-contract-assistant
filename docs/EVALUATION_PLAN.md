@@ -265,10 +265,10 @@ $key = $env:LCA_GEMINI_API_KEY
 .venv\Scripts\python.exe -m scripts.evaluate_system run
 ```
 
-- 每條判決條款最後呈現的判斷：一般規則觸發為風險；只有違約金類（`llm_review`）規則觸發時採用 LLM 的判定；沒有規則觸發為正常。只把交給 LLM 的條款送進產品流程。
-- 預設只跑與使用者議定的 10 條（`SAMPLE_IDS`：交給 LLM 的 4 條正常條款，加上 6 類合約各 1 條風險條款），每條 2 次，共 20 次呼叫（2026-12-01 決定）。有不穩定的跡象（同一條兩次判定不同）再擴大：`--all --runs 3`，26 條共 78 次。
+- 每條判決條款最後呈現的判斷：一般規則觸發為風險；只有需上下文判斷的 `llm_review` 規則觸發時採用 LLM 的判定；沒有規則觸發為正常。只把交給 LLM 的條款送進產品流程。
+- 預設只跑與使用者議定的 10 條（`SAMPLE_IDS`：交給 LLM 的 4 條正常條款，加上 6 類合約各 1 條風險條款），每條 2 次，共 20 份報告（2026-12-01 決定）。有不穩定跡象時，由使用者決定是否擴大。依 2026-12-02 現有資料，`--all --runs 3` 會含調整集 8、保留集 16、範本集 13、合法寫法集 9，共 46 條、每模型 138 份報告；工具互動可能讓 API 請求多於報告數。
 - 調整集與保留測試集分開計分。輸出 `reports/system_eval/<時間>-<模型>/summary.md`：只有規則／規則加 LLM 的風險判對與誤報，以及 LLM 漏判、正確排除、不一致、無法解析的條款。
-- 判定從報告裡讀出，讀不到的列為無法解析，不代為推測。改計分時不必重新呼叫模型：`python -m scripts.evaluate_system score <結果資料夾>`。
+- 判定從匹配完整引述或主題的項目區塊／表格列讀出，支援引述前後的明確判定欄位；不把相鄰條款、引述字詞或整體等級當作該項判定。讀不到或判定矛盾時仍列為無法解析，不代為推測。改計分時不必重新呼叫模型：`python -m scripts.evaluate_system score <結果資料夾>`。若要保留歷史分數，先將原始 `raw/` 複製到新結果資料夾再離線計分。
 - 第二個模型（2026-12-01 決定，同樣 10 條比較）：OpenAI 相容的端點都能跑，設定沿用 `LCA_OPENAI_BASE_URL`、`LCA_OPENAI_MODEL`、`LCA_OPENAI_API_KEY`。NVIDIA GLM 預設思考量曾逾時，所以加 low 與 240 秒：
   `.venv\Scripts\python.exe -m scripts.evaluate_system run --provider openai --reasoning-effort low --timeout 240`
   本機模型（Ollama、LM Studio）把 `LCA_OPENAI_BASE_URL` 指到 localhost 即可，不需要金鑰。只有 10 條，模型間的差距只當參考。
