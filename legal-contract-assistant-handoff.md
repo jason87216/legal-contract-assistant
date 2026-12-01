@@ -8,9 +8,9 @@ The user invoked `$handoff` after starting `$to-prd`. The next session will like
 
 Use the moved project path:
 
-`D:\ai_class\projects\legal-contract-assistant`
+`<專案根目錄>`
 
-The older path in some environment context, `D:\ai_class\ai_helper\legal-contract-assistant`, is stale and may not exist. Use explicit `workdir` pointing to the new path.
+The older path in some environment context, `<舊專案路徑>`, is stale and may not exist. Use explicit `workdir` pointing to the new path.
 
 ## Current Product State
 
@@ -28,11 +28,11 @@ This project is a local Taiwan contract review agent with:
 
 Do not duplicate detailed architecture already documented in:
 
-- `D:\ai_class\projects\legal-contract-assistant\README.md`
-- `D:\ai_class\projects\legal-contract-assistant\docs\overview.md`
-- `D:\ai_class\projects\legal-contract-assistant\USER_GUIDE.zh-TW.md`
-- `D:\ai_class\projects\legal-contract-assistant\START_HERE.zh-TW.md`
-- `D:\ai_class\projects\legal-contract-assistant\RELEASE_NOTES.md`
+- `<專案根目錄>\README.md`
+- `<專案根目錄>\docs\overview.md`
+- `<專案根目錄>\USER_GUIDE.zh-TW.md`
+- `<專案根目錄>\START_HERE.zh-TW.md`
+- `<專案根目錄>\RELEASE_NOTES.md`
 
 ## Important Recent Decisions
 
@@ -73,25 +73,25 @@ Node/npm was repaired and relocated under tools using MSI/winget rather than man
 
 Current Node/npm location:
 
-- `D:\ai_class\tools\nodejs\node.exe`
-- `D:\ai_class\tools\nodejs\npm.cmd`
+- `<工作區>\tools\nodejs\node.exe`
+- `<工作區>\tools\nodejs\npm.cmd`
 
 Verified versions:
 
 - Node `v26.4.0`
 - npm `11.17.0`
 
-Machine PATH includes `D:\ai_class\tools\nodejs\`, but already-open shells may need restart. If current shell cannot find `node`, use full path or temporarily prepend PATH:
+Machine PATH includes `<工作區>\tools\nodejs\`, but already-open shells may need restart. If current shell cannot find `node`, use full path or temporarily prepend PATH:
 
 ```powershell
-$env:Path = 'D:\ai_class\tools\nodejs;' + $env:Path
+$env:Path = '<工作區>\tools\nodejs;' + $env:Path
 ```
 
 Frontend build was verified after relocation using the tools Node/npm.
 
 Latest release zip generated:
 
-`D:\ai_class\projects\legal-contract-assistant\dist\legal-contract-assistant-gui-20260627-115926.zip`
+`<專案根目錄>\dist\legal-contract-assistant-gui-20260627-115926.zip`
 
 Do not rebuild/repackage after every small edit; user explicitly prefers building a zip when preparing release/git, not on every modification.
 
@@ -107,7 +107,7 @@ If validating again, prefer:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q --basetemp .pytest-basetemp-git
-$env:Path = 'D:\ai_class\tools\nodejs;' + $env:Path
+$env:Path = '<工作區>\tools\nodejs;' + $env:Path
 npm run build
 ```
 
@@ -117,7 +117,7 @@ Use elevated execution if moved-path ACLs cause write failures. Do not delete ca
 
 The user invoked `$to-prd` immediately before `$handoff`. The PRD skill was read from:
 
-`D:\ai_class\.agents\skills\matt-engineering--to-prd\SKILL.md`
+`<工作區>\.agents\skills\matt-engineering--to-prd\SKILL.md`
 
 The proposed test seams were:
 
@@ -142,7 +142,7 @@ The to-prd skill expects publishing to an issue tracker and applying `ready-for-
 - Explain goal and approach before edits.
 - Before code changes, state which files will be modified.
 - User is learning; explain commands when they may be unfamiliar.
-- Do not write to `D:\ai_class\learning\learning.db` unless the user explicitly confirms the proposed learning note.
+- Do not write to `<工作區>\learning\learning.db` unless the user explicitly confirms the proposed learning note.
 - Never expose full API keys or secrets.
 - Do not commit `.env`, auth files, private keys, local caches, dependency folders, installers, or local tool state.
 - Avoid destructive commands: no `rm`, `del`, `Remove-Item`, `git clean`, `git reset --hard` unless explicit high-risk workflow approval is given.
