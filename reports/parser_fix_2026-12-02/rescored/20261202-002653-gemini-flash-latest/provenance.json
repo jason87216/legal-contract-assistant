@@ -1,0 +1,12 @@
+{
+  "kind": "offline rescore of saved responses; no model calls",
+  "source": "reports/system_eval/20261202-002653-gemini-flash-latest",
+  "parser_sha256": "c67bf938ea0678d5aa8a404e94f59ab91daa0441694b09388f51c955a9d9e94d",
+  "original_sha256": {
+    "reports/system_eval/20261202-002653-gemini-flash-latest/run.json": "53dd47729eb22bb05b428c5c67fc34efbd63a2500c3b696398c768467776abcc",
+    "reports/system_eval/20261202-002653-gemini-flash-latest/summary.json": "fc2f77821a1ab5e4b4f003c9c4d5de213d55070cc3b9193e15fca21098fd86c1",
+    "reports/system_eval/20261202-002653-gemini-flash-latest/summary.md": "2313cc8d4aa9561ad46bf33d98445834cefe39e53749b549375712e6a62375be",
+    "reports/system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-lease-4__1.json": "76bb8be75ca93549c0c90048bf587c93f31dc7a00e4ccd6811201e4d46bbf5d3",
+    "reports/system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-work-2__1.json": "3c65edc64593104c7bd69dc2f9e8d5ce286420815ab61d248963316dc7148978"
+  }
+}

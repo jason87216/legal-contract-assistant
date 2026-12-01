@@ -1,0 +1,30 @@
+{
+  "kind": "offline rescore of saved responses; no model calls",
+  "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash",
+  "parser_sha256": "c67bf938ea0678d5aa8a404e94f59ab91daa0441694b09388f51c955a9d9e94d",
+  "original_sha256": {
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/run.json": "fbeee53dedea68ca7f28c25d79f97dd5526de2201c539cf1f69afcfbf2255dcd",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/summary.json": "489659e6323fef0e07b28706042e7aec1ed98d42dbce525a849dca24788fec66",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/summary.md": "9f3bc676054961a4c57ab22956cb026ef863c6ef11fc5e2f66b2a328dad3905d",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-labor-1__1.json": "8c5a969a07cacf85b3aeb7278763a19385c3388835ba4a592a257cc90bd7311d",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-labor-1__2.json": "e983b97171238696714701456147d3eb2d4bc29d0f6fbead0f97e085a4e8f7aa",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-1__1.json": "773882a1c2cba662f238e74bb922bf6631c7ec1e235015d1e3c7d3cef22f3d4c",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-1__2.json": "ce45a1d866fd0f1ca810919d2cc4cbd58cb8588a7ef50a6b13f49c7077814330",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-2__1.json": "7c70d90214d48569663e9c8685201deaea8509f2e4234ea326c3876cc479734d",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-2__2.json": "a74fdc62c186f45cefdb324d4c3e8c3c5e3656cdc4616be5a1c0c1651b3c2fdf",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__1.json": "48ccef95a1bc36627c8a14dbe48e4a4c27c223f2e3e264f32256e5102af5779a",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__2.json": "70e0b56a0b2d5d75d94485ece74aacf474571b3af9a6f5af5873cade05f7d87d",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-mandate-3__1.json": "e87207c94c6a6e74cbfaa064ceb64bdd0739af05ce280f7ca6937a5131226f85",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-mandate-3__2.json": "cb761428ba8ec7579b6ef4f4a6c255990fb6022537776f46302d4c22b61e13ca",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-sale-3__1.json": "91720876b3a89d67d1a15e2476db61750ed7236bf1c33ba5f030baa7095540a4",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-sale-3__2.json": "b7d6c80e6a23a39a06ed46f043ac7e338f6a3d2ecc968175267b7b14432e11ff",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-2__1.json": "c88c8231572242cae068ad81980c25710e915bd060794617986fe9266598144f",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-2__2.json": "640279f34e8d49a02b5e81a746f461cb077edf869b574fdac893f1f67af417be",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-7__1.json": "48eced14ae00df2e231c57646d8dbf9c6d5bd05ab7dec58c28dc0345c0a75aa3",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-7__2.json": "cc954153281d1cd6ce72c20460867ba561056dfe0a2ea3e49a0a4d8e0515d90b",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-9__1.json": "253cf70a92e33c7aa59d57748798a8384fcdad90b18622d44122f9a6ff428e45",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-9__2.json": "b68342b4d4b7aeb622b642c44f3d6d8c2c81a87a1611c95c7e26fa285ae70c5f",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/tuning__loan_05__1.json": "eaec1eff918f610162bed7a29bc8b51333dd035eedfbb9c297c981e8506ed6fc",
+    "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/tuning__loan_05__2.json": "22d5b305813f9edecaffe8fdc11bab34b375a757a5e6be6103a3de509ccf41f4"
+  }
+}

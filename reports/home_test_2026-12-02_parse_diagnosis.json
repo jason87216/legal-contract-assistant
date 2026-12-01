@@ -1,0 +1,135 @@
+{
+  "source_commit": "03365e9",
+  "parser_modified": false,
+  "results": [
+    {
+      "provider": "gemini",
+      "id": "H-lease-4",
+      "run": 1,
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "run_verdict": "unparsed",
+      "items": [
+        {
+          "rule_id": "shared_high_penalty",
+          "parse_verdict": "unparsed",
+          "excerpt_flat_length": 35,
+          "diagnosis": {
+            "theme": [
+              {
+                "position": 1450,
+                "characters_scanned_after_anchor": 20,
+                "matched_in_window": null,
+                "next_verdict": "低風險",
+                "next_verdict_distance_after_anchor": 21,
+                "nearest_previous_verdict": "低風險",
+                "previous_distance_before_anchor": 166,
+                "actual_window_text": "高風險項目經檢驗狀態合約已明確約定判定結"
+              }
+            ],
+            "excerpt": [
+              {
+                "position": 211,
+                "characters_scanned_after_anchor": 83,
+                "matched_in_window": null,
+                "next_verdict": "低風險",
+                "next_verdict_distance_after_anchor": 1058,
+                "nearest_previous_verdict": null,
+                "previous_distance_before_anchor": null,
+                "actual_window_text": "約者應於三個月前通知對方並須賠償對方一個月租金2相關法條與來源民法第250條違約金之約定https//lawmojgovtw/LawClass/LawSingleas"
+              },
+              {
+                "position": 1499,
+                "characters_scanned_after_anchor": 83,
+                "matched_in_window": null,
+                "next_verdict": null,
+                "next_verdict_distance_after_anchor": null,
+                "nearest_previous_verdict": "低風險",
+                "previous_distance_before_anchor": 9,
+                "actual_window_text": "約者應於三個月前通知對方並須賠償對方一個月租金判斷理由該條款賦予雙方期前任意終止租約之權利賠償責任一個月租金係雙向對等適用於出租人與承租人無單方顯失公平情形賠償額度為"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "id": "H-work-2",
+      "run": 2,
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__2.json",
+      "run_verdict": "unparsed",
+      "items": [
+        {
+          "rule_id": "shared_high_penalty",
+          "parse_verdict": "unparsed",
+          "excerpt_flat_length": 36,
+          "diagnosis": {
+            "theme": [
+              {
+                "position": 1133,
+                "characters_scanned_after_anchor": 20,
+                "matched_in_window": null,
+                "next_verdict": "有風險",
+                "next_verdict_distance_after_anchor": 88,
+                "nearest_previous_verdict": null,
+                "previous_distance_before_anchor": null,
+                "actual_window_text": "經依條款上下文審查該違約金條款雖符合工程"
+              },
+              {
+                "position": 1287,
+                "characters_scanned_after_anchor": 20,
+                "matched_in_window": null,
+                "next_verdict": "有風險",
+                "next_verdict_distance_after_anchor": 106,
+                "nearest_previous_verdict": "有風險",
+                "previous_distance_before_anchor": 47,
+                "actual_window_text": "觸發條款原句乙方如未於期限內完成工程者乙"
+              }
+            ],
+            "excerpt": [
+              {
+                "position": 1309,
+                "characters_scanned_after_anchor": 84,
+                "matched_in_window": null,
+                "next_verdict": "有風險",
+                "next_verdict_distance_after_anchor": 88,
+                "nearest_previous_verdict": "有風險",
+                "previous_distance_before_anchor": 69,
+                "actual_window_text": "者乙方應按日以工程總價千分之一之遲延違約金予甲方本罰款得由甲方於應付乙方之工程款中扣除乙方不得異議但因甲方之因素或不可歸責於乙方之事由而遲延者不在此限狀態合約已明確約定"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "provider": "nvidia",
+      "id": "H-lease-4",
+      "run": 2,
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__2.json",
+      "run_verdict": "unparsed",
+      "items": [
+        {
+          "rule_id": "shared_high_penalty",
+          "parse_verdict": "unparsed",
+          "excerpt_flat_length": 35,
+          "diagnosis": {
+            "theme": [],
+            "excerpt": [
+              {
+                "position": 920,
+                "characters_scanned_after_anchor": 83,
+                "matched_in_window": null,
+                "next_verdict": "有風險",
+                "next_verdict_distance_after_anchor": 260,
+                "nearest_previous_verdict": "有風險",
+                "previous_distance_before_anchor": 6,
+                "actual_window_text": "約者應於三個月前通知對方並須賠償對方一個月租金狀態合約已明確約定判定理由條款對雙方對等適用任一方提前終止均須賠償一個月租金且三個月通知期較長對出租人而言有助於減少空置"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

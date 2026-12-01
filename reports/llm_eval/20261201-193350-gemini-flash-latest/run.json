@@ -1,0 +1,27 @@
+{
+  "model": "gemini-flash-latest",
+  "provider": "gemini",
+  "runs": 3,
+  "temperature": 0.2,
+  "cases": [
+    "sale_01",
+    "sale_11",
+    "sale_21",
+    "lease_01",
+    "lease_11",
+    "lease_21",
+    "labor_01",
+    "labor_11",
+    "labor_21",
+    "work_clean_1",
+    "work_risk_work_medium_warranty_period_short_1",
+    "work_risk_work_high_defect_liability_excluded_1",
+    "mandate_clean_1",
+    "mandate_risk_mandate_medium_termination_barred_1",
+    "mandate_risk_mandate_high_full_fee_on_termination_1",
+    "loan_clean_1",
+    "loan_risk_loan_medium_early_repayment_barred_1",
+    "loan_risk_loan_high_interest_deducted_upfront_1"
+  ],
+  "started": "2026-12-01T19:33:51"
+}

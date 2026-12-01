@@ -1,0 +1,11 @@
+{
+  "kind": "offline rescore of saved responses; no model calls",
+  "source": "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash",
+  "parser_sha256": "c67bf938ea0678d5aa8a404e94f59ab91daa0441694b09388f51c955a9d9e94d",
+  "original_sha256": {
+    "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash/run.json": "cf14299e2dc20a2961bb69d65f9d26c8827f9018fd4dc08d53c4443eb3f93aec",
+    "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash/summary.json": "432a0b1b71f278430eceaea73a0c797ff1d53cc4dee2586f7c041157fab05866",
+    "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash/summary.md": "5eb51c090b860402633c141d9871f9aed31e12027e84aba37a4582dc97ba6cdf",
+    "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__1.json": "a1243c909e5431ae92ded49248ce7d1001214aea80f109c83e11aedd105dc364"
+  }
+}
