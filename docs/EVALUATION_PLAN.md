@@ -252,6 +252,22 @@ $key = $env:LCA_GEMINI_API_KEY
 
 變化做法（選做）：`--no-tools` 跑沒有工具的 pipeline，比較工具的貢獻；`LCA_RETRIEVAL_METHOD=hybrid` 環境變數讓候選法條與工具改用混合檢索，比較 RAG 開關。
 
+### 7b. 系統層：判決條款經規則加 LLM（需要 Gemini key）
+
+```powershell
+.venv\Scripts\python.exe -m scripts.evaluate_system run
+```
+
+- 每條判決條款最後呈現的判斷：一般規則觸發為風險；只有違約金類（`llm_review`）規則觸發時採用 LLM 的判定；沒有規則觸發為正常。只把交給 LLM 的條款送進產品流程。
+- 預設只跑與使用者議定的 10 條（`SAMPLE_IDS`：交給 LLM 的 4 條正常條款，加上 6 類合約各 1 條風險條款），每條 2 次，共 20 次呼叫（2026-12-01 決定）。有不穩定的跡象（同一條兩次判定不同）再擴大：`--all --runs 3`，26 條共 78 次。
+- 調整集與保留測試集分開計分。輸出 `reports/system_eval/<時間>-<模型>/summary.md`：只有規則／規則加 LLM 的風險判對與誤報，以及 LLM 漏判、正確排除、不一致、無法解析的條款。
+- 判定從報告裡讀出，讀不到的列為無法解析，不代為推測。改計分時不必重新呼叫模型：`python -m scripts.evaluate_system score <結果資料夾>`。
+- 第二個模型（2026-12-01 決定，同樣 10 條比較）：OpenAI 相容的端點都能跑，設定沿用 `LCA_OPENAI_BASE_URL`、`LCA_OPENAI_MODEL`、`LCA_OPENAI_API_KEY`。NVIDIA GLM 預設思考量曾逾時，所以加 low 與 240 秒：
+  `.venv\Scripts\python.exe -m scripts.evaluate_system run --provider openai --reasoning-effort low --timeout 240`
+  本機模型（Ollama、LM Studio）把 `LCA_OPENAI_BASE_URL` 指到 localhost 即可，不需要金鑰。只有 10 條，模型間的差距只當參考。
+- 解析器另以 2026-12-01 NVIDIA GLM 回覆的 5 項核對（4 項判定一致，1 項 Codex 標「沒有判定」、解析器標無法解析），樣本小。
+- 限制：單條條款缺少合約其他部分；提示詞裡也會帶入單條觸發的「合約未約定」項目（不影響計分）。錨定（LLM 是否附和規則標記）不測（2026-12-01 決定縮小範圍）。
+
 ### 8. 帶回來的結果
 
 把以下檔案帶回（或推上 GitHub）即可分析：
@@ -270,7 +286,7 @@ $key = $env:LCA_GEMINI_API_KEY
 | 第二批判決條款 32 條 | 已計分；改標註與分工後改列調整集 |
 | 違約金類改由 LLM 判斷 | 規則、提示詞、評測已改；2026-12-01 在家跑過 Gemini，但 9 份輸入帶標籤（見已知限制），要重跑；判定對錯待人工填 |
 | 去掉標籤後重跑 | 待做：檢索的向量與混合、LLM 評測（需要 GPU 與 key，在家跑） |
-| 系統層評測：判決條款 62 條經規則加 LLM，計最後呈現的判斷 | 待寫；要量 LLM 否決的真／假風險，並用有無規則標記的配對比較量錨定 |
+| 系統層評測：判決條款經規則加 LLM，計最後呈現的判斷 | 已寫（`scripts/evaluate_system.py`，見第 7b 步），noop 驗證流程；真的呼叫模型待在家跑。錨定比較不做 |
 | LLM 第二階段：評審模型、檢查清單判斷、規則外的風險 | 待做；評審需先與人工判斷校準 |
 
 ## 已知限制
