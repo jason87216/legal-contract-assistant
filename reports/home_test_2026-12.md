@@ -26,7 +26,7 @@
 
 ## 環境補齊與驗證（使用者另行授權後）
 
-全部在 `D:\ai_class\projects\legal-contract-assistant` 執行，僅更新此專案 `.venv`。套件快取位於專案 `.cache/uv`；沒有變更全域工具、顯示卡驅動、requirements 檔案或 `.env`。
+全部在 `<專案根目錄>` 執行，僅更新此專案 `.venv`。套件快取位於專案 `.cache/uv`；沒有變更全域工具、顯示卡驅動、requirements 檔案或 `.env`。
 
 硬體檢查：`nvidia-smi` 回報 RTX 5070、驅動版本 621.01、CUDA UMD Version 13.5。依 PyTorch 官方 Windows CUDA 安裝方式，選用官方列出的 `torch==2.14.1` 與 CUDA 13.2 套件庫。
 
@@ -137,9 +137,9 @@ git log -1 --format='%H %s'
 
 其餘原本已在暫存區的 12 份檔案保留後一併提交。第一次沙箱內 `git fetch` 遇到 `.git/FETCH_HEAD` 寫入權限不足；沙箱外執行成功。推送指令失敗，錯誤為 `Invalid username or token`／`Authentication failed`；之後由 GitHub 工具完成備份。
 
-曾建立獨立工作目錄 `C:\Users\Jason\.codex\worktrees\home-test-github\legal-contract-assistant`，版本也是 `fdf5e24`。在該目錄用原虛擬環境嘗試執行 `python.exe -m pytest -q`，但在 pytest 啟動時因 `No usable temporary directory found` 中止，沒有收集或執行測試。備份完成後改在原專案目錄切換分支，直接沿用原有環境，沒有複製 `.env`。
+曾建立獨立工作目錄 `<Codex 工作目錄>`，版本也是 `fdf5e24`。在該目錄用原虛擬環境嘗試執行 `python.exe -m pytest -q`，但在 pytest 啟動時因 `No usable temporary directory found` 中止，沒有收集或執行測試。備份完成後改在原專案目錄切換分支，直接沿用原有環境，沒有複製 `.env`。
 
-該獨立工作目錄尚保留：嘗試用應用程式的封存功能收回時，回報 `The task's primary checkout cannot be removed`；沒有強制刪除或修改它。實際有效的完整測試嘗試與本報告均位於 `D:\ai_class\projects\legal-contract-assistant`，後續請明確使用此原專案路徑。
+該獨立工作目錄尚保留：嘗試用應用程式的封存功能收回時，回報 `The task's primary checkout cannot be removed`；沒有強制刪除或修改它。實際有效的完整測試嘗試與本報告均位於 `<專案根目錄>`，後續請明確使用此原專案路徑。
 
 目前原專案分支已是 `docs/contract-test-set`，提交為 `fdf5e24`，受追蹤檔案沒有未提交修改。環境模組存在性檢查結果：`pytest=True`；`docx=False`、`pypdf=False`、`torch=False`、`sentence_transformers=False`。只確認 `.env` 存在，沒有讀取、印出或複製其內容，也沒有驗證 Gemini 金鑰。
 

@@ -1,5 +1,5 @@
 {
-  "folder": "D:\\ai_class\\projects\\legal-contract-assistant\\reports\\model_comparison_2026-12\\20261201-020455-gemini-gemini-3.8-flash",
+  "folder": "reports\\model_comparison_2026-12\\20261201-020455-gemini-gemini-3.8-flash",
   "arms": {
     "baseline": {
       "reports": 18,
