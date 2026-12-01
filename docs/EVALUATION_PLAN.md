@@ -7,14 +7,21 @@
 | 資料 | 位置 | 用途 | 能否用來調整規則 |
 | --- | --- | --- | --- |
 | 調整集 | `tw_contract_review_testpack_v1.zip`（90 筆）、`eval/generated_cases/`（Antigravity 產生 110 筆）、`eval/judgment_clauses.jsonl`（判決書引述的條款 30 條，2026-11-26 起）、`eval/contract_testset/`（題庫案例寫成的整份合約 31 份，2026-11-27 起）、`eval/judgment_heldout.jsonl`（判決條款 32 條，2026-11-30 起，見第 5b 步） | 回歸測試：改規則後不能變差 | 可以；分數不代表準確率 |
-| 範本集（待建） | 官方定型化契約範本 | 誤報：合法條款不應被判成風險 | 只能謹慎修誤報 |
+| 範本集（違約金類 13 條） | 官方定型化契約範本 | 誤報：合法條款不應被判成風險 | 只能謹慎修誤報 |
 
 判決集、題庫合約集、第二批判決條款第一次評分時，規則都沒有依它們調整過，那次的分數記在第 5、5b、6 步；之後依結果改了規則或分工，所以都改列調整集。規則在沒看過的資料上的表現，只有這三次第一次評分。
 
 ## 規則與 LLM 的分工（使用者決定，2026-11-30）
 
 - 違約金、賠償、罰款、計罰、沒收、遲延利息：規則只負責標出，不看有沒有上限、酌減等字眼；有沒有風險由 LLM 依上下文判斷，判定沒有風險時報告標「低風險（已檢查）」。這類規則在種子檔標 `"llm_review": true`（`shared_high_penalty`、`labor_high_resignation_penalty`、`sale_high_deposit_forfeited`、`lease_high_deposit_forfeit`）。
-- 沒有 LLM 時（noop），這些命中照規則列為風險，報告不提「交給 LLM」。
+- 2026-12-01 擴大（使用者認為一般規則比例太高）：Antigravity（Gemini 4 Neon High）逐條分類 87 條比對規則，提出 48 條該交 LLM、9 條該加門檻（全為推論，未實跑）；Claude Code 以自擬的合法寫法實跑規則查證。只改兩邊都確認的部分：
+  - 再交 LLM 9 條：`labor_medium_minimum_service`、`labor_high_exempt_hours_claim`、`labor_medium_confidentiality_overbroad`、`labor_medium_rules_by_later_notice`、`shared_high_terms_by_later_notice`、`sale_medium_full_payment_before_delivery`、`work_medium_price_adjustment_barred`、`work_medium_unilateral_change_no_price`、`mandate_medium_free_subdelegation`（共 13 條 `llm_review`）。
+  - 加門檻 2 條：限制提前清償同句寫明三年以內不觸發（金管會購屋貸款範本）；只拋棄先訴抗辯權不觸發（民法 §746①）。
+  - 修否定句：「不得」裡的「得」曾被當成「得（可以）」，6 條規則的許可用語前加排除；保證金規則排除「不得收取保證金」這類禁止句。
+  - 提示詞的【需你判斷】改為通用寫法，要 LLM 先看各項「適用說明」列的合法條件。
+  - 驗證：`eval/lawful_probes.jsonl` 11 條自擬合法寫法（標註經使用者確認），修改前全部命中一般規則，修改後 0 條；`tests/test_rule_split.py` 另確認典型違規寫法仍會觸發。
+  - 其餘建議（agy 的 P0 尚有 5 條、P1 約 16 條、P2 約 12 條，以及 7 條缺漏規則不該一律拉高等級）未做，列入尚未完成。agy 的逐條分析全文：`docs/RULE_SPLIT_REVIEW_2026-12-01.md`。
+- 沒有 LLM 時（noop），這些命中仍計入風險等級，但逐項建議標「需人工確認」，整體等級附上「若確認都合理則為某等級」（2026-12-01 起）。
 - 其他規則照舊由規則判斷，包括利率、押金上限等有明確界線的規則（Codex 與 Antigravity 都指出這類規則仍有適用範圍與數值讀取的問題，見已知限制）。
 - 字面上看不出的風險（雙方代理、加班起算時點）加進 `llm_checklist_seed.json`。
 - 評測裡，`llm_review` 規則在正常條款或低風險案例上的命中不算誤報，另外列出數量（報告寫「標出交 LLM」）；測試包的風險等級落在「全部判低風險」與「全部算風險」之間就算對。沒有 LLM 時這些命中在產品上會顯示為風險，數量就是報告裡列的那個。
@@ -265,6 +272,10 @@ $key = $env:LCA_GEMINI_API_KEY
 - 第二個模型（2026-12-01 決定，同樣 10 條比較）：OpenAI 相容的端點都能跑，設定沿用 `LCA_OPENAI_BASE_URL`、`LCA_OPENAI_MODEL`、`LCA_OPENAI_API_KEY`。NVIDIA GLM 預設思考量曾逾時，所以加 low 與 240 秒：
   `.venv\Scripts\python.exe -m scripts.evaluate_system run --provider openai --reasoning-effort low --timeout 240`
   本機模型（Ollama、LM Studio）把 `LCA_OPENAI_BASE_URL` 指到 localhost 即可，不需要金鑰。只有 10 條，模型間的差距只當參考。
+- 範本集（`eval/template_clauses.jsonl`，2026-12-01 加入）：判決條款裡交給 LLM 的正常條款只有 4 條，量不出 LLM 會不會誤報，所以從官方定型化契約範本摘 13 條違約金類條款，全部標為正常：住宅租賃 3、預售屋買賣 5、個人購屋貸款 3、不動產委託銷售 2。13 條都只命中違約金類規則，所以只有規則時全部是誤報（13/13）。範本只是主管機關的參考範本，不是法定強制規定；標正常的依據是「主管機關擬訂、供消費者參考」。範本留白處填入範本允許的上限或下限，寫在每條的 `note`。措辭比真實合約規矩，這批只證明標準寫法不會誤報。室內裝修範本的網站擋下自動下載，沒有收。另外計分：
+  `.venv\Scripts\python.exe -m scripts.evaluate_system run --set templates`（13 條 x 2 次 = 26 次呼叫）
+- 合法寫法集（`eval/lawful_probes.jsonl`，2026-12-01 加入）：測新交給 LLM 的非違約金規則，11 條中 9 條交 LLM。自擬、依法條撰寫，標註經使用者確認，但未經法院或主管機關確認，只當壓力測試：
+  `.venv\Scripts\python.exe -m scripts.evaluate_system run --set probes`（9 條 x 2 次 = 18 次呼叫）
 - 解析器另以 2026-12-01 NVIDIA GLM 回覆的 5 項核對（4 項判定一致，1 項 Codex 標「沒有判定」、解析器標無法解析），樣本小。
 - 限制：單條條款缺少合約其他部分；提示詞裡也會帶入單條觸發的「合約未約定」項目（不影響計分）。錨定（LLM 是否附和規則標記）不測（2026-12-01 決定縮小範圍）。
 
@@ -279,7 +290,7 @@ $key = $env:LCA_GEMINI_API_KEY
 
 | 項目 | 狀態 |
 | --- | --- |
-| 範本集：官方範本轉文字，跑規則看誤報 | 待建 |
+| 範本集：官方範本轉文字，跑規則看誤報 | 縮小範圍：只收違約金類條款 13 條，用於系統層評測（第 7b 步）；整份範本跑規則不做 |
 | 判決集：6 類合約各 5 條短條款 | 已審核，依審核調整規則後改列調整集 |
 | 判決集計分 | 已完成（`scripts/evaluate_judgments.py`） |
 | 題庫合約集：考題種子寫成整份合約 31 份 | 已計分，依結果調整規則後改列調整集（`scripts/evaluate_contracts.py`） |
@@ -288,6 +299,7 @@ $key = $env:LCA_GEMINI_API_KEY
 | 去掉標籤後重跑 | 待做：檢索的向量與混合、LLM 評測（需要 GPU 與 key，在家跑） |
 | 系統層評測：判決條款經規則加 LLM，計最後呈現的判斷 | 已寫（`scripts/evaluate_system.py`，見第 7b 步），noop 驗證流程；真的呼叫模型待在家跑。錨定比較不做 |
 | LLM 第二階段：評審模型、檢查清單判斷、規則外的風險 | 待做；評審需先與人工判斷校準 |
+| 規則與 LLM 分工擴大的其餘部分 | 2026-12-01 只做兩邊都確認的 9 條交 LLM、2 條加門檻與否定句修正；agy 其餘建議（含分期加速到期 1/5、遲付租金二個月等門檻、7 條缺漏規則與風險等級脫鉤）待做，每交一類規則給 LLM 要補該類的正常條款 |
 
 ## 已知限制
 

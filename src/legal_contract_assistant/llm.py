@@ -108,7 +108,7 @@ class NoopLLMProvider:
 ## 一、合約基本判斷
 - 合約類型：{context.contract_type_label}
 - 審查立場：{context.review_perspective_label}
-- 整體風險等級：{context.risk_level}
+- 整體風險等級：{_noop_risk_level(context)}
 - 審查信心：{context.confidence_label}
 - 審查方式：本地 SQLite 法條快取 + 規則式初步判斷
 - 模型設定：{context.model_config.label}（dry-run，不呼叫外部 API）
@@ -158,6 +158,14 @@ def _contract_intro(context: "ReviewContext") -> str:
     )
 
 
+def _noop_risk_level(context: "ReviewContext") -> str:
+    """The rules-only level; when 需人工確認 items raise it, also the level if they are all fine."""
+    lower = getattr(context, "risk_level_without_llm_review", "") or context.risk_level
+    if lower == context.risk_level:
+        return context.risk_level
+    return f"{context.risk_level}（標為「需人工確認」的項目若確認都合理，則為{lower}）"
+
+
 def _detailed_suggestions(context: "ReviewContext") -> str:
     """One entry per matched rule: clause, the rule's own articles, the rule's suggestion."""
     findings = getattr(context, "risk_findings", ())
@@ -175,7 +183,9 @@ def _detailed_suggestions(context: "ReviewContext") -> str:
             "\n".join(
                 [
                     f"{index}. 問題：{finding.theme}（{finding.level}）",
-                    "   - 合約狀態：合約已明確約定，條款內容需檢討",
+                    "   - 合約狀態：需人工確認（規則只認出用詞，是否不利要看上下文，見適用說明）"
+                    if getattr(finding, "llm_review", False)
+                    else "   - 合約狀態：合約已明確約定，條款內容需檢討",
                     f"   - 觸發條款：「{finding.clause_excerpt}」",
                     f"   - 對應法條：{finding.citations}",
                     *([f"   - 適用說明：{finding.basis_note}"] if finding.basis_note else []),
@@ -667,8 +677,9 @@ def _build_user_prompt(context: "ReviewContext") -> str:
         getattr(finding, "llm_review", False) for finding in getattr(context, "risk_findings", ())
     )
     judgment_rules = (
-        "- 標為【需你判斷】的風險，規則只認出用詞（例如違約金、賠償、沒收、遲延利息），"
-        "有沒有風險要由你依條款上下文判定：是否雙方對等、金額與實際損害是否相當、是否只是限制或排除這類責任。"
+        "- 標為【需你判斷】的風險，規則只認出用詞，同樣的寫法可能合法也可能不利，"
+        "有沒有風險要由你依條款上下文判定：先看該項的「適用說明」列出的合法條件與例外（例如有無對價或補償、期間或金額是否合理、是否經法定程序），"
+        "違約金、賠償、沒收、遲延利息類另看是否雙方對等、金額與實際損害是否相當、是否只是限制或排除這類責任。"
         "每項都要引述觸發條款原句，判定「有風險」或「低風險」並說明理由；判定低風險的仍要列出，標示「低風險（已檢查）」。\n"
         f"- 整體風險等級：下方的「{context.risk_level}」把【需你判斷】的項目都算成風險；"
         f"若這些項目你全部判定為低風險，整體等級為「{getattr(context, 'risk_level_without_llm_review', '') or context.risk_level}」。"

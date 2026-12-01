@@ -20,7 +20,7 @@ after the rule theme and after the quoted trigger text, the first of 有風險 /
 where it cannot be found, or where two places disagree, are listed, not guessed.
 Checked against the 42 items hand-sorted from the 2026-12-01 Gemini run: all agree.
 
-    python -m scripts.evaluate_system run [--runs 2] [--ids A,B | --all]
+    python -m scripts.evaluate_system run [--runs 2] [--ids A,B | --set templates | --all]
     python -m scripts.evaluate_system run --provider openai --reasoning-effort low --timeout 240
     python -m scripts.evaluate_system score reports/system_eval/<run folder>
 
@@ -61,8 +61,17 @@ from src.legal_contract_assistant.statute_tools import StatuteRetrievalTool
 SETS = {
     "tuning": ROOT / "eval" / "judgment_clauses.jsonl",
     "heldout": ROOT / "eval" / "judgment_heldout.jsonl",
+    # Penalty-type clauses from official model contracts; all normal (added 2026-12-01).
+    "templates": ROOT / "eval" / "template_clauses.jsonl",
+    # Lawful wordings that hard rules flagged before 2026-12-01; labels checked by the user.
+    "probes": ROOT / "eval" / "lawful_probes.jsonl",
 }
-SET_NAMES = {"tuning": "調整集（第一批判決條款）", "heldout": "保留測試集（第二批判決條款）"}
+SET_NAMES = {
+    "tuning": "調整集（第一批判決條款）",
+    "heldout": "保留測試集（第二批判決條款）",
+    "templates": "範本集（官方定型化契約範本條款，全為正常）",
+    "probes": "合法寫法集（自擬，原本被一般規則誤判，全為正常）",
+}
 # All four normal clauses handed to the LLM, plus one risk clause per contract
 # type that only llm_review rules flag (held-out set first; it has no loan clause).
 SAMPLE_IDS = (
@@ -127,6 +136,8 @@ def _selected(rows: list[dict[str, Any]], args: argparse.Namespace) -> list[dict
     llm_rows = [r for r in rows if r["soft_rules"] and not r["hard_rules"]]
     if args.all:
         return llm_rows
+    if getattr(args, "set", ""):
+        return [r for r in llm_rows if r["set"] == args.set]
     ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else list(SAMPLE_IDS)
     by_id = {r["id"]: r for r in llm_rows}
     unknown = [i for i in ids if i not in by_id]
@@ -333,9 +344,9 @@ def _ratio(a: int, b: int) -> str:
 
 def to_markdown(summary: dict[str, Any]) -> str:
     out = [
-        "# 系統層評測（判決條款：規則＋LLM）",
+        "# 系統層評測（條款：規則＋LLM）",
         "",
-        "每條判決條款最後呈現的判斷：一般規則觸發即為風險；只有違約金類（llm_review）規則觸發時，採用 LLM 對【需你判斷】項目的判定；"
+        "每條條款最後呈現的判斷：一般規則觸發即為風險；只有違約金類（llm_review）規則觸發時，採用 LLM 對【需你判斷】項目的判定；"
         "沒有規則觸發為正常。只把交給 LLM 的條款送進產品流程；單條條款缺少合約其他部分，LLM 判斷時的資訊比實際合約少。"
         "判定從報告中規則主題緊接的文字與被引述的觸發原句後面讀出（排除「有沒有風險」等問句），讀不到或前後矛盾時列為無法解析，不代為推測。"
         "解析方式曾以 2026-12-01 在家 Gemini 回覆的 42 項人工整理結果核對，42 項一致。",
@@ -383,6 +394,7 @@ def main() -> None:
     run_parser.add_argument("--runs", type=int, default=2, help="runs per clause (stability)")
     run_parser.add_argument("--ids", default="", help="comma-separated clause ids instead of the default sample")
     run_parser.add_argument("--all", action="store_true", help="every clause handed to the LLM")
+    run_parser.add_argument("--set", default="", choices=("", *SETS), help="every clause of one set handed to the LLM")
     run_parser.add_argument("--rpm", type=float, default=8.0, help="requests per minute")
     run_parser.add_argument("--temperature", type=float, default=0.2)
     run_parser.add_argument("--out-dir", default=str(ROOT / "reports" / "system_eval"))

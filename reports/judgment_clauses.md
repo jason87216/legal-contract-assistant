@@ -34,7 +34,7 @@
 | labor_01 | risk | 抓到 | labor_high_resignation_penalty、labor_medium_minimum_service、shared_high_penalty | shared_high_penalty* | 勞動基準法§15-1 |
 | labor_02 | normal | 正常 | — | — | — |
 | labor_03 | risk | 抓到 | labor_high_resignation_penalty、labor_medium_minimum_service、shared_high_penalty | shared_high_penalty* | 勞動基準法§15-1 |
-| labor_04 | risk | 抓到 | labor_medium_confidentiality_overbroad | labor_medium_confidentiality_overbroad | 勞動基準法§9-1 |
+| labor_04 | risk | 抓到 | labor_medium_confidentiality_overbroad | labor_medium_confidentiality_overbroad* | 勞動基準法§9-1 |
 | labor_05 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | 勞動基準法§9-1 |
 | sale_01 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | 民法§250✓、民法§252✓ |
 | sale_02 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | — |

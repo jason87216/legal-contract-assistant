@@ -49,6 +49,16 @@ def test_sample_is_the_agreed_ten_clauses_handed_to_the_llm() -> None:
     assert len({row["contract_type"] for row in sample}) == 6
 
 
+def test_template_set_is_normal_clauses_handed_to_the_llm(tmp_path) -> None:
+    rows = [row for row in ev.clause_rows() if row["set"] == "templates"]
+    assert len(rows) == 13
+    assert all(row["label"] == "normal" and row["source_kind"] == "官方定型化契約範本" for row in rows)
+    # Each must reach the LLM, or the set would not test whether the LLM dismisses it.
+    assert all(row["soft_rules"] and not row["hard_rules"] for row in rows)
+    picked = ev._selected(ev.clause_rows(), _args(tmp_path, ids="", set="templates"))
+    assert [r["id"] for r in picked] == [r["id"] for r in rows]
+
+
 def _fake_gemini(url, headers, body):  # noqa: ANN001
     # Judge every flagged item low risk, quoting it the way the prompt asks.
     excerpts = re.findall(r"觸發條款：「(.+?)」", json.dumps(body, ensure_ascii=False))
@@ -63,7 +73,7 @@ def _args(tmp_path, **overrides) -> argparse.Namespace:
     values = dict(
         model="gemini-test", provider="gemini", runs=2, rpm=60000, temperature=0.0,
         ids="H-lease-1,H-lease-2", all=False, out_dir=str(tmp_path / "out"), resume="",
-        reasoning_effort="", timeout=120.0,
+        reasoning_effort="", timeout=120.0, set="",
     )
     values.update(overrides)
     return argparse.Namespace(**values)
