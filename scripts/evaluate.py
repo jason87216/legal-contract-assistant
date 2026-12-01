@@ -76,10 +76,22 @@ def rule_citations(rule_ids: list[str]) -> set[tuple[str, str]]:
     return {basis for rule in DEFAULT_REVIEW_RULES if rule.rule_id in wanted for basis in rule.legal_basis}
 
 
+def strip_front_matter(text: str) -> str:
+    """Drop a leading YAML header (`---` ... `---`). The testpack files open with
+    one that holds the expected level, themes and scenario, so leaving it in the
+    contract text would show the answer to the rules, retrieval and the LLM."""
+    if not text.startswith("---\n"):
+        return text
+    end = text.find("\n---\n", 4)
+    return text if end == -1 else text[end + len("\n---\n"):].lstrip("\n")
+
+
 def load_cases(zip_path: Path) -> list[dict[str, Any]]:
     with zipfile.ZipFile(zip_path) as archive:
         payload = archive.read(f"{TESTPACK_ROOT}/test_cases.jsonl").decode("utf-8")
     cases = [json.loads(line) for line in payload.splitlines() if line.strip()]
+    for case in cases:
+        case["contract_text"] = strip_front_matter(case["contract_text"])
     if len(cases) != 90:
         raise ValueError(f"Expected 90 cases, found {len(cases)}")
     ids = [case["case_id"] for case in cases]
