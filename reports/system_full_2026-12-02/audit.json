@@ -1,0 +1,63 @@
+{
+  "native_evidence_files_verified": 282,
+  "base_commit": "7b2ec7c5a37a265c85352122ce35bbea46e923cb",
+  "head_verification": "read-only Git HEAD and ref files; stalled CLI helper stopped without repository mutation",
+  "source_files_verified": 29,
+  "sensitive_output_scan": "passed",
+  "models": {
+    "gemini": {
+      "folder": "20261202-024009-gemini-flash-latest",
+      "execution": {
+        "reports": 138,
+        "errors": 0,
+        "empty_successes": 0,
+        "success_without_request": 0,
+        "usage": {
+          "requests": 141,
+          "retries": 0,
+          "seconds": 3280.87,
+          "prompt_tokens": 1044584,
+          "output_tokens": 342395
+        },
+        "started": "2026-12-02T02:40:09",
+        "completed": "2026-12-02T03:35:01",
+        "wall_seconds": 3292.0
+      },
+      "counts": {
+        "wrongly_dismissed": 4,
+        "correctly_dismissed": 20,
+        "correctly_kept": 12,
+        "kept_false_alarm": 3,
+        "unstable": 4,
+        "unparsed": 3
+      }
+    },
+    "nvidia": {
+      "folder": "20261202-024022-z-ai_glm-5.3-flash",
+      "execution": {
+        "reports": 138,
+        "errors": 0,
+        "empty_successes": 0,
+        "success_without_request": 0,
+        "usage": {
+          "requests": 142,
+          "retries": 0,
+          "seconds": 9877.36,
+          "prompt_tokens": 1115488,
+          "output_tokens": 335548
+        },
+        "started": "2026-12-02T02:40:23",
+        "completed": "2026-12-02T05:25:15",
+        "wall_seconds": 9892.0
+      },
+      "counts": {
+        "wrongly_dismissed": 1,
+        "correctly_dismissed": 7,
+        "correctly_kept": 14,
+        "kept_false_alarm": 11,
+        "unstable": 10,
+        "unparsed": 3
+      }
+    }
+  }
+}
