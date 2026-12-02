@@ -44,6 +44,7 @@ Copy-FilteredTree -Source (Join-Path $ProjectRoot "src") -Destination (Join-Path
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "frontend\dist") -Destination (Join-Path $ReleaseDir "frontend") -Recurse
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "START_HERE.zh-TW.md") -Destination $ReleaseDir
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "README.md") -Destination $ReleaseDir
+Copy-Item -LiteralPath (Join-Path $ProjectRoot "LICENSE") -Destination $ReleaseDir
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "RELEASE_NOTES.md") -Destination $ReleaseDir
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "USER_GUIDE.zh-TW.md") -Destination $ReleaseDir
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "requirements.txt") -Destination $ReleaseDir

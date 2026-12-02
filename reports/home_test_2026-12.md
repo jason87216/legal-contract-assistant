@@ -2,9 +2,9 @@
 
 依據：`legal-contract-assistant_在家測試說明書.md`。
 
-發布註記：評測完成後，使用者另行授權提交與推送成果，不合併。下文保留各執行階段的歷史狀態；console、安裝、pytest 與逐次 API 日誌僅在本機保留，GitHub 發布摘要及原始評測回覆。新模型比較見 [Gemini 與 NVIDIA 評測](model_comparison_2026-12/report.md)。
+發布註記：評測完成後，使用者另行授權提交與推送成果，不合併。下文保留各執行階段的歷史狀態；console、安裝、pytest 與逐次 API 日誌僅在本機保留，GitHub 發布摘要及原始評測回覆。新模型比較見 `model_comparison_2026-12/report.md`（已移除）。
 
-> **2026-12-02 移除**：本文第 3、4 步的 LLM 結果 `llm_eval/20261201-011258-gemini-flash-latest/` 有 9／18 份輸入帶測試包標籤（見 f9c4f31），合併前已刪除，下文連結失效；要看可從提交 c78b549 取回。去標籤後的重跑見 [home_test_2026-12-02.md](home_test_2026-12-02.md)。
+> **2026-12-02 移除**：本文第 3、4 步的 LLM 結果 `llm_eval/20261201-011258-gemini-flash-latest/` 有 9／18 份輸入帶測試包標籤（見 f9c4f31），合併前已刪除，下文連結失效；要看可從提交 c78b549 取回。`model_comparison_2026-12/` 同樣有測試包答案標籤外洩（見 `f9c4f31`），已自 `main` 移除，原始檔可從提交 `bfe4e86` 取回。去標籤後的重跑與全量比較見 [home_test_2026-12-02.md](home_test_2026-12-02.md) 與 [system_full_2026-12-02.md](system_full_2026-12-02.md)。
 
 ## 執行狀態
 

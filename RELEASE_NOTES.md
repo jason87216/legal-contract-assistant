@@ -57,6 +57,7 @@ start-gui.vbs
 
 release zip 應包含：
 
+- `LICENSE`
 - `src/`
 - `frontend/dist/`
 - `requirements.txt`

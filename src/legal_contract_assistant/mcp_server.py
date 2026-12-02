@@ -38,7 +38,7 @@ def create_mcp_server():
         """Search Taiwan statute articles by query text and optional contract mode.
 
         scope "all" searches every imported article; "curated" only the articles
-        annotated for contract review (sale, labor, lease).
+        annotated for contract review (sale, labor, lease, work, mandate, loan).
         """
         return {
             "articles": tools.search_statutes(

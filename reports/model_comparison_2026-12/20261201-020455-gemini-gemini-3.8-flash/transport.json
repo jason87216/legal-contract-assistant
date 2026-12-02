@@ -1,9 +1,0 @@
-{
-  "provider": "gemini",
-  "model": "gemini-3.8-flash",
-  "base_url": "https://generativelanguage.googleapis.com/v1beta",
-  "model_setting": "LCA_GEMINI_MODEL",
-  "configuration_source": ".env then process environment",
-  "adapter": "Existing evaluator and prompts; existing provider classes; OpenAI token usage mapped to evaluator fields",
-  "scorer_changed": false
-}

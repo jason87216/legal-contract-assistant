@@ -326,4 +326,4 @@ $key = $env:LCA_GEMINI_API_KEY
 - 測試包標籤外洩（2026-12-01 在家的 Codex 發現 LLM 輸入含標籤，Claude Code 查證並擴大範圍）：測試包 90 份合約文字開頭都有 YAML 標頭（`expected_risk_level`、`expected_risk_themes`、`scenario`、`note`），`load_cases()` 原本整段保留，規則、檢索與 LLM 都看得到答案。已改為讀取時去掉標頭（`strip_front_matter()`）。修正前後在同一環境比較：
   - 規則（測試包 90 筆）：逐案比對所有欄位，0 筆改變，規則分數不受影響。
   - 檢索（關鍵字）：`full_curated` 由 R@5 0.40／R@12 0.58／MRR 0.226 降為 0.32／0.42／0.136；`clause_curated` 由 0.44／0.58／0.347 變為 0.44／0.56／0.345。修正前的整份合約檢索分數有一部分來自標籤裡的風險主題詞。向量與混合要重跑才知道。
-  - LLM：`eval/llm_cases.json` 的 18 份中，來自測試包的 9 份（sale、lease、labor 各 3 份）曾帶標籤。2026-12-01 在家跑的 Gemini 與 NVIDIA 結果（`reports/llm_eval/20261201-*`、`reports/model_comparison_2026-12/`）因此不是盲測，要重跑。產生案例 110 筆、題庫合約、判決條款沒有這種標頭。
+  - LLM：`eval/llm_cases.json` 的 18 份中，來自測試包的 9 份（sale、lease、labor 各 3 份）曾帶標籤。2026-12-01 在家跑的 Gemini 與 NVIDIA 結果（`reports/llm_eval/20261201-*`、`reports/model_comparison_2026-12/`）因輸入帶標籤已自 `main` 移除，可分別從提交 `c78b549`、`bfe4e86` 取回。去標籤後的重跑見 `reports/home_test_2026-12-02.md`。產生案例 110 筆、題庫合約、判決條款沒有這種標頭。

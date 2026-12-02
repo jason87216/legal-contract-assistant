@@ -85,7 +85,7 @@ Dry-run 使用本機規則與法條資料，適合離線測試與面試展示。
 
 法條工具：
 
-- search_statutes：`scope` 為 `curated`（38 條精選法條）或 `all`（全部匯入條文）。報告的候選檢索使用 `curated`；MCP 與模型工具呼叫預設 `all`
+- search_statutes：`scope` 為 `curated`（約 550 條精選候選法條，包含各類契約條文範圍、審查規則引用法條與 38 條人工標註主題條文）或 `all`（全部匯入條文）。報告的候選檢索使用 `curated`；MCP 與模型工具呼叫預設 `all`
 - retrieve_candidate_articles：從合約文字擷取法律用語，檢索精選法條
 - lookup_article：精確條號查詢，涵蓋全部匯入條文
 - statute_source_info：資料來源、授權、資料日期與各法律條數
@@ -152,8 +152,8 @@ Release 應包含執行所需 backend、frontend/dist、requirements、啟動腳
 - frontend：React / TypeScript GUI
 - tests：規則、檢索、Provider 與 API 測試
 - docs：架構與維護文件
-- START_HERE.zh-TW.md：一般使用者快速开始
-- USER_GUIDE.zh-TW.md：繁体中文操作手册
+- START_HERE.zh-TW.md：一般使用者快速開始
+- USER_GUIDE.zh-TW.md：繁體中文操作手冊
 - RELEASE_NOTES.md：發布環境、隱私與限制
 
 ## 維護原則
