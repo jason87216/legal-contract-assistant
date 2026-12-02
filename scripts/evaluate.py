@@ -17,6 +17,7 @@ from src.legal_contract_assistant.contract_review import (
     HIGH_RISK_MIN_RULES,
     ContractReviewService,
     classify_contract_type,
+    strip_frontmatter,
 )
 from src.legal_contract_assistant.llm import NoopLLMProvider
 from src.legal_contract_assistant.review_rules import DEFAULT_REVIEW_RULES
@@ -79,11 +80,9 @@ def rule_citations(rule_ids: list[str]) -> set[tuple[str, str]]:
 def strip_front_matter(text: str) -> str:
     """Drop a leading YAML header (`---` ... `---`). The testpack files open with
     one that holds the expected level, themes and scenario, so leaving it in the
-    contract text would show the answer to the rules, retrieval and the LLM."""
-    if not text.startswith("---\n"):
-        return text
-    end = text.find("\n---\n", 4)
-    return text if end == -1 else text[end + len("\n---\n"):].lstrip("\n")
+    contract text would show the answer to the rules, retrieval and the LLM.
+    Uses the product's own strip_frontmatter so both paths remove the same header."""
+    return strip_frontmatter(text).lstrip("\r\n")
 
 
 def load_cases(zip_path: Path) -> list[dict[str, Any]]:

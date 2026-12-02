@@ -207,7 +207,8 @@ class ContractReviewService:
         contract_type: str | None = None,
         review_perspective: str = "neutral",
     ) -> ReviewContext:
-        normalized = contract_text.strip()
+        # Retrieval and the LLM read this text too, not only the rules.
+        normalized = strip_frontmatter(contract_text.strip()).strip()
         detected_type = contract_type or "unknown"
         confidence = "high" if contract_type else "low"
         focus_topics = detect_focus_topics(normalized)
@@ -239,6 +240,7 @@ class ContractReviewService:
             risk_themes,
             risk_theme_citations(review_rules),
             candidate_result.get("articles", []),
+            [article for finding in risk_findings for article in finding.articles],
         )
 
         from .llm import REPORT_SYSTEM_PROMPT, ModelConfig
@@ -421,8 +423,19 @@ def clause_excerpt(text: str, start: int, end: int, max_length: int = 120) -> st
     return ("…" if begin > 0 else "") + excerpt + ("…" if begin + max_length < len(sentence) else "")
 
 
+# A leading YAML header (`---` / `key: value` lines / `---`), as in the testpack
+# files whose header holds the expected answer. The first line inside must look
+# like a YAML key, so a contract that merely opens with a `---` rule keeps its text.
+_FRONTMATTER_RE = re.compile(
+    r"\A﻿?---[ \t]*\r?\n[A-Za-z_][\w-]*[ \t]*:.*?\r?\n---[ \t]*(?:\r?\n|\Z)", re.S
+)
+
+
 def strip_frontmatter(contract_text: str) -> str:
-    return re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", contract_text, flags=re.S)
+    return _FRONTMATTER_RE.sub("", contract_text, count=1)
+
+
+RELATED_ARTICLE_LIMIT = 8
 
 
 def collect_related_articles(
@@ -432,10 +445,19 @@ def collect_related_articles(
     risk_themes: list[str] | None = None,
     citation_map: dict[str, tuple[tuple[str, str], ...]] | None = None,
     candidate_articles: list[dict] | None = None,
+    finding_articles: list[StatuteArticle] | None = None,
 ) -> list[StatuteArticle]:
+    """finding_articles: the triggered rules' own legal basis. With the theme
+    citations they are the required articles, kept in full."""
     seen: set[tuple[str, str]] = set()
     articles: list[StatuteArticle] = []
     citations = citation_map or RISK_THEME_CITATIONS
+
+    for article in finding_articles or []:
+        key = (article.law_name, article.article_no)
+        if key not in seen:
+            seen.add(key)
+            articles.append(article)
 
     for theme in risk_themes or []:
         for law_name, article_no in citations.get(theme, ()):
@@ -446,6 +468,7 @@ def collect_related_articles(
             if key not in seen:
                 seen.add(key)
                 articles.append(result.article)
+    required_count = len(articles)
 
     for topic in topics:
         for article in statute_lookup.search_by_contract_and_topic(contract_type, topic):
@@ -471,7 +494,10 @@ def collect_related_articles(
             if key not in seen:
                 seen.add(key)
                 articles.append(article)
-            if len(articles) >= 8:
+            if len(articles) >= RELATED_ARTICLE_LIMIT:
                 break
 
-    return articles[:8]
+    # Articles cited by triggered rules come first and are never cut: the prompt
+    # asks the model to cite each finding's own articles, so their text must be
+    # there. Only the supplementary articles after them share the limit.
+    return articles[: max(RELATED_ARTICLE_LIMIT, required_count)]

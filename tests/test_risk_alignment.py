@@ -1,5 +1,7 @@
 """Each matched risk must carry its own clause, articles and suggestion."""
 
+import pytest
+
 from src.legal_contract_assistant.contract_review import (
     ContractReviewService,
     clause_excerpt,
@@ -220,6 +222,37 @@ def test_llm_review_findings_are_marked_in_the_model_prompt(tmp_path) -> None:
     assert "低風險（已檢查）" not in _build_user_prompt(plain)
 
 
+def test_rule_cited_articles_are_never_cut(tmp_path) -> None:
+    from src.legal_contract_assistant.contract_review import RELATED_ARTICLE_LIMIT, collect_related_articles
+
+    lookup = _service(tmp_path).statute_lookup
+    cited = [lookup.lookup("民法", str(no), allow_live_query=False).article for no in range(421, 433)]
+    assert all(cited) and len(cited) > RELATED_ARTICLE_LIMIT
+
+    articles = collect_related_articles(lookup, "lease", ["repair", "rent"], finding_articles=cited)
+    assert articles[: len(cited)] == cited  # all required articles, first
+    assert len(articles) == len(cited)  # no supplementary article beyond the limit
+
+    few = collect_related_articles(lookup, "lease", ["repair", "rent"], finding_articles=cited[:2])
+    assert few[:2] == cited[:2] and len(few) == RELATED_ARTICLE_LIMIT
+
+
+def test_yaml_header_never_reaches_retrieval_or_the_model(tmp_path) -> None:
+    header = "---\r\ncase_id: lease_21\r\nexpected_risk_level: 高風險\r\nexpected_risk_themes:\r\n  - 押金\r\n---\r\n"
+    context = _service(tmp_path).build_context(header + "出租人與承租人約定租金每月一萬元。", contract_type="lease")
+
+    assert context.contract_text == "出租人與承租人約定租金每月一萬元。"
+    assert "expected_risk" not in " ".join(context.extracted_keywords)
+
+
+def test_contract_opening_with_a_rule_line_keeps_its_text() -> None:
+    from src.legal_contract_assistant.contract_review import strip_frontmatter
+
+    text = "---\n第一條 租金每月一萬元。\n---\n第二條 押金二個月。"
+    assert strip_frontmatter(text) == text
+    assert strip_frontmatter("﻿---\nnote: x\n---\n本文") == "本文"
+
+
 def test_deposit_cap_reads_decimal_months(tmp_path) -> None:
     service = _service(tmp_path)
 
@@ -228,10 +261,62 @@ def test_deposit_cap_reads_decimal_months(tmp_path) -> None:
         return any(f.rule_id == "lease_high_deposit_over_cap" for f in context.risk_findings)
 
     assert not over_cap("押金為1.8個月租金。")
-    assert not over_cap("押金為2.5個月租金。")
+    assert not over_cap("押金為2個月租金。")
+    assert not over_cap("押金為2.0個月租金。")
+    assert not over_cap("押金為二個月租金。")
+    # Anything above the two-month cap fires, decimals included (2026-12-02).
+    assert over_cap("押金為2.5個月租金。")
+    assert over_cap("押金為二個半月租金。")
     assert over_cap("押金為3.5個月租金。")
     assert over_cap("押金為三個月租金。")
     assert over_cap("押金為12個月租金。")
+
+
+@pytest.mark.parametrize(
+    ("clause", "fires"),
+    [
+        # A clause that forbids collecting the deposit is not a deposit collected.
+        ("出租人不得收取押金三個月租金。", False),
+        ("甲方禁止收取相當於三個月租金之押金。", False),
+        ("出租人不另收取押金三個月。", False),
+        # A floor or a ceiling above two months still allows over-cap deposits.
+        ("押金不得低於三個月租金。", True),
+        ("押金不得超過三個月租金。", True),
+        ("押金三個月，乙方不得要求減少。", True),
+    ],
+)
+def test_deposit_cap_reads_prohibitions_by_sentence(tmp_path, clause: str, fires: bool) -> None:
+    context = _service(tmp_path).build_context("出租人與承租人約定租金。" + clause, contract_type="lease")
+
+    assert any(f.rule_id == "lease_high_deposit_over_cap" for f in context.risk_findings) is fires
+
+
+@pytest.mark.parametrize(
+    ("clause", "fires"),
+    [
+        ("借款年利率16%。", False),
+        ("借款年利率16.0%。", False),
+        ("借款年利率16.5%。", True),
+        ("借款年利率16.05%。", True),
+        ("借款年利率5.17%。", False),  # "17" inside 5.17 is not the rate
+        ("借款年利率20%。", True),
+        ("借款年利率百分之二十。", True),
+        ("借款月利率1.33%。", False),  # 15.96 % a year
+        ("借款月利率1.333%。", False),  # 15.996 % a year
+        ("借款月利率1.334%。", True),  # 16.008 % a year
+        ("借款月利率1.34%。", True),  # 16.08 % a year
+        ("借款月利率1.4%。", True),
+        ("借款月利率12%。", True),
+        ("借款月利率1%。", False),
+        ("借款月息1.35分。", True),
+        ("借款月息一分四。", True),
+        ("借款月息一分。", False),
+    ],
+)
+def test_interest_cap_reads_decimals(tmp_path, clause: str, fires: bool) -> None:
+    context = _service(tmp_path).build_context("貸與人與借款人約定借款本金。" + clause, contract_type="loan")
+
+    assert any(f.rule_id == "shared_high_interest_over_cap" for f in context.risk_findings) is fires
 
 
 # Wordings from the contract test set (eval/ 2026-11-27): (type, clause, rule, fires)

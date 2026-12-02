@@ -7,8 +7,8 @@
 | 風險條款被抓到（預期規則有觸發） | 12/12（100%） |
 | 正常條款誤報（任一規則觸發） | 0/16（0%） |
 | 正常條款只被交 LLM 判斷的規則標出（不算誤報；沒有 LLM 時列為風險） | 1 條 |
-| 觸發的規則中屬於預期規則 | 13/15（87%） |
-| 抓到的風險條款：法院適用條文被規則法條涵蓋 | 7/14（50%） |
+| 觸發的規則中屬於預期規則 | 14/16（88%） |
+| 抓到的風險條款：法院適用條文被規則法條涵蓋 | 8/14（57%） |
 | 不計分（交給 LLM 檢查或使用者決定不計） | 2 條 |
 
 | 類型 | 風險抓到 | 正常誤報 |
@@ -53,6 +53,6 @@
 | mandate_05 | normal | 正常 | — | — | — |
 | loan_01 | risk | 不計分 | — | — | 民法§205、民法§206 |
 | loan_02 | normal | 正常 | — | — | — |
-| loan_03 | risk | 抓到 | loan_high_interest_deducted_upfront、shared_high_interest_over_cap | loan_high_interest_deducted_upfront | 民法§205、民法§474✓ |
+| loan_03 | risk | 抓到 | loan_high_interest_deducted_upfront、shared_high_interest_over_cap | loan_high_interest_deducted_upfront、shared_high_interest_over_cap | 民法§205✓、民法§474✓ |
 | loan_04 | risk | 抓到 | loan_high_interest_deducted_upfront、shared_high_interest_over_cap | shared_high_interest_over_cap | 民法§205✓、民法§206 |
 | loan_05 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | — |

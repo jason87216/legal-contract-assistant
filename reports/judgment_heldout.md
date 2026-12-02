@@ -7,7 +7,7 @@
 | 風險條款被抓到（預期規則有觸發） | 10/16（62%） |
 | 正常條款誤報（任一規則觸發） | 0/12（0%） |
 | 正常條款只被交 LLM 判斷的規則標出（不算誤報；沒有 LLM 時列為風險） | 3 條 |
-| 觸發的規則中屬於預期規則 | 10/14（71%） |
+| 觸發的規則中屬於預期規則 | 10/13（77%） |
 | 抓到的風險條款：法院適用條文被規則法條涵蓋 | — |
 | 不計分（交給 LLM 檢查或使用者決定不計） | 4 條 |
 
@@ -52,7 +52,7 @@
 | H-sale-5 | risk | 不計分 | — | shared_high_penalty* | — |
 | H-sale-6 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | — |
 | H-sale-7 | normal | 正常 | — | — | — |
-| H-loan-1 | risk | 抓到 | shared_high_penalty | shared_high_interest_over_cap、shared_high_penalty* | — |
+| H-loan-1 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | — |
 | H-loan-2 | normal | 正常 | — | — | — |
 | H-mandate-1 | risk | 漏抓 | mandate_high_full_fee_on_termination | — | — |
 | H-mandate-2 | risk | 漏抓 | — | — | — |
