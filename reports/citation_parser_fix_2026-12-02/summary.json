@@ -1,0 +1,76 @@
+{
+  "folder": "after",
+  "arms": {
+    "baseline": {
+      "reports": 18,
+      "errors": 0,
+      "citations": {
+        "provided": 0,
+        "exists_not_provided": 87,
+        "nonexistent": 0,
+        "unknown_law": 10
+      },
+      "findings": 26,
+      "findings_covered": 21,
+      "tool_calls": 0,
+      "requests": 18,
+      "prompt_tokens": 9771,
+      "output_tokens": 38696,
+      "seconds": 709.8799999999999,
+      "nonexistent_examples": [],
+      "evidence": {
+        "in_findings_only": 12,
+        "with_text": 0,
+        "number_only": 0,
+        "reports_with_text_record": 0
+      },
+      "citation_total": 97,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": null,
+      "outside_but_in_findings_rate": null,
+      "number_only_rate": null,
+      "unknown_law_rate": 0.1031,
+      "finding_coverage": 0.8077,
+      "tokens_per_report": 2692.6111,
+      "seconds_per_report": 39.4378
+    },
+    "pipeline": {
+      "reports": 54,
+      "errors": 0,
+      "citations": {
+        "provided": 496,
+        "exists_not_provided": 63,
+        "nonexistent": 0,
+        "unknown_law": 0
+      },
+      "findings": 78,
+      "findings_covered": 78,
+      "tool_calls": 55,
+      "requests": 55,
+      "prompt_tokens": 480298,
+      "output_tokens": 139992,
+      "seconds": 1506.2999999999997,
+      "nonexistent_examples": [],
+      "evidence": {
+        "in_findings_only": 0,
+        "with_text": 0,
+        "number_only": 0,
+        "reports_with_text_record": 0
+      },
+      "citation_total": 559,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": 0.1127,
+      "outside_but_in_findings_rate": 0.0,
+      "number_only_rate": null,
+      "unknown_law_rate": 0.0,
+      "finding_coverage": 1.0,
+      "tokens_per_report": 11486.8519,
+      "seconds_per_report": 27.8944
+    }
+  },
+  "stability": {
+    "cases": 18,
+    "citation_jaccard": 0.7873,
+    "covered_risk_jaccard": 1.0
+  }
+}

@@ -34,6 +34,46 @@ def test_citations_resolve_laws_and_skip_contract_clauses() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # A quantity after 之 is not a sub-article number.
+        ("法定約定利率上限（民法第 205 條之 16%）", [("民法", "205")]),
+        ("民法第205條之16％", [("民法", "205")]),
+        ("短於民法第498條之一年法定發見期間", [("民法", "498")]),
+        ("依民法第 205 條之 16 % 計算", [("民法", "205")]),
+        ("民法第91條之三十日內", [("民法", "91")]),
+        # Real sub-articles keep their number.
+        ("勞基法第9條之1第1項", [("勞動基準法", "9-1")]),
+        ("民法第 247 條之 1、第 205 條", [("民法", "247-1"), ("民法", "205")]),
+        ("民法第四百二十九條之一", [("民法", "429-1")]),
+        ("勞基法第15條之1。", [("勞動基準法", "15-1")]),
+    ],
+)
+def test_sub_article_is_not_a_quantity(text: str, expected: list[tuple[str, str]]) -> None:
+    found = [(c["law_name"], c["article_no"]) for c in ev.extract_citations(text)]
+
+    assert found == expected
+
+
+def test_evidence_breakdown_keeps_original_classes_apart() -> None:
+    citations = [
+        {"law_name": "民法", "other_law": None, "article_no": "429"},  # related, with text
+        {"law_name": "民法", "other_law": None, "article_no": "430"},  # candidate, number only
+        {"law_name": "民法", "other_law": None, "article_no": "431"},  # only in a finding
+        {"law_name": "民法", "other_law": None, "article_no": "432"},  # given nowhere
+    ]
+    official = {("民法", n) for n in ("429", "430", "431", "432")}
+    provided = {("民法", "429"), ("民法", "430")}
+
+    assert ev.classify_citations(citations, provided, official)["exists_not_provided"] == 2
+    counts = ev.evidence_breakdown(citations, provided, official, {("民法", "431")}, {("民法", "429")})
+    assert counts == {"in_findings_only": 1, "with_text": 1, "number_only": 1}
+    # Records saved before provided_text existed still give the findings count.
+    old = ev.evidence_breakdown(citations, provided, official, {("民法", "431")}, None)
+    assert old == {"in_findings_only": 1, "with_text": 0, "number_only": 0}
+
+
 def test_citation_classes() -> None:
     citations = [
         {"law_name": "民法", "other_law": None, "article_no": "429"},

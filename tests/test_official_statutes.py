@@ -1,6 +1,7 @@
 """Official statute data from the National Regulation Database open data."""
 
 import asyncio
+import json
 
 import pytest
 
@@ -146,6 +147,30 @@ def test_mcp_server_exposes_source_info_tool(tmp_path, monkeypatch) -> None:
 
     names = {tool.name for tool in asyncio.run(server.list_tools())}
     assert {"lookup_article", "search_statutes", "statute_source_info"} <= names
+
+
+def test_mcp_tools_return_statute_data(tmp_path, monkeypatch) -> None:
+    pytest.importorskip("mcp")
+    from src.legal_contract_assistant.mcp_server import create_mcp_server
+
+    monkeypatch.chdir(tmp_path)
+    server = create_mcp_server()
+
+    def call(name: str, arguments: dict) -> dict:
+        result = asyncio.run(server.call_tool(name, arguments))
+        content = result[0] if isinstance(result, tuple) else result  # (content, structured) in newer mcp
+        return json.loads(content[0].text)
+
+    found = call("lookup_article", {"law_name": "民法", "article_no": "429"})
+    assert found["found"] and found["article"]["citation"] == "民法 第 429 條"
+    assert found["article"]["source_url"].startswith("https://law.moj.gov.tw/")
+    assert not call("lookup_article", {"law_name": "民法", "article_no": "99999"})["found"]
+
+    searched = call("search_statutes", {"query": "修繕", "contract_mode": "lease", "limit": 3})["articles"]
+    assert 0 < len(searched) <= 3
+
+    candidates = call("retrieve_candidate_articles", {"contract_text": "押金三個月，違約金另計。", "limit": 5})
+    assert "押金" in candidates["keywords"] and 0 < len(candidates["articles"]) <= 5
 
 
 def test_scope_tiers_and_exceptions(tmp_path) -> None:

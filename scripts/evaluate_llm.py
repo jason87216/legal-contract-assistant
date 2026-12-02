@@ -69,8 +69,12 @@ LAW_ALIASES = {
 _CN_DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 _CN_UNITS = {"十": 10, "百": 100, "千": 1000}
 _NUM = r"[0-9０-９]+|[零〇一二兩三四五六七八九十百千]+"
+# "之" after 條 is a sub-article number ("第 9 條之 1") unless the number is a
+# quantity: "民法第 205 條之 16%" or "第 498 條之一年期間". The lookahead also
+# rejects a following digit, so the regex cannot back off to "之 1" of "之 16%".
+_NOT_SUB_ARTICLE = r"(?!\s*[0-9０-９零〇一二兩三四五六七八九十百千%％年月日時天週期倍成元個次])"
 ARTICLE_RE = re.compile(
-    rf"第\s*(?P<main>{_NUM})\s*(?:-\s*(?P<dash>[0-9０-９]+)\s*)?條(?:\s*之\s*(?P<sub>{_NUM}))?"
+    rf"第\s*(?P<main>{_NUM})\s*(?:-\s*(?P<dash>[0-9０-９]+)\s*)?條(?:\s*之\s*(?P<sub>{_NUM}){_NOT_SUB_ARTICLE})?"
     rf"|§\s*(?P<smain>[0-9]+)(?:\s*-\s*(?P<ssub>[0-9]+))?"
 )
 
@@ -164,6 +168,31 @@ def classify_citations(
     return counts
 
 
+def evidence_breakdown(
+    citations: list[dict[str, Any]],
+    provided: set[tuple[str, str]],
+    official: set[tuple[str, str]],
+    finding_basis: set[tuple[str, str]],
+    provided_text: set[tuple[str, str]] | None,
+) -> dict[str, int]:
+    """Extra counts beside classify_citations, which stays unchanged for comparison.
+
+    in_findings_only: real articles outside `provided` that the input still named,
+    by number only, as a triggered rule's legal basis (risk_findings).
+    with_text / number_only: of the `provided` citations, those whose article text
+    the model received (related_articles or tool results) and those it saw only as
+    a number (candidate_articles); needs `provided_text`, saved from 2026-12-02 on.
+    """
+    counts = {"in_findings_only": 0, "with_text": 0, "number_only": 0}
+    for citation in {(c["law_name"], c["article_no"]) for c in citations if c["law_name"]}:
+        if citation in provided:
+            if provided_text is not None:
+                counts["with_text" if citation in provided_text else "number_only"] += 1
+        elif citation in official and citation in finding_basis:
+            counts["in_findings_only"] += 1
+    return counts
+
+
 def finding_covered(report: str, finding: dict[str, Any], cited: set[tuple[str, str]]) -> bool:
     """Approximate: the report names the risk theme, cites one of the rule's articles,
     or quotes 8 characters of the triggering clause."""
@@ -237,12 +266,16 @@ class RecordingTool:
     def __init__(self, tool: StatuteRetrievalTool) -> None:
         self._tool = tool
         self.articles: set[tuple[str, str]] = set()
+        self.articles_with_text: set[tuple[str, str]] = set()
         self.calls: list[str] = []
 
     def _record(self, value: Any) -> None:
         if isinstance(value, dict):
             if "law_name" in value and "article_no" in value:
-                self.articles.add((str(value["law_name"]), str(value["article_no"])))
+                key = (str(value["law_name"]), str(value["article_no"]))
+                self.articles.add(key)
+                if value.get("text"):
+                    self.articles_with_text.add(key)
             for item in value.values():
                 self._record(item)
         elif isinstance(value, list):
@@ -342,8 +375,9 @@ def _run_cases(args: argparse.Namespace, api_key: str, out: Path, raw_dir: Path,
     for case in cases:
         context = service.build_context(case["contract_text"], contract_type=case["contract_type"])
         context = replace(context, model_config=config)
-        provided = {(a.law_name, a.article_no) for a in context.related_articles}
-        provided |= {(str(a["law_name"]), str(a["article_no"])) for a in context.candidate_articles}
+        provided_text = {(a.law_name, a.article_no) for a in context.related_articles}
+        provided = set(provided_text)
+        provided |={(str(a["law_name"]), str(a["article_no"])) for a in context.candidate_articles}
         findings = [
             {
                 "rule_id": f.rule_id, "theme": f.theme, "level": f.level, "excerpt": f.clause_excerpt,
@@ -375,6 +409,7 @@ def _run_cases(args: argparse.Namespace, api_key: str, out: Path, raw_dir: Path,
                     record["report"] = provider.generate_report(context)
                     record["tool_calls"] = list(tool.calls)
                     record["provided"] = sorted(provided | tool.articles)
+                    record["provided_text"] = sorted(provided_text | tool.articles_with_text)
                 else:
                     record["report"] = _baseline_report(args.model, api_key, case["contract_text"], args.temperature)
                     record["tool_calls"] = []
@@ -413,6 +448,7 @@ def score(folder: Path) -> dict[str, Any]:
             "reports": 0, "errors": 0, "citations": {"provided": 0, "exists_not_provided": 0, "nonexistent": 0, "unknown_law": 0},
             "findings": 0, "findings_covered": 0, "tool_calls": 0, "requests": 0, "prompt_tokens": 0,
             "output_tokens": 0, "seconds": 0.0, "nonexistent_examples": [],
+            "evidence": {"in_findings_only": 0, "with_text": 0, "number_only": 0, "reports_with_text_record": 0},
         })
         usage = record.get("usage", {})
         for key in ("requests", "prompt_tokens", "output_tokens"):
@@ -427,6 +463,12 @@ def score(folder: Path) -> dict[str, Any]:
         provided = {tuple(p) for p in record["provided"]}
         for key, value in classify_citations(citations, provided, official).items():
             arm["citations"][key] += value
+        finding_basis = {tuple(basis) for f in record["findings"] for basis in f["legal_basis"]}
+        provided_text = {tuple(p) for p in record["provided_text"]} if "provided_text" in record else None
+        if provided_text is not None:
+            arm["evidence"]["reports_with_text_record"] += 1
+        for key, value in evidence_breakdown(citations, provided, official, finding_basis, provided_text).items():
+            arm["evidence"][key] += value
         for law, no in sorted(cited):
             if (law, no) not in official and law in {l for l, _ in official} and len(arm["nonexistent_examples"]) < 10:
                 arm["nonexistent_examples"].append(f"{record['case_id']}: {law} 第 {no} 條")
@@ -455,6 +497,11 @@ def score(folder: Path) -> dict[str, Any]:
             "citation_total": total,
             "nonexistent_rate": rate(arm["citations"]["nonexistent"], total),
             "outside_provided_rate": rate(arm["citations"]["exists_not_provided"], total) if name == "pipeline" else None,
+            "outside_but_in_findings_rate": rate(arm["evidence"]["in_findings_only"], total) if name == "pipeline" else None,
+            "number_only_rate": (
+                rate(arm["evidence"]["number_only"], arm["evidence"]["with_text"] + arm["evidence"]["number_only"])
+                if name == "pipeline" and arm["evidence"]["reports_with_text_record"] else None
+            ),
             "unknown_law_rate": rate(arm["citations"]["unknown_law"], total),
             "finding_coverage": rate(arm["findings_covered"], arm["findings"]),
             "tokens_per_report": rate(arm["prompt_tokens"] + arm["output_tokens"], arm["reports"]),
@@ -485,6 +532,8 @@ def to_markdown(summary: dict[str, Any]) -> str:
         ("引用法條數", lambda n: str(get(n, "citation_total")) if n in arms else "—"),
         ("不存在的法條（編造）", lambda n: pct(get(n, "nonexistent_rate"))),
         ("存在但未提供", lambda n: pct(get(n, "outside_provided_rate"))),
+        ("　其中為規則命中所列法條（只給條號）", lambda n: pct(get(n, "outside_but_in_findings_rate"))),
+        ("已提供引用中只拿到條號、沒有正文", lambda n: pct(get(n, "number_only_rate"))),
         ("法規不在資料庫，無法查核", lambda n: pct(get(n, "unknown_law_rate"))),
         ("規則風險有寫進報告", lambda n: pct(get(n, "finding_coverage"))),
         ("工具呼叫次數", lambda n: str(get(n, "tool_calls")) if n in arms else "—"),
