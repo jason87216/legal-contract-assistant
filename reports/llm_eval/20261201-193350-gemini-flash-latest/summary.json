@@ -1,5 +1,5 @@
 {
-  "folder": "D:\\ai_class\\projects\\legal-contract-assistant\\reports\\llm_eval\\20261201-193350-gemini-flash-latest",
+  "folder": "20261201-193350-gemini-flash-latest",
   "arms": {
     "baseline": {
       "reports": 18,

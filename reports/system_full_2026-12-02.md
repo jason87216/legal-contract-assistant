@@ -27,7 +27,7 @@
 | 範本集（templates） | 13 | 0 | 13 | 13 |
 | 合法寫法集（probes） | 9 | 0 | 9 | 11 |
 
-在 D:\ai_class\projects\legal-contract-assistant 執行：
+在專案根目錄執行：
 
 ```powershell
 .venv\Scripts\python.exe -u -m scripts.evaluate_system run --all --runs 3 --out-dir reports\system_full_2026-12-02

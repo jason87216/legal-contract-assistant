@@ -446,7 +446,7 @@ def score(folder: Path) -> dict[str, Any]:
                 (_jaccard(a["cited"], b["cited"]), _jaccard(a["covered"], b["covered"])) for a, b in pairs
             ]
 
-    summary: dict[str, Any] = {"folder": str(folder), "arms": {}}
+    summary: dict[str, Any] = {"folder": folder.name, "arms": {}}
     for name, arm in per_arm.items():
         total = sum(arm["citations"].values())
         rate = lambda n, d: round(n / d, 4) if d else None  # noqa: E731
