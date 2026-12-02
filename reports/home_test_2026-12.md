@@ -4,6 +4,8 @@
 
 發布註記：評測完成後，使用者另行授權提交與推送成果，不合併。下文保留各執行階段的歷史狀態；console、安裝、pytest 與逐次 API 日誌僅在本機保留，GitHub 發布摘要及原始評測回覆。新模型比較見 [Gemini 與 NVIDIA 評測](model_comparison_2026-12/report.md)。
 
+> **2026-12-02 移除**：本文第 3、4 步的 LLM 結果 `llm_eval/20261201-011258-gemini-flash-latest/` 有 9／18 份輸入帶測試包標籤（見 f9c4f31），合併前已刪除，下文連結失效；要看可從提交 c78b549 之前的歷史取回。去標籤後的重跑見 [home_test_2026-12-02.md](home_test_2026-12-02.md)。
+
 ## 執行狀態
 
 本機修改已依使用者要求備份至 GitHub 草稿 PR #11，沒有合併。之後已切換到說明書指定的 `docs/contract-test-set`／`fdf5e249259385566f54c7971c3da18c4b00da4c`。
