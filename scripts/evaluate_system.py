@@ -90,8 +90,14 @@ _FIELD_PREFIXES = (
 )
 _DECISION_FIELD = re.compile(
     r"^(?:(?:LLM|實質|風險)?(?:判定|判斷)(?:結果)?|風險等級|結論|檢查結果|需你判斷)"
-    rf"(?:為|是)?[【\[]?(?:{_VERDICT.pattern})", re.IGNORECASE,
+    rf"(?:為|是|→|=>)?[【\[]?(?:{_VERDICT.pattern})", re.IGNORECASE,
 )
+
+
+# 【需你判斷】判定結果：有風險 / 【需你判斷 - 判定：有風險】 put the flag before the field.
+_FLAG_PREFIX = re.compile(r"^[【\[]?需你判斷[】\]]?(?:→|=>)?(?=(?:LLM|實質|風險)?(?:判定|判斷)|檢查結果|結論)")
+_QUOTE = re.compile(r"「([^」]*)」|『([^』]*)』|“([^”]*)”")
+_MIN_PARTIAL_QUOTE = 15
 
 
 def _flat(text: str) -> str:
@@ -99,15 +105,27 @@ def _flat(text: str) -> str:
 
 
 def _line_content(line: str) -> str:
-    return _flat(_LINE_PREFIX.sub("", line))
+    return _FLAG_PREFIX.sub("", _flat(_LINE_PREFIX.sub("", line)).lstrip("【["))
+
+
+def _quotes_part_of(item: str, key: str) -> bool:
+    """A shortened quote (without 「一、」, or cut where the excerpt was cut) still locates the item."""
+    n = _MIN_PARTIAL_QUOTE
+    for match in _QUOTE.finditer(item):
+        quote = _flat(next(g for g in match.groups() if g is not None))
+        if any(quote[i:i + n] in key for i in range(len(quote) - n + 1)):
+            return True
+    return False
 
 
 def _report_items(report: str) -> list[str]:
-    """Keep verdict fields with their item; stop at the next heading/list item."""
+    """Keep verdict fields and quoted list lines with their item; stop at the next heading/list item."""
     items, lines = [], []
     for line in report.splitlines():
         if line.lstrip().startswith("|") or (
-            _ITEM_HEADING.match(line) and not _line_content(line).startswith(_FIELD_PREFIXES)
+            _ITEM_HEADING.match(line)
+            and not _line_content(line).startswith(_FIELD_PREFIXES)
+            and not _LINE_PREFIX.sub("", line).lstrip("*").startswith(("「", "『", "“"))
         ):
             if lines:
                 items.append("\n".join(lines))
@@ -129,21 +147,41 @@ def _verdicts_after(flat: str, anchor: str, reach: int) -> set[str]:
     return found
 
 
-def parse_verdict(report: str, excerpt: str, theme: str = "", window: int = 60) -> str:
+def parse_verdict(
+    report: str, excerpt: str, theme: str = "", window: int = 60, other_themes: tuple[str, ...] = ()
+) -> str:
     """'risk', 'low', 'unparsed' (no verdict found) or 'conflict'.
 
-    Read explicit fields within an item matched by the full quote or heading
-    theme, including fields before the quote. The legacy short prose fallback
-    stays inside that item and starts after the full excerpt, not its prefix.
+    Read explicit fields within an item matched by the full quote, a shortened
+    quote of at least 15 characters, or the heading theme, including fields
+    before the quote. An item headed by another flagged item's theme belongs to
+    that item even when both quote the same sentence. The legacy short prose
+    fallback stays inside that item and starts after the full excerpt.
     """
     key, flat_theme = _flat(excerpt), _flat(theme)
+    others = [t for t in (_flat(o) for o in other_themes) if t and t != flat_theme]
+    # Shortened quotes are only a fallback: other items may quote part of the
+    # same sentence for an unrelated point.
+    verdicts = _collect(report, excerpt, key, flat_theme, others, window, partial=False)
+    if not verdicts:
+        verdicts = _collect(report, excerpt, key, flat_theme, others, window, partial=True)
+    if len(verdicts) == 1:
+        return verdicts.pop()
+    return "conflict" if verdicts else "unparsed"
+
+
+def _collect(
+    report: str, excerpt: str, key: str, flat_theme: str, others: list[str], window: int, partial: bool
+) -> set[str]:
     verdicts: set[str] = set()
     for item in _report_items(report):
         lines = item.splitlines()
         cells = re.split(r"(?<!\\)\|", lines[0].strip().strip("|")) if lines[0].lstrip().startswith("|") else []
         flat, heading = _flat(item), _line_content(cells[0] if cells else lines[0])
-        quoted = bool(key and key in flat)
+        quoted = bool(key and (key in flat or (partial and _quotes_part_of(item, key))))
         named = bool(flat_theme and flat_theme in heading)
+        if not named and any(o in heading for o in others):
+            continue
         if not (quoted or named):
             continue
         explicit: set[str] = set()
@@ -188,9 +226,7 @@ def parse_verdict(report: str, excerpt: str, theme: str = "", window: int = 60) 
                 prose,
             )
             verdicts |= _verdicts_after(_flat(prose), key, len(key) + window)
-    if len(verdicts) == 1:
-        return verdicts.pop()
-    return "conflict" if verdicts else "unparsed"
+    return verdicts
 
 
 def clause_rows() -> list[dict[str, Any]]:
@@ -344,7 +380,11 @@ def _run_verdict(record: dict[str, Any]) -> str:
     """One report: risk if any flagged item is judged risky, low if all are low."""
     if record.get("error"):
         return "error"
-    verdicts = [parse_verdict(record["report"], item["excerpt"], item.get("theme", "")) for item in record["items"]]
+    themes = tuple(item.get("theme", "") for item in record["items"])
+    verdicts = [
+        parse_verdict(record["report"], item["excerpt"], item.get("theme", ""), other_themes=themes)
+        for item in record["items"]
+    ]
     if "risk" in verdicts:
         return "risk"
     if verdicts and all(v == "low" for v in verdicts):

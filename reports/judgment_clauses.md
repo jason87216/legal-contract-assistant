@@ -4,16 +4,16 @@
 
 | 指標 | 結果 |
 | --- | --- |
-| 風險條款被抓到（預期規則有觸發） | 13/13（100%） |
-| 正常條款誤報（任一規則觸發） | 0/15（0%） |
-| 正常條款只被交 LLM 判斷的規則標出（不算誤報；沒有 LLM 時列為風險） | 0 條 |
-| 觸發的規則中屬於預期規則 | 14/15（93%） |
-| 抓到的風險條款：法院適用條文被規則法條涵蓋 | 7/15（47%） |
+| 風險條款被抓到（預期規則有觸發） | 12/12（100%） |
+| 正常條款誤報（任一規則觸發） | 0/16（0%） |
+| 正常條款只被交 LLM 判斷的規則標出（不算誤報；沒有 LLM 時列為風險） | 1 條 |
+| 觸發的規則中屬於預期規則 | 13/15（87%） |
+| 抓到的風險條款：法院適用條文被規則法條涵蓋 | 7/14（50%） |
 | 不計分（交給 LLM 檢查或使用者決定不計） | 2 條 |
 
 | 類型 | 風險抓到 | 正常誤報 |
 | --- | --- | --- |
-| labor | 4/4（100%） | 0/1（0%） |
+| labor | 3/3（100%） | 0/2（0%） |
 | lease | 1/1（100%） | 0/4（0%） |
 | loan | 3/3（100%） | 0/1（0%） |
 | mandate | — | 0/5（0%） |
@@ -34,7 +34,7 @@
 | labor_01 | risk | 抓到 | labor_high_resignation_penalty、labor_medium_minimum_service、shared_high_penalty | shared_high_penalty* | 勞動基準法§15-1 |
 | labor_02 | normal | 正常 | — | — | — |
 | labor_03 | risk | 抓到 | labor_high_resignation_penalty、labor_medium_minimum_service、shared_high_penalty | shared_high_penalty* | 勞動基準法§15-1 |
-| labor_04 | risk | 抓到 | labor_medium_confidentiality_overbroad | labor_medium_confidentiality_overbroad* | 勞動基準法§9-1 |
+| labor_04 | normal | 標出交 LLM | — | labor_medium_confidentiality_overbroad* | 勞動基準法§9-1 |
 | labor_05 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | 勞動基準法§9-1 |
 | sale_01 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | 民法§250✓、民法§252✓ |
 | sale_02 | risk | 抓到 | shared_high_penalty | shared_high_penalty* | — |

@@ -24,5 +24,6 @@ def test_scoring_report() -> None:
     result = evaluate_contracts()
     risk_total = result["tally"][("全部", "risk")][1]
     normal_total = result["tally"][("全部", "normal")][1]
-    assert (risk_total, normal_total) == (39, 31)
+    # B1 (post-employment trade-secret confidentiality) relabelled normal on 2026-12-02.
+    assert (risk_total, normal_total) == (36, 34)
     assert "題庫合約評測" in to_markdown(result)

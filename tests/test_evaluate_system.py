@@ -149,6 +149,56 @@ def test_parse_verdict_keeps_multiple_themes_in_a_summary_separate() -> None:
     assert ev.parse_verdict(report, "賠償實際損害。", penalty) == "low"
 
 
+# The following formats come from the 2026-12-02 full run (Gemini and NVIDIA).
+PENALTY = "約定違約金、賠償、罰款、沒收或遲延利息"
+
+
+@pytest.mark.parametrize("marker", ["【需你判斷】判定結果：有風險。", "【需你判斷 - 判定：有風險】"])
+def test_parse_verdict_reads_a_flag_before_the_decision_in_a_table(marker) -> None:
+    excerpt = "乙方未即時遷出時，按月按房租貳倍計算違約金。"
+    report = (
+        "| 風險項目 | 風險等級 | 合約狀態 | 說明 |\n"
+        f"| **{PENALTY}** | 高風險 | 合約已明確約定 | **{marker}**<br>觸發條款原句：「{excerpt}」<br>理由：過高。 |\n"
+    )
+    assert ev.parse_verdict(report, excerpt, PENALTY) == "risk"
+
+
+def test_parse_verdict_falls_back_to_a_shortened_quote() -> None:
+    excerpt = "一、買受人因可歸責於自己之事由，致違反本契約之約定，經出賣人定期催告仍不履行者，出賣人得沒收已繳之所有價金。"
+    report = (
+        "### 風險二：【需你判斷】約定違約金、賠償、沒收（高風險）\n"
+        "  1. 「買受人因可歸責於自己之事由，致違反本契約之約定，經出賣人定期催告仍不履行者，出賣人得**沒收已繳之所有價金**。」\n"
+        "  2. 「出賣人因可歸責於自己之事由…應加倍返還已收價金…」\n"
+        "- **判定：有風險**。理由：未設上限。\n"
+    )
+    assert ev.parse_verdict(report, excerpt, PENALTY) == "risk"
+
+
+def test_parse_verdict_prefers_the_full_quote_over_a_partial_one_elsewhere() -> None:
+    excerpt = "甲方同意按第四條第一項第一款計付貸款利息，甲方並得隨時償還貸款或結清帳戶，無須支付違約金。"
+    report = (
+        "### 風險一：約定利息但未寫利率\n"
+        "- **說明**：合約僅稱「按第四條第一項第一款計付貸款利息」，未見利率。\n"
+        "- **判定**：有風險（中風險）。\n"
+        f"### 風險二：【需你判斷】{PENALTY}\n"
+        f"- **觸發條款原句**：「{excerpt}」\n"
+        "- **判定**：**低風險（已檢查）**。\n"
+    )
+    assert ev.parse_verdict(report, excerpt, PENALTY) == "low"
+
+
+def test_parse_verdict_keeps_two_themes_quoting_the_same_sentence_apart() -> None:
+    price, change = "物價或法令變動一律不得調整價款", "定作人得單方變更工作而不調整報酬"
+    excerpt = "本工程為總價承攬，施工期間一般物價變動不得請求調整工程款。"
+    report = (
+        f"1. **【需你判斷】{price}**\n   - 觸發條款：「{excerpt}」\n   - **判定結果**：**低風險（已檢查）**。\n"
+        f"2. **【需你判斷】{change}**\n   - 觸發條款：「{excerpt}」\n   - **判定結果**：**有風險**。\n"
+    )
+    themes = (price, change)
+    assert ev.parse_verdict(report, excerpt, price, other_themes=themes) == "low"
+    assert ev.parse_verdict(report, excerpt, change, other_themes=themes) == "risk"
+
+
 def test_sample_is_the_agreed_ten_clauses_handed_to_the_llm() -> None:
     rows = {row["id"]: row for row in ev.clause_rows()}
     sample = [rows[i] for i in ev.SAMPLE_IDS]
