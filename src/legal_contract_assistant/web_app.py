@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 from typing import Annotated, Any
+from urllib.parse import urlsplit
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -25,6 +26,8 @@ from .llm import (
     ModelConfig,
     NoopLLMProvider,
     OpenAICompatibleLLMProvider,
+    endpoint_origin_key,
+    validate_provider_url,
 )
 from .statute_tools import StatuteRetrievalTool
 
@@ -97,6 +100,25 @@ class ProviderSettingsRequest(BaseModel):
     model: str | None = None
 
 
+_LOCAL_API_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def _local_api_origin(url: str) -> tuple[str, str, int]:
+    parsed = urlsplit(url)
+    scheme, host, port = endpoint_origin_key(url)
+    authority = f"[{host}]" if ":" in host else host
+    suffix = parsed.netloc.lower().removeprefix(authority)
+    if (
+        host not in _LOCAL_API_HOSTS
+        or not parsed.netloc.lower().startswith(authority)
+        or (suffix and not (suffix.startswith(":") and suffix[1:].isdigit()))
+        or parsed.path or "?" in url or "#" in url
+        or any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in url)
+    ):
+        raise ValueError("Invalid local origin")
+    return scheme, host, port
+
+
 def create_app(
     env_path: Path | str | None = None,
     static_dir: Path | str | None = None,
@@ -106,6 +128,35 @@ def create_app(
     app.state.static_dir = (
         Path(static_dir) if static_dir is not None else DEFAULT_STATIC_DIR
     )
+
+    @app.middleware("http")
+    async def validate_api_request(request: Request, call_next):
+        if not request.scope["path"].startswith("/api/"):
+            return await call_next(request)
+
+        request_scheme = request.scope["scheme"].lower()
+        try:
+            _, _, request_port = _local_api_origin(
+                f"{request_scheme}://{request.headers.get('host', '')}"
+            )
+        except ValueError:
+            return JSONResponse({"detail": "Untrusted Host header"}, status_code=403)
+
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            origin = request.headers.get("origin")
+            if origin is not None:
+                try:
+                    origin_scheme, _, origin_port = _local_api_origin(origin.strip())
+                    if (origin_scheme, origin_port) != (request_scheme, request_port):
+                        raise ValueError("Origin mismatch")
+                except ValueError:
+                    return JSONResponse({"detail": "Untrusted Origin"}, status_code=403)
+            elif request.headers.get("sec-fetch-site", "").strip().lower() not in {
+                "", "same-origin", "none",
+            }:
+                return JSONResponse({"detail": "Cross-site request blocked"}, status_code=403)
+
+        return await call_next(request)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
@@ -119,15 +170,33 @@ def create_app(
     @app.post("/api/settings/provider")
     def save_provider_settings(request: ProviderSettingsRequest) -> dict[str, Any]:
         provider = _normalize_provider(request.provider)
+        values = _read_env(app.state.env_path)
         updates: dict[str, str] = {}
         if request.api_key is not None and request.api_key.strip():
             updates[_env_key(provider, "API_KEY")] = request.api_key.strip()
         if request.base_url is not None and request.base_url.strip():
-            updates[_env_key(provider, "BASE_URL")] = request.base_url.strip()
+            try:
+                new_url = validate_provider_url(request.base_url)
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            key = _env_key(provider, "API_KEY")
+            if values.get(key, "").strip() and key not in updates:
+                old_url = values.get(_env_key(provider, "BASE_URL")) or PROVIDER_DEFAULTS[provider]["base_url"]
+                try:
+                    same_origin = endpoint_origin_key(new_url) == endpoint_origin_key(old_url)
+                except ValueError:
+                    same_origin = False
+                if not same_origin:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="變更 Base URL 的主機、協定或連接埠時，請重新輸入 API key 或先清除舊金鑰。",
+                    )
+            updates[_env_key(provider, "BASE_URL")] = new_url
         if request.model is not None and request.model.strip():
             updates[_env_key(provider, "MODEL")] = request.model.strip()
 
-        values = _read_env(app.state.env_path)
+        if any(len(value.splitlines()) != 1 for value in updates.values()):
+            raise HTTPException(status_code=400, detail="供應商設定必須填寫單行文字。")
         values.update(updates)
         _write_env(app.state.env_path, values)
         return {"provider": _provider_state(provider, values)}
@@ -147,7 +216,6 @@ def create_app(
         contract_type: Annotated[str, Form()] = "auto",
         provider: Annotated[str, Form()] = "noop",
         model: Annotated[str, Form()] = "",
-        base_url: Annotated[str, Form()] = "",
         long_contract: Annotated[bool, Form()] = False,
         review_perspective: Annotated[str, Form()] = "neutral",
         use_llm: Annotated[bool, Form()] = False,
@@ -181,17 +249,17 @@ def create_app(
         )
         statute_tools = StatuteRetrievalTool(service.statute_lookup)
 
+        values = _read_env(app.state.env_path)
         model_config = _model_config_for_request(
-            app.state.env_path,
+            values,
             provider=provider,
             model=model,
-            base_url=base_url,
             long_contract=long_contract,
             use_llm=use_llm,
         )
         context = replace(context, model_config=model_config)
         report_writer = _provider_for_request(
-            app.state.env_path,
+            values,
             model_config,
             use_llm,
             tool_runner=statute_tools,
@@ -201,6 +269,11 @@ def create_app(
             markdown = report_writer.generate_report(context)
         except RuntimeError as exc:
             raise HTTPException(status_code=502, detail=str(exc)) from exc
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail="Model API returned an unexpected response structure.",
+            ) from exc
 
         generation_warning = getattr(report_writer, "last_generation_warning", None)
         stop_reason = getattr(report_writer, "last_stop_reason", None)
@@ -214,12 +287,15 @@ def create_app(
             "review_perspective": context.review_perspective,
             "review_perspective_label": context.review_perspective_label,
             "risk_level": context.risk_level,
+            "review_mode": "ai_review" if used_llm else "rule_screening",
+            "llm_review_count": sum(1 for finding in context.risk_findings if finding.llm_review),
             "risk_themes": list(context.risk_themes),
             "risk_findings": [
                 {
                     "rule_id": finding.rule_id,
                     "theme": finding.theme,
                     "level": finding.level,
+                    "llm_review": finding.llm_review,
                     "clause_excerpt": finding.clause_excerpt,
                     "suggestion": finding.suggestion,
                     "basis_note": finding.basis_note,
@@ -283,11 +359,10 @@ def _mount_frontend(app: FastAPI, static_dir: Path) -> None:
 
 
 def _model_config_for_request(
-    env_path: Path,
+    values: dict[str, str],
     *,
     provider: str,
     model: str,
-    base_url: str,
     long_contract: bool,
     use_llm: bool,
 ) -> ModelConfig:
@@ -305,15 +380,18 @@ def _model_config_for_request(
         )
 
     provider = _normalize_provider(provider)
-    values = _read_env(env_path)
     defaults = PROVIDER_DEFAULTS[provider]
+    try:
+        base_url = validate_provider_url(
+            values.get(_env_key(provider, "BASE_URL")) or defaults["base_url"]
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return ModelConfig(
         provider=provider,
         model=model.strip() or values.get(_env_key(provider, "MODEL")) or defaults["model"],
         max_output_tokens=max_output_tokens,
-        base_url=base_url.strip()
-        or values.get(_env_key(provider, "BASE_URL"))
-        or defaults["base_url"],
+        base_url=base_url,
     )
 
 
@@ -332,7 +410,7 @@ def _max_output_tokens_for_request(
 
 
 def _provider_for_request(
-    env_path: Path,
+    values: dict[str, str],
     model_config: ModelConfig,
     use_llm: bool,
     tool_runner: StatuteRetrievalTool | None = None,
@@ -340,14 +418,17 @@ def _provider_for_request(
     if not use_llm or model_config.provider == "noop":
         return NoopLLMProvider(model_config=model_config)
 
-    values = _read_env(env_path)
-    api_key = values.get(_env_key(model_config.provider, "API_KEY"), "")
+    api_key = values.get(_env_key(model_config.provider, "API_KEY"), "").strip()
     if not api_key and model_config.provider in {"llama_cpp", "ollama"}:
         api_key = "ollama" if model_config.provider == "ollama" else "sk-no-key-required"
+    defaults = PROVIDER_DEFAULTS[model_config.provider]
     if not api_key:
-        return NoopLLMProvider(model_config=model_config)
+        raise HTTPException(
+            status_code=400,
+            detail=f"尚未保存 {defaults['label']} 的 API key；請先在左側按「保存設定」，或取消勾選「使用 API 模型產生報告」改用規則初篩。",
+        )
 
-    kind = PROVIDER_DEFAULTS[model_config.provider]["kind"]
+    kind = defaults["kind"]
     if kind == "anthropic":
         return AnthropicLLMProvider(model_config, api_key=api_key, tool_runner=tool_runner)
     if kind == "gemini":
@@ -368,7 +449,7 @@ def _provider_state(provider: str, values: dict[str, str]) -> dict[str, Any]:
         "label": defaults["label"],
         "configured": bool(api_key),
         "api_key_mask": _mask_secret(api_key),
-        "base_url": values.get(_env_key(provider, "BASE_URL"), defaults["base_url"]),
+        "base_url": values.get(_env_key(provider, "BASE_URL")) or defaults["base_url"],
         "model": values.get(_env_key(provider, "MODEL"), defaults["model"]),
         "models": defaults["models"],
         "default_max_output_tokens": DEFAULT_MAX_OUTPUT_TOKENS,

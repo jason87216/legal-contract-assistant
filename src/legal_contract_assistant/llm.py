@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 from dataclasses import dataclass
+from http.client import HTTPException as HTTPClientError
 from typing import TYPE_CHECKING, Any, Protocol
-from urllib.parse import quote
-from urllib.error import URLError
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urlsplit
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .statute_cache import contract_type_labels
 
@@ -72,6 +74,8 @@ class NoopLLMProvider:
         self.last_generation_warning: str | None = None
 
     def generate_report(self, context: "ReviewContext") -> str:
+        self.last_stop_reason = None
+        self.last_generation_warning = None
         contract_intro = _contract_intro(context)
         detailed_suggestions = _detailed_suggestions(context)
         perspective_section = _perspective_section(context)
@@ -274,6 +278,9 @@ class OpenAICompatibleLLMProvider:
         self.last_tool_call_count = 0
 
     def generate_report(self, context: "ReviewContext") -> str:
+        self.last_stop_reason = None
+        self.last_generation_warning = None
+        self.last_tool_call_count = 0
         if self.tool_runner is not None:
             return self._generate_report_with_tools(context)
 
@@ -389,6 +396,9 @@ class AnthropicLLMProvider:
         self.last_tool_call_count = 0
 
     def generate_report(self, context: "ReviewContext") -> str:
+        self.last_stop_reason = None
+        self.last_generation_warning = None
+        self.last_tool_call_count = 0
         if self.tool_runner is not None:
             return self._generate_report_with_tools(context)
 
@@ -433,17 +443,17 @@ class AnthropicLLMProvider:
             "anthropic-version": "2023-06-01",
             "Content-Type": "application/json",
         }
-        messages: list[dict[str, Any]] = [
-            {"role": "user", "content": _build_user_prompt(context)},
-        ]
         initial_tool_result = _required_statute_tool_search(self.tool_runner, context)
         self.last_tool_call_count += 1
-        messages.append(
+        messages: list[dict[str, Any]] = [
             {
                 "role": "user",
-                "content": _format_required_tool_result(initial_tool_result),
+                "content": [
+                    {"type": "text", "text": _build_user_prompt(context)},
+                    {"type": "text", "text": _format_required_tool_result(initial_tool_result)},
+                ],
             }
-        )
+        ]
         final_text = ""
         for _ in range(2):
             payload = _post_json(
@@ -514,6 +524,9 @@ class GeminiLLMProvider:
         self.last_tool_call_count = 0
 
     def generate_report(self, context: "ReviewContext") -> str:
+        self.last_stop_reason = None
+        self.last_generation_warning = None
+        self.last_tool_call_count = 0
         if self.tool_runner is not None:
             return self._generate_report_with_tools(context)
 
@@ -888,7 +901,78 @@ def _loads_json_object(raw: str) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
+class _NoRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        return None
+
+
+_NO_REDIRECT_OPENER = build_opener(_NoRedirectHandler())
+
+
+def urlopen(request: Request, timeout: float = 120):  # noqa: ANN201
+    return _NO_REDIRECT_OPENER.open(request, timeout=timeout)
+
+
+def endpoint_origin_key(url: str) -> tuple[str, str, int]:
+    parsed = urlsplit(url.strip())
+    port = parsed.port
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname or port == 0:
+        raise ValueError("模型端點必須包含有效的 HTTP 或 HTTPS 主機與連接埠。")
+    return parsed.scheme, parsed.hostname.lower(), port or (443 if parsed.scheme == "https" else 80)
+
+
+_BLOCKED_METADATA_HOSTS = {"metadata.google.internal", "metadata", "instance-data"}
+
+
+def validate_provider_url(url: str, *, allow_query: bool = False) -> str:
+    url = url.strip()
+    try:
+        parsed = urlsplit(url)
+        scheme, host, _ = endpoint_origin_key(url)
+    except ValueError as exc:
+        raise ValueError("模型端點必須包含有效的 HTTP 或 HTTPS 主機與連接埠。") from exc
+    if (
+        parsed.username is not None or parsed.password is not None
+        or "#" in url or (not allow_query and parsed.query)
+        or any(char.isspace() or ord(char) < 32 or char == chr(127) for char in url)
+        or chr(92) in parsed.netloc or "%" in parsed.netloc
+    ):
+        raise ValueError("模型端點不得包含帳密、片段或不允許的查詢參數。")
+    if host.rstrip(".") in _BLOCKED_METADATA_HOSTS:
+        raise ValueError("模型端點不得使用雲端 metadata 主機名稱。")
+
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        address = None
+    if isinstance(address, ipaddress.IPv6Address) and address.ipv4_mapped:
+        address = address.ipv4_mapped
+    if address is not None and (address.is_unspecified or address.is_link_local):
+        raise ValueError("模型端點不得使用未指定或 link-local IP 位址。")
+
+    if address is None:
+        # Reject numeric aliases accepted by some socket resolvers as IPv4.
+        labels = host.rstrip(".").split(".")
+        numeric = all(label.isdecimal() or label.startswith("0x") for label in labels)
+        local = not numeric and ("." not in host or host.endswith((".local", ".internal", ".lan")))
+    else:
+        local = address.is_loopback or address.is_private
+    if scheme == "http" and not local:
+        raise ValueError("外部模型端點必須使用 HTTPS；僅本機或內網位址可使用 HTTP。")
+    if address is None and numeric:
+        raise ValueError("模型端點必須使用標準 IP 位址格式。")
+    return url
+
+
 def _post_json(url: str, headers: dict[str, str], body: dict) -> dict:
+    safe_url = url.split("?", 1)[0].split("#", 1)[0]
+    try:
+        url = validate_provider_url(url, allow_query=True)
+    except ValueError as exc:
+        if "@" in safe_url:
+            safe_url = "[redacted URL]"
+        raise RuntimeError(f"Blocked unsafe model API URL {safe_url}: {exc}") from exc
+
     request = Request(
         url,
         data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
@@ -899,9 +983,13 @@ def _post_json(url: str, headers: dict[str, str], body: dict) -> dict:
     try:
         with urlopen(request, timeout=120) as response:
             return json.loads(response.read().decode("utf-8"))
-    except URLError as exc:
-        # Drop the query string so a credential passed there never reaches logs.
-        raise RuntimeError(f"Model API is unavailable at {url.split('?', 1)[0]}.") from exc
+    except HTTPError as exc:
+        raise RuntimeError(f"Model API returned HTTP {exc.code} at {safe_url}.") from exc
+    except (URLError, OSError, HTTPClientError) as exc:
+        raise RuntimeError(f"Model API is unavailable at {safe_url}.") from exc
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Model API returned invalid JSON at {safe_url}.") from exc
+
 
 
 def _generation_warning(
@@ -923,4 +1011,3 @@ def _append_generation_warning(text: str, warning: str | None) -> str:
     if not warning:
         return text
     return f"{text}\n\n> {warning}" if text else f"> {warning}"
-    return f"{text}{warning}" if text else warning.strip()

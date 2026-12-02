@@ -99,7 +99,7 @@ def test_oversized_upload_rejected() -> None:
     ("contract.pdf", _pdf_bytes("Lease agreement"), "application/pdf"),
 ], ids=["txt", "docx", "pdf"])
 def test_upload_formats_reach_review_endpoint(tmp_path, filename: str, payload: bytes, content_type: str) -> None:
-    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path))
+    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path), base_url="http://127.0.0.1:8787")
     response = client.post("/api/review",
         data={"contract_type": "lease", "provider": "noop", "use_llm": "false"},
         files={"file": (filename, payload, content_type)},
@@ -109,7 +109,7 @@ def test_upload_formats_reach_review_endpoint(tmp_path, filename: str, payload: 
 
 
 def test_upload_bad_file_returns_400_not_500(tmp_path) -> None:
-    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path))
+    client = TestClient(create_app(env_path=tmp_path / ".env", static_dir=tmp_path), base_url="http://127.0.0.1:8787")
     response = client.post("/api/review",
         data={"contract_type": "lease", "provider": "noop", "use_llm": "false"},
         files={"file": ("scan.pdf", b"%PDF-broken", "application/pdf")},

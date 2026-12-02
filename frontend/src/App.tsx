@@ -24,6 +24,8 @@ type ReviewResponse = {
   contract_type: string;
   contract_type_label: string;
   risk_level: string;
+  review_mode: "ai_review" | "rule_screening";
+  llm_review_count: number;
   risk_themes: string[];
   generation: {
     provider: string;
@@ -71,6 +73,7 @@ function App() {
   const [useLlm, setUseLlm] = useState(false);
   const [result, setResult] = useState<ReviewResponse | null>(null);
   const [status, setStatus] = useState("尚未審查");
+  const [reviewError, setReviewError] = useState("");
   const [loading, setLoading] = useState(false);
   const [appVersion, setAppVersion] = useState("");
 
@@ -90,88 +93,128 @@ function App() {
   }, [currentProvider?.provider]);
 
   async function refreshHealth() {
-    const response = await fetch("/api/health");
-    const data = (await response.json()) as HealthResponse;
-    setAppVersion(data.version || "");
+    try {
+      const response = await fetch("/api/health");
+      if (!response.ok) throw new Error();
+      const data = (await response.json()) as HealthResponse;
+      setAppVersion(data.version || "");
+    } catch {
+      setStatus("無法取得服務狀態");
+    }
   }
 
   async function refreshSettings() {
-    const response = await fetch("/api/settings");
-    const data = await response.json();
-    const normalizedProviders = (data.providers ?? []).map((item: Partial<ProviderState>) => ({
-      ...item,
-      models: item.models ?? (item.model ? [item.model] : []),
-    })) as ProviderState[];
-    setProviders(normalizedProviders);
-    if (normalizedProviders.length > 0 && !normalizedProviders.some((item) => item.provider === selectedProvider)) {
-      setSelectedProvider(normalizedProviders[0].provider);
+    try {
+      const response = await fetch("/api/settings");
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const normalizedProviders = (data.providers ?? []).map((item: Partial<ProviderState>) => ({
+        ...item,
+        models: item.models ?? (item.model ? [item.model] : []),
+      })) as ProviderState[];
+      setProviders(normalizedProviders);
+      if (normalizedProviders.length > 0 && !normalizedProviders.some((item) => item.provider === selectedProvider)) {
+        setSelectedProvider(normalizedProviders[0].provider);
+      }
+    } catch {
+      setStatus("無法讀取供應商設定");
     }
+  }
+
+  async function readJsonBody(response: Response): Promise<Record<string, unknown>> {
+    const raw = await response.text();
+    if (!raw) return {};
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  async function updateProvider(response: Response, failureMessage: string) {
+    const data = await readJsonBody(response);
+    if (!response.ok) {
+      throw new Error(typeof data.detail === "string" ? data.detail : `${failureMessage}（HTTP ${response.status}）`);
+    }
+    const provider = data.provider as ProviderState | undefined;
+    if (!provider) {
+      throw new Error(failureMessage);
+    }
+    setProviders((items) => items.map((item) => item.provider === provider.provider ? provider : item));
+    setBaseUrl(provider.base_url);
+    setModel(provider.model);
+    setApiKey("");
   }
 
   async function saveProvider(event: FormEvent) {
     event.preventDefault();
     setStatus("正在保存 API 設定...");
-    const response = await fetch("/api/settings/provider", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        provider: selectedProvider,
-        api_key: apiKey,
-        base_url: baseUrl,
-        model,
-      }),
-    });
-    if (!response.ok) {
-      setStatus("API 設定保存失敗");
-      return;
+    try {
+      const response = await fetch("/api/settings/provider", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: selectedProvider, api_key: apiKey, base_url: baseUrl, model }),
+      });
+      await updateProvider(response, "API 設定保存失敗");
+      setStatus("API 設定已保存");
+    } catch (error) {
+      setStatus(error instanceof Error ? `API 設定保存失敗：${error.message}` : "API 設定保存失敗");
     }
-    await refreshSettings();
-    setApiKey("");
-    setStatus("API 設定已保存");
   }
 
   async function clearProvider() {
     setStatus("正在清除 API key...");
-    const response = await fetch(`/api/settings/provider/${selectedProvider}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) {
+    try {
+      const response = await fetch(`/api/settings/provider/${selectedProvider}`, { method: "DELETE" });
+      await updateProvider(response, "API key 清除失敗");
+      setStatus("API key 已清除");
+    } catch {
       setStatus("API key 清除失敗");
-      return;
     }
-    await refreshSettings();
-    setStatus("API key 已清除");
   }
 
   async function submitReview(event: FormEvent) {
     event.preventDefault();
+    setResult(null);
+    setReviewError("");
     setLoading(true);
     setStatus("正在產生審查報告...");
-    const formData = new FormData();
-    formData.set("text", contractText);
-    formData.set("contract_type", contractType);
-    formData.set("review_perspective", reviewPerspective);
-    formData.set("provider", selectedProvider);
-    formData.set("model", model);
-    formData.set("base_url", baseUrl);
-    formData.set("long_contract", String(longContract));
-    formData.set("use_llm", String(useLlm));
-    if (selectedFile) {
-      formData.set("file", selectedFile);
-    }
+    try {
+      if (useLlm && apiKey.trim()) {
+        throw new Error("API key 已輸入但尚未保存；請先按左側「保存設定」再開始審查。");
+      }
+      if (useLlm && currentProvider && baseUrl.trim() !== currentProvider.base_url) {
+        throw new Error("Base URL 已修改但尚未保存；請先按左側「保存設定」再開始審查。");
+      }
 
-    const response = await fetch("/api/review", {
-      method: "POST",
-      body: formData,
-    });
-    const data = await response.json();
-    setLoading(false);
-    if (!response.ok) {
-      setStatus(data.detail || "審查失敗");
-      return;
+      const formData = new FormData();
+      formData.set("text", contractText);
+      formData.set("contract_type", contractType);
+      formData.set("review_perspective", reviewPerspective);
+      formData.set("provider", selectedProvider);
+      formData.set("model", model);
+      formData.set("long_contract", String(longContract));
+      formData.set("use_llm", String(useLlm));
+      if (selectedFile) formData.set("file", selectedFile);
+
+      const response = await fetch("/api/review", { method: "POST", body: formData });
+      const data = await readJsonBody(response);
+      if (!response.ok) {
+        throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${response.status}`);
+      }
+      const review = normalizeReviewResponse(data as Partial<ReviewResponse>);
+      setResult(review);
+      setStatus(review.review_mode === "ai_review"
+        ? (review.generation.warning ? "AI 審查完成（含生成警告）" : "AI 審查完成")
+        : "規則初篩完成（未呼叫模型）");
+    } catch (error) {
+      setResult(null);
+      setStatus("審查失敗");
+      setReviewError(error instanceof Error ? error.message : "無法取得審查報告");
+    } finally {
+      setLoading(false);
     }
-    setResult(normalizeReviewResponse(data));
-    setStatus("審查完成");
   }
 
   function normalizeReviewResponse(data: Partial<ReviewResponse>): ReviewResponse {
@@ -180,6 +223,8 @@ function App() {
       contract_type: data.contract_type ?? contractType,
       contract_type_label: data.contract_type_label ?? contractType,
       risk_level: data.risk_level ?? "unknown",
+      review_mode: data.review_mode ?? (data.generation?.used_llm ? "ai_review" : "rule_screening"),
+      llm_review_count: data.llm_review_count ?? 0,
       risk_themes: data.risk_themes ?? [],
       related_articles: data.related_articles ?? [],
       generation: data.generation ?? {
@@ -201,8 +246,12 @@ function App() {
 
   async function copyReport() {
     if (!result) return;
-    await navigator.clipboard.writeText(result.markdown);
-    setStatus("已複製 Markdown 報告");
+    try {
+      await navigator.clipboard.writeText(result.markdown);
+      setStatus("已複製 Markdown 報告");
+    } catch {
+      setStatus("無法複製 Markdown 報告");
+    }
   }
 
   function downloadReport() {
@@ -370,8 +419,13 @@ function App() {
         {result ? (
           <>
             <div className="summary-strip">
+              <span>{result.review_mode === "ai_review"
+                ? `模式：AI 審查（${result.generation.provider}/${result.generation.model}）`
+                : "模式：規則初篩（dry-run）"}</span>
               <span>{result.contract_type_label}</span>
-              <span>{result.risk_level}</span>
+              <span>規則初篩風險：{result.risk_level}{result.llm_review_count > 0
+                ? `（含 ${result.llm_review_count} 項待判斷條款，以報告結論與人工複核為準）`
+                : ""}</span>
               <span>{result.related_articles.length} 個法條引用</span>
             </div>
             {result.generation.warning ? (
@@ -379,6 +433,8 @@ function App() {
             ) : null}
             <pre className="markdown-preview">{result.markdown}</pre>
           </>
+        ) : reviewError ? (
+          <p className="warning-box" role="alert">{reviewError}</p>
         ) : (
           <p className="empty-state">設定模型、輸入合約後，審查報告會顯示在這裡。</p>
         )}
