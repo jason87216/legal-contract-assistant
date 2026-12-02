@@ -290,10 +290,10 @@ def load_selected_cases(path: Path = CASES_FILE) -> list[dict[str, Any]]:
 
 
 def _baseline_report(model: str, api_key: str, contract: str, temperature: float) -> str:
-    url = f"{GEMINI_URL}/models/{quote(model, safe='')}:generateContent?key={quote(api_key, safe='')}"
+    url = f"{GEMINI_URL}/models/{quote(model, safe='')}:generateContent"
     payload = llm._post_json(
         url,
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         body={
             "systemInstruction": {"parts": [{"text": BASELINE_SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": BASELINE_TASK.format(contract=contract)}]}],
@@ -446,7 +446,7 @@ def score(folder: Path) -> dict[str, Any]:
                 (_jaccard(a["cited"], b["cited"]), _jaccard(a["covered"], b["covered"])) for a, b in pairs
             ]
 
-    summary: dict[str, Any] = {"folder": str(folder), "arms": {}}
+    summary: dict[str, Any] = {"folder": folder.name, "arms": {}}
     for name, arm in per_arm.items():
         total = sum(arm["citations"].values())
         rate = lambda n, d: round(n / d, 4) if d else None  # noqa: E731

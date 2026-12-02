@@ -1,0 +1,9 @@
+{
+  "source_artifacts_unchanged": 55,
+  "artifacts_scanned": 65,
+  "local_links_checked": 38,
+  "parser_hash_matches_rescored_outputs": true,
+  "manual_extracts_matched": 91,
+  "manual_mismatches": 0,
+  "new_api_calls": 0
+}

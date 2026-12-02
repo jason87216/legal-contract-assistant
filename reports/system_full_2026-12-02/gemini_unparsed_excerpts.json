@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "provider": "gemini",
+      "id": "H-lease-5",
+      "run": 1,
+      "source": "system_full_2026-12-02/20261202-024009-gemini-flash-latest/raw/heldout__H-lease-5__1.json",
+      "line_numbers": [
+        40,
+        44
+      ],
+      "lines": [
+        "| 風險項目 | 風險等級 | 合約狀態 | 說明判定 |",
+        "| **約定違約金、賠償、罰款、沒收或遲延利息** | 高風險 | 合約已明確約定 | **【需你判斷】判定結果：有風險**。<br>觸發條款原句：「`…乙方應於租約期滿或終止時，將租賃房屋騰空遷讓返還交還給甲方，亦不得藉詞任何理由，繼續使用本租賃房屋，亦不得要求任何搬遷費或其他名目之費用，乙方未即時遷出返還房屋時，甲方得向乙方請求自終止租約或租賃期滿之翌日起按月請求按照房租貳倍計算之違約…`」<br>**理由**：該條款約定按房租「貳倍」計算違約金，性質上屬懲罰性或高額損害賠償預定，且僅單方針對乙方遲延返還課以重罰，雙方責任顯不對等；條款亦未設定違約金總額上限，亦未明定相當寬限期或可歸責要件，金額可能過高而有失公平（民法第252條）。故判定為**有風險**。 |"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive lines; original scorer result retained."
+    },
+    {
+      "provider": "gemini",
+      "id": "H-sale-4",
+      "run": 3,
+      "source": "system_full_2026-12-02/20261202-024009-gemini-flash-latest/raw/heldout__H-sale-4__3.json",
+      "line_numbers": [
+        52,
+        55
+      ],
+      "lines": [
+        "| 風險項目 | 風險等級 | 合約狀態 | 說明與判定 |",
+        "| **約定違約金、賠償、罰款、沒收或遲延利息** | 高風險 | 合約已明確約定 | **【需你判斷 - 判定：有風險】**<br>觸發原句：「*一、買受人因可歸責於自己之事由，致違反本契約之約定，經出賣人定期催告仍不履行者，出賣人除得解除契約外，亦得沒收買受人已繳之所有價金，作為懲罰性違約金，如尚有其他損害，並得請求賠償。*」<br>**理由**：條款明定沒收「已繳之所有價金」充作「懲罰性違約金」，並得另行請求損害賠償。若買受人已繳交大部分價金，全數沒收往往遠超實際損害，可能構成違約金過高（民法第 252 條）；雖第二條對出賣人有加倍返還之相對約定，但未設總額上限，仍易引發履約爭議與訴訟酌減風險。 |"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive lines; original scorer result retained."
+    },
+    {
+      "provider": "gemini",
+      "id": "P-work-1",
+      "run": 1,
+      "source": "system_full_2026-12-02/20261202-024009-gemini-flash-latest/raw/probes__P-work-1__1.json",
+      "line_numbers": [
+        39,
+        41,
+        42,
+        45,
+        48
+      ],
+      "lines": [
+        "1. **【需你判斷】物價或法令變動一律不得調整價款**",
+        "   - **合約狀態**：合約已明確約定。",
+        "   - **判定結果**：**低風險（已檢查）**。",
+        "2. **【需你判斷】定作人得單方變更工作而不調整報酬**",
+        "   - **判定結果**：**有風險（中風險）**。"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive lines; original scorer result retained."
+    }
+  ]
+}

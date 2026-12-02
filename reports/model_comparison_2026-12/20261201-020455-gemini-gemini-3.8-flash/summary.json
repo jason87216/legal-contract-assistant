@@ -1,0 +1,60 @@
+{
+  "folder": "reports\\model_comparison_2026-12\\20261201-020455-gemini-gemini-3.8-flash",
+  "arms": {
+    "baseline": {
+      "reports": 18,
+      "errors": 0,
+      "citations": {
+        "provided": 0,
+        "exists_not_provided": 59,
+        "nonexistent": 0,
+        "unknown_law": 13
+      },
+      "findings": 26,
+      "findings_covered": 20,
+      "tool_calls": 0,
+      "requests": 18,
+      "prompt_tokens": 10377,
+      "output_tokens": 36270,
+      "seconds": 624.06,
+      "nonexistent_examples": [],
+      "citation_total": 72,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": null,
+      "unknown_law_rate": 0.1806,
+      "finding_coverage": 0.7692,
+      "tokens_per_report": 2591.5,
+      "seconds_per_report": 34.67
+    },
+    "pipeline": {
+      "reports": 54,
+      "errors": 0,
+      "citations": {
+        "provided": 530,
+        "exists_not_provided": 50,
+        "nonexistent": 0,
+        "unknown_law": 0
+      },
+      "findings": 78,
+      "findings_covered": 78,
+      "tool_calls": 54,
+      "requests": 54,
+      "prompt_tokens": 465501,
+      "output_tokens": 144546,
+      "seconds": 1430.0499999999997,
+      "nonexistent_examples": [],
+      "citation_total": 580,
+      "nonexistent_rate": 0.0,
+      "outside_provided_rate": 0.0862,
+      "unknown_law_rate": 0.0,
+      "finding_coverage": 1.0,
+      "tokens_per_report": 11297.1667,
+      "seconds_per_report": 26.4824
+    }
+  },
+  "stability": {
+    "cases": 18,
+    "citation_jaccard": 0.7865,
+    "covered_risk_jaccard": 1.0
+  }
+}

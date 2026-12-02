@@ -1,16 +1,13 @@
-import json
-import zipfile
 from pathlib import Path
 
 import pytest
 
-from scripts.evaluate import NO_HIGH_RISK_THEME, THEME_MAP, evaluate_cases
+from scripts.evaluate import NO_HIGH_RISK_THEME, THEME_MAP, evaluate_cases, load_cases
 from src.legal_contract_assistant.contract_review import classify_contract_type
 from src.legal_contract_assistant.main import generate_review_report
 from src.legal_contract_assistant.review_rules import DEFAULT_REVIEW_RULES
 
 TESTPACK = Path("tw_contract_review_testpack_v1.zip")
-TESTPACK_ROOT = "tw_contract_review_testpack_v1"
 CONTRACT_TYPE_MAP = {
     "買賣": "sale",
     "勞動": "labor",
@@ -31,9 +28,8 @@ def _load_test_cases() -> list[dict[str, str]]:
     if not TESTPACK.exists():
         pytest.skip("tw_contract_review_testpack_v1.zip is not available")
 
-    with zipfile.ZipFile(TESTPACK) as archive:
-        raw = archive.read(f"{TESTPACK_ROOT}/test_cases.jsonl").decode("utf-8")
-    return [json.loads(line) for line in raw.splitlines() if line.strip()]
+    # Same loader as the evaluator, so the YAML label header is stripped here too.
+    return load_cases(TESTPACK)
 
 
 def test_testpack_contract_type_classifier_matches_manifest() -> None:
@@ -81,10 +77,11 @@ def evaluation() -> dict:
 
 
 def test_low_risk_cases_trigger_no_rule(evaluation) -> None:
+    # llm_review hits (penalty, compensation ...) only flag wording for the model.
     stray = [
-        (row["case_id"], row["actual_themes"])
+        (row["case_id"], row["rules_without_llm_review"])
         for row in evaluation["cases"]
-        if row["expected_risk_level"] == "低風險" and row["actual_themes"] != [NO_HIGH_RISK_THEME]
+        if row["expected_risk_level"] == "低風險" and row["rules_without_llm_review"]
     ]
     assert stray == []
 

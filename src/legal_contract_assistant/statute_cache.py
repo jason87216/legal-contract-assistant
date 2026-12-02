@@ -90,6 +90,7 @@ class ContractStatuteCache:
                 _ensure_column(conn, "review_rules", "basis_note", "TEXT NOT NULL DEFAULT ''")
                 _ensure_column(conn, "review_rules", "kind", "TEXT NOT NULL DEFAULT 'match'")
                 _ensure_column(conn, "review_rules", "requires", "TEXT NOT NULL DEFAULT ''")
+                _ensure_column(conn, "review_rules", "llm_review", "INTEGER NOT NULL DEFAULT 0")
                 conn.execute(
                     "INSERT OR REPLACE INTO metadata (key, value) VALUES (?, ?)",
                     ("schema_version", str(SCHEMA_VERSION)),
@@ -230,7 +231,7 @@ class ContractStatuteCache:
                 """
                 SELECT rule_id, risk_theme, risk_level, pattern,
                        legal_basis_json, suggestion, source_note, basis_note,
-                       kind, requires
+                       kind, requires, llm_review
                 FROM review_rules
                 ORDER BY rule_id
                 """
@@ -250,6 +251,7 @@ class ContractStatuteCache:
                 basis_note=row["basis_note"],
                 kind=row["kind"],
                 requires=row["requires"],
+                llm_review=bool(row["llm_review"]),
             )
             for row in rows
         ]
@@ -310,6 +312,7 @@ def _upsert_rules(conn: sqlite3.Connection, rules: Iterable[ReviewRule]) -> None
             rule.basis_note,
             rule.kind,
             rule.requires,
+            int(rule.llm_review),
         )
         for rule in rules
     ]
@@ -321,9 +324,9 @@ def _upsert_rules(conn: sqlite3.Connection, rules: Iterable[ReviewRule]) -> None
         INSERT INTO review_rules (
             rule_id, risk_theme, risk_level, pattern,
             legal_basis_json, suggestion, source_note, basis_note,
-            kind, requires
+            kind, requires, llm_review
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(rule_id) DO UPDATE SET
             risk_theme = excluded.risk_theme,
             risk_level = excluded.risk_level,
@@ -333,7 +336,8 @@ def _upsert_rules(conn: sqlite3.Connection, rules: Iterable[ReviewRule]) -> None
             source_note = excluded.source_note,
             basis_note = excluded.basis_note,
             kind = excluded.kind,
-            requires = excluded.requires
+            requires = excluded.requires,
+            llm_review = excluded.llm_review
         """,
         rows,
     )

@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "provider": "nvidia",
+      "id": "H-lease-5",
+      "run": 2,
+      "source": "system_full_2026-12-02/20261202-024022-z-ai_glm-5.3-flash/raw/heldout__H-lease-5__2.json",
+      "line_numbers": [
+        32,
+        33
+      ],
+      "lines": [
+        "### 風險 1【需你判斷】判定：有風險",
+        "觸發條款原句：「乙方未即時遷出返還房屋時，甲方得向乙方請求自終止租約或租賃期滿之翌日起**按月請求按照房租貳倍計算之違約金**。」"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive source lines; scorer unchanged."
+    },
+    {
+      "provider": "nvidia",
+      "id": "H-lease-5",
+      "run": 3,
+      "source": "system_full_2026-12-02/20261202-024022-z-ai_glm-5.3-flash/raw/heldout__H-lease-5__3.json",
+      "line_numbers": [
+        36,
+        38,
+        39
+      ],
+      "lines": [
+        "### 風險一：約定違約金（高風險）【需你判斷 → 有風險】",
+        "- **觸發條款**：「乙方未即時遷出返還房屋時，甲方得向乙方請求自終止租約或租賃期滿之翌日起**按月請求按照房租貳倍計算之違約金**。」",
+        "- **判定：有風險。** 理由："
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive source lines; scorer unchanged."
+    },
+    {
+      "provider": "nvidia",
+      "id": "H-sale-4",
+      "run": 3,
+      "source": "system_full_2026-12-02/20261202-024022-z-ai_glm-5.3-flash/raw/heldout__H-sale-4__3.json",
+      "line_numbers": [
+        55,
+        58,
+        60
+      ],
+      "lines": [
+        "### 風險二：【需你判斷】約定違約金、賠償、沒收（高風險）",
+        "  1. 「買受人因可歸責於自己之事由，致違反本契約之約定，經出賣人定期催告仍不履行者，出賣人除得解除契約外，亦得**沒收買受人已繳之所有價金**，作為懲罰性違約金，如尚有其他損害，並得請求賠償。」",
+        "- **判定：有風險**。理由："
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive source lines; original score retained."
+    },
+    {
+      "provider": "nvidia",
+      "id": "P-work-1",
+      "run": 1,
+      "source": "system_full_2026-12-02/20261202-024022-z-ai_glm-5.3-flash/raw/probes__P-work-1__1.json",
+      "line_numbers": [
+        40,
+        42,
+        45
+      ],
+      "lines": [
+        "### 風險一：【需你判斷】物價或法令變動一律不得調整價款 — **低風險（已檢查）**",
+        "- **觸發條款**：「本工程為總價承攬，工期三十日，施工期間一般物價變動不得請求調整工程款，但重大情事變更依民法辦理。」",
+        "### 風險二：【需你判斷】定作人得單方變更工作而不調整報酬 — **有風險**"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive source lines; original score retained."
+    },
+    {
+      "provider": "nvidia",
+      "id": "P-work-1",
+      "run": 2,
+      "source": "system_full_2026-12-02/20261202-024022-z-ai_glm-5.3-flash/raw/probes__P-work-1__2.json",
+      "line_numbers": [
+        28,
+        34
+      ],
+      "lines": [
+        "### 風險一：物價或法令變動一律不得調整價款【需你判斷】→ **有風險**",
+        "### 風險二：定作人得單方變更工作而不調整報酬【需你判斷】→ **低風險（已檢查）**"
+      ],
+      "original_run_verdict": "unparsed",
+      "note": "Exact, non-consecutive source lines; original score retained."
+    }
+  ]
+}

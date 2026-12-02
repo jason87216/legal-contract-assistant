@@ -1,0 +1,54 @@
+{
+  "commit": "03365e9004f5871694f9f84facc9422f72cb9adf",
+  "accepted_pytest_count": 147,
+  "llm_cases": 18,
+  "testpack_cases": 9,
+  "model_input_has_expected_risk_level": 0,
+  "source_sha256": {
+    "scripts/evaluate.py": "b0d884c15ae271bebfd72e961e2ad344b8f48fbdee0afe7d3c782b9a253721a3",
+    "scripts/evaluate_llm.py": "60fcfff642354d4ed550e5bc563cd78fe0cd4e2020a61c121fd422056d9f87f4",
+    "scripts/evaluate_system.py": "c27c6923e2bdc23c4a8e75abafd61c71707c252d44b9cbd658104dea97624536",
+    "scripts/evaluate_retrieval.py": "f821b1153a15d7a312e62ae703a9c8979207817ff08448eb6fbf5f1465b1c459",
+    "src/legal_contract_assistant/llm.py": "58cb3857783c63a49458988cc9ce0fa27528fdc18597f239076a51b1984587d4",
+    "src/legal_contract_assistant/data/review_rules_seed.json": "f7660d13d884889e587137e0f8081c189188fc5e0dd2e9075cc248e2b85b53f0"
+  },
+  "completed_steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "outputs": [
+    {
+      "folder": "llm_eval/20261201-193350-gemini-flash-latest",
+      "raw": 72,
+      "errors": 0,
+      "empty": 0,
+      "requests": 73
+    },
+    {
+      "folder": "system_eval/20261201-201111-gemini-flash-latest",
+      "raw": 20,
+      "errors": 0,
+      "empty": 0,
+      "requests": 20
+    },
+    {
+      "folder": "system_eval/20261201-202120-z-ai_glm-5.3-flash",
+      "raw": 20,
+      "errors": 0,
+      "empty": 0,
+      "requests": 20
+    }
+  ],
+  "final_verification": {
+    "source_hashes_unchanged": true,
+    "sensitive_pattern_matches": 0,
+    "artifact_files_scanned": 134,
+    "local_report_links_checked": 18,
+    "excerpt_sources_match": true,
+    "old_llm_summary_unchanged": true
+  }
+}

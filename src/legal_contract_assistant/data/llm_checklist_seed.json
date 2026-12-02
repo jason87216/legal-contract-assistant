@@ -369,6 +369,21 @@
   "related_articles": []
  },
  {
+  "contract_type": "labor",
+  "item": "加班的起算時點是否晚於正常工時結束（例如約定某時刻後才算加班）",
+  "why": "起算時點寫法多樣，要和約定的正常工時比對；事前核准才認定加班已有規則。",
+  "related_articles": [
+   {
+    "law_name": "勞動基準法",
+    "article_no": "24"
+   },
+   {
+    "law_name": "勞動基準法",
+    "article_no": "32"
+   }
+  ]
+ },
+ {
   "contract_type": "work",
   "item": "工作內容與交付成果是否足以特定（規格、數量、交付物清單）",
   "why": "描述方式差異大，需讀懂上下文。",
@@ -470,6 +485,17 @@
    {
     "law_name": "民法",
     "article_no": "490"
+   }
+  ]
+ },
+ {
+  "contract_type": "mandate",
+  "item": "受託人是否同時接受相對人（例如買方）的委託，以及有無揭露與利益衝突的處理",
+  "why": "雙方代理經本人事先同意可以（§106），但有利益衝突，字面上看不出影響。",
+  "related_articles": [
+   {
+    "law_name": "民法",
+    "article_no": "106"
    }
   ]
  },

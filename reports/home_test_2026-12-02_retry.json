@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-02",
+  "commit": "03365e9",
+  "program_modified": false,
+  "scope": "Gemini two clauses once each; NVIDIA one clause once; separate runs, original scores retained",
+  "rows": [
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "id": "H-lease-4",
+      "source": "system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "old_source": "system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "old_explicit_words": "低風險",
+      "old_parser": "unparsed",
+      "new_parser": "low",
+      "new_final": "normal",
+      "label": "normal",
+      "usage": {
+        "requests": 1,
+        "prompt_tokens": 8773,
+        "output_tokens": 3407,
+        "seconds": 30.55,
+        "retries": 0
+      },
+      "folder": "20261202-002653-gemini-flash-latest"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "id": "H-work-2",
+      "source": "system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-work-2__1.json",
+      "old_source": "system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__2.json",
+      "old_explicit_words": "有風險",
+      "old_parser": "unparsed",
+      "new_parser": "risk",
+      "new_final": "risk",
+      "label": "risk",
+      "usage": {
+        "requests": 1,
+        "prompt_tokens": 6992,
+        "output_tokens": 2801,
+        "seconds": 24.47,
+        "retries": 0
+      },
+      "folder": "20261202-002653-gemini-flash-latest"
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3-flash",
+      "id": "H-lease-4",
+      "source": "system_eval/20261202-002823-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__1.json",
+      "old_source": "system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__2.json",
+      "old_explicit_words": "有風險",
+      "old_parser": "unparsed",
+      "new_parser": "risk",
+      "new_final": "risk",
+      "label": "normal",
+      "usage": {
+        "requests": 1,
+        "prompt_tokens": 9335,
+        "output_tokens": 2836,
+        "seconds": 80.16,
+        "retries": 0
+      },
+      "folder": "20261202-002823-z-ai_glm-5.3-flash"
+    }
+  ],
+  "final_verification": {
+    "source_hashes_unchanged": true,
+    "original_system_scores_unchanged": true,
+    "files_scanned": 14,
+    "sensitive_patterns": 0,
+    "report_links_checked": 28
+  }
+}

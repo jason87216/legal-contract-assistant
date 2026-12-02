@@ -1,0 +1,14 @@
+{
+  "model": "gemini-flash-latest",
+  "provider": "gemini",
+  "base_url": null,
+  "runs": 1,
+  "temperature": 0.2,
+  "reasoning_effort": null,
+  "timeout_seconds": 120.0,
+  "clauses": [
+    "H-lease-4",
+    "H-work-2"
+  ],
+  "started": "2026-12-02T00:26:53"
+}

@@ -1,0 +1,24 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "nvidia",
+  "runs": 1,
+  "temperature": 0.2,
+  "cases": [
+    "sale_01",
+    "lease_21",
+    "labor_11",
+    "work_risk_work_high_defect_liability_excluded_1",
+    "mandate_clean_1",
+    "loan_risk_loan_medium_early_repayment_barred_1"
+  ],
+  "started": "2026-12-01T02:09:47",
+  "extensions": [
+    {
+      "previous_cases": [
+        "sale_01"
+      ],
+      "previous_runs": 1,
+      "at": "2026-12-01T02:13:56"
+    }
+  ]
+}

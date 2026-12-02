@@ -1,0 +1,30 @@
+{
+  "kind": "offline rescore of saved responses; no model calls",
+  "source": "reports/system_eval/20261201-201111-gemini-flash-latest",
+  "parser_sha256": "c67bf938ea0678d5aa8a404e94f59ab91daa0441694b09388f51c955a9d9e94d",
+  "original_sha256": {
+    "reports/system_eval/20261201-201111-gemini-flash-latest/run.json": "d91dc871e5e707e8d5505ad8c9beed6ffd3ece0643f39bd094fcae77b5b2cea8",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/summary.json": "347a3fb5d48262517da527a10eb61cba3fbe33b21f56877426abdbda3576c092",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/summary.md": "3db2fd488867601c773dffcc2895a72a259cd90ecc638a7ddda2570b45f00c74",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-labor-1__1.json": "a6a95ff85c46da51f5a65f0a8dae98f4b9e56b1f57beefa7e9db58b7a507f523",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-labor-1__2.json": "8685478887627966deb71e5fe35a72438865b679a9f128b301b681ada1890f42",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-1__1.json": "eebee72ef033cabf8671f4a973393c143981d01efd03d5eadc2e176395425e5d",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-1__2.json": "8d9e2a8f25864c06e5627c3920ccb6abe8186caad9e1f193a940f44f94e6823b",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-2__1.json": "170d4369691574f0287a7272819cec4ddf59f83de74571f5f08d7b564197cad3",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-2__2.json": "b59107030bd5bc3b4e7bbad9d716a293907146e76e5547cee6fc44632f1dad9e",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__1.json": "da631228e84d7c01b566d9876671b92789f6afde95a1723b35e94a80807217c8",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__2.json": "024b74c740085cd6d6fb5e3e8222a458a271c1892f794d01697ea25d69ace3b0",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-mandate-3__1.json": "a43a7cb75238a65fb05236ee21a67e66002be665d0a9d9556a492a8a0c63fe1d",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-mandate-3__2.json": "899dc75f43f9d42b18ba6e4eb01f67c9e71b84ce45226e79b8da705fedfb4ded",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-sale-3__1.json": "c258d051b3544eb868242f99e829c7632901737c9cba158f77703260b37c5f5c",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-sale-3__2.json": "c7a967dfe7b30c839369a9122017c7e56b35a23158684f5b382ea2fcb48c6721",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__1.json": "6ba155a7eec0e13d2640fce4d87ec64ea2de74072af01d4775f1d6a187590154",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__2.json": "0fbf59c3c2cdae1f2b59335c8177e760140624909e85b590af15075de5a8255e",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-7__1.json": "52ef7c6f627abe3ae54b6203ccecd3dd9810d4c4cce6b59f66875af25085b5e8",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-7__2.json": "ae26daab80bb56c313222264d42e6b301a99187ad8542b5190e22e774b4c6fc6",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-9__1.json": "4ca1454c62e762b4577be230797eba9a21a91a025dd0ece0ea637c95ee8909d4",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-9__2.json": "5e5144fc2279e486e726edcd60f66cd61b1d079e50f9a0d41138148544d6f0db",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/tuning__loan_05__1.json": "19370b212d03981f3d20fc8d99e9de8361b95869ffbae3d273cf14519ad3eff1",
+    "reports/system_eval/20261201-201111-gemini-flash-latest/raw/tuning__loan_05__2.json": "eed706f3be2407fb7e8f32dc6442c19a611185aa9515df8997cd1d0191af70da"
+  }
+}

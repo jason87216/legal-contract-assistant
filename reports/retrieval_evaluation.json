@@ -1,0 +1,1370 @@
+{
+  "evaluation_mode": "offline_retrieval_only",
+  "case_count": 50,
+  "skipped_cases": 40,
+  "limit": 12,
+  "expected_in_curated": {
+    "passed": 50,
+    "total": 50,
+    "rate": 1.0
+  },
+  "metrics": {
+    "full_curated": {
+      "description": "整份合約的法律用語，搜精選法條（目前報告使用的方式）",
+      "method": "keyword",
+      "recall_at_5": {
+        "passed": 16,
+        "total": 50,
+        "rate": 0.32
+      },
+      "recall_at_12": {
+        "passed": 21,
+        "total": 50,
+        "rate": 0.42
+      },
+      "mrr": 0.136
+    },
+    "full_all": {
+      "description": "整份合約的法律用語，搜全部匯入法條",
+      "method": "keyword",
+      "recall_at_5": {
+        "passed": 16,
+        "total": 50,
+        "rate": 0.32
+      },
+      "recall_at_12": {
+        "passed": 21,
+        "total": 50,
+        "rate": 0.42
+      },
+      "mrr": 0.136
+    },
+    "clause_curated": {
+      "description": "只用被規則命中的條款，搜精選法條",
+      "method": "keyword",
+      "recall_at_5": {
+        "passed": 22,
+        "total": 50,
+        "rate": 0.44
+      },
+      "recall_at_12": {
+        "passed": 28,
+        "total": 50,
+        "rate": 0.56
+      },
+      "mrr": 0.345
+    },
+    "clause_all": {
+      "description": "只用被規則命中的條款，搜全部匯入法條",
+      "method": "keyword",
+      "recall_at_5": {
+        "passed": 22,
+        "total": 50,
+        "rate": 0.44
+      },
+      "recall_at_12": {
+        "passed": 28,
+        "total": 50,
+        "rate": 0.56
+      },
+      "mrr": 0.345
+    },
+    "vector_full_curated": {
+      "description": "整份合約的法律用語，搜精選法條（目前報告使用的方式）",
+      "method": "vector",
+      "recall_at_5": {
+        "passed": 12,
+        "total": 50,
+        "rate": 0.24
+      },
+      "recall_at_12": {
+        "passed": 20,
+        "total": 50,
+        "rate": 0.4
+      },
+      "mrr": 0.154
+    },
+    "vector_full_all": {
+      "description": "整份合約的法律用語，搜全部匯入法條",
+      "method": "vector",
+      "recall_at_5": {
+        "passed": 8,
+        "total": 50,
+        "rate": 0.16
+      },
+      "recall_at_12": {
+        "passed": 16,
+        "total": 50,
+        "rate": 0.32
+      },
+      "mrr": 0.118
+    },
+    "vector_clause_curated": {
+      "description": "只用被規則命中的條款，搜精選法條",
+      "method": "vector",
+      "recall_at_5": {
+        "passed": 23,
+        "total": 50,
+        "rate": 0.46
+      },
+      "recall_at_12": {
+        "passed": 31,
+        "total": 50,
+        "rate": 0.62
+      },
+      "mrr": 0.337
+    },
+    "vector_clause_all": {
+      "description": "只用被規則命中的條款，搜全部匯入法條",
+      "method": "vector",
+      "recall_at_5": {
+        "passed": 21,
+        "total": 50,
+        "rate": 0.42
+      },
+      "recall_at_12": {
+        "passed": 29,
+        "total": 50,
+        "rate": 0.58
+      },
+      "mrr": 0.286
+    },
+    "hybrid_full_curated": {
+      "description": "整份合約的法律用語，搜精選法條（目前報告使用的方式）",
+      "method": "hybrid",
+      "recall_at_5": {
+        "passed": 16,
+        "total": 50,
+        "rate": 0.32
+      },
+      "recall_at_12": {
+        "passed": 27,
+        "total": 50,
+        "rate": 0.54
+      },
+      "mrr": 0.161
+    },
+    "hybrid_full_all": {
+      "description": "整份合約的法律用語，搜全部匯入法條",
+      "method": "hybrid",
+      "recall_at_5": {
+        "passed": 16,
+        "total": 50,
+        "rate": 0.32
+      },
+      "recall_at_12": {
+        "passed": 26,
+        "total": 50,
+        "rate": 0.52
+      },
+      "mrr": 0.156
+    },
+    "hybrid_clause_curated": {
+      "description": "只用被規則命中的條款，搜精選法條",
+      "method": "hybrid",
+      "recall_at_5": {
+        "passed": 32,
+        "total": 50,
+        "rate": 0.64
+      },
+      "recall_at_12": {
+        "passed": 40,
+        "total": 50,
+        "rate": 0.8
+      },
+      "mrr": 0.447
+    },
+    "hybrid_clause_all": {
+      "description": "只用被規則命中的條款，搜全部匯入法條",
+      "method": "hybrid",
+      "recall_at_5": {
+        "passed": 32,
+        "total": 50,
+        "rate": 0.64
+      },
+      "recall_at_12": {
+        "passed": 40,
+        "total": 50,
+        "rate": 0.8
+      },
+      "mrr": 0.476
+    }
+  },
+  "skipped_methods": {},
+  "cases": [
+    {
+      "case_id": "sale_11",
+      "risk_theme": "交付期限不明",
+      "expected": [
+        "民法§229",
+        "民法§315",
+        "民法§348"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 10,
+        "vector_clause_all": 10,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 4,
+        "hybrid_clause_all": 4
+      }
+    },
+    {
+      "case_id": "sale_12",
+      "risk_theme": "驗收期間過短",
+      "expected": [
+        "民法§356"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 8,
+        "full_all": 8,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 11,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 4,
+        "hybrid_clause_all": 4
+      }
+    },
+    {
+      "case_id": "sale_13",
+      "risk_theme": "付款早於驗收",
+      "expected": [
+        "民法§264",
+        "民法§369"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 7,
+        "clause_all": 7,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 11,
+        "hybrid_full_all": 11,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 3
+      }
+    },
+    {
+      "case_id": "sale_16",
+      "risk_theme": "違約責任不對等",
+      "expected": [
+        "民法§229",
+        "民法§247-1",
+        "民法§348"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 10,
+        "vector_clause_all": 10,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 6,
+        "hybrid_clause_all": 6
+      }
+    },
+    {
+      "case_id": "sale_18",
+      "risk_theme": "退換貨程序不明",
+      "expected": [
+        "民法§247-1",
+        "消費者保護法§14",
+        "消費者保護法§17"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "sale_21",
+      "risk_theme": "完全排除瑕疵責任",
+      "expected": [
+        "民法§247-1",
+        "民法§354",
+        "民法§366",
+        "消費者保護法§12"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 11,
+        "full_all": 11,
+        "clause_curated": 4,
+        "clause_all": 4,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 8,
+        "hybrid_full_all": 9,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "sale_22",
+      "risk_theme": "單方變更標的",
+      "expected": [
+        "民法§247-1",
+        "民法§348",
+        "消費者保護法§12"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "sale_23",
+      "risk_theme": "違約金可能過高",
+      "expected": [
+        "民法§250",
+        "民法§252"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 8,
+        "hybrid_clause_all": 8
+      }
+    },
+    {
+      "case_id": "sale_24",
+      "risk_theme": "預先放棄審閱期",
+      "expected": [
+        "消費者保護法§11-1"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "sale_25",
+      "risk_theme": "風險移轉過早",
+      "expected": [
+        "民法§247-1",
+        "民法§373"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": 11,
+        "vector_full_all": null,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 3
+      }
+    },
+    {
+      "case_id": "sale_26",
+      "risk_theme": "交付義務過度不確定",
+      "expected": [
+        "民法§229",
+        "民法§247-1",
+        "民法§315",
+        "民法§348"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 10,
+        "vector_clause_all": 10,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 12,
+        "hybrid_clause_all": 11
+      }
+    },
+    {
+      "case_id": "sale_27",
+      "risk_theme": "保固責任排除",
+      "expected": [
+        "民法§247-1",
+        "民法§354",
+        "民法§359"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 2,
+        "full_all": 2,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 7,
+        "hybrid_full_all": 9,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "sale_28",
+      "risk_theme": "解除權受不當限制",
+      "expected": [
+        "民法§247-1",
+        "民法§254",
+        "民法§359"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 2,
+        "full_all": 2,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": 11,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 4,
+        "hybrid_full_all": 4,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "sale_29",
+      "risk_theme": "中古標的揭露不足",
+      "expected": [
+        "民法§354",
+        "民法§355",
+        "民法§366"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 11,
+        "full_all": 11,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": 10,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 6,
+        "hybrid_full_all": 6,
+        "hybrid_clause_curated": 6,
+        "hybrid_clause_all": 6
+      }
+    },
+    {
+      "case_id": "lease_11",
+      "risk_theme": "押金返還不明",
+      "expected": [
+        "租賃住宅市場發展及管理條例§7"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 4,
+        "full_all": 4,
+        "clause_curated": 2,
+        "clause_all": 2,
+        "vector_full_curated": 1,
+        "vector_full_all": 1,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": 2,
+        "hybrid_full_all": 2,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "lease_12",
+      "risk_theme": "修繕責任不明",
+      "expected": [
+        "民法§429",
+        "租賃住宅市場發展及管理條例§8"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 5,
+        "full_all": 5,
+        "clause_curated": 7,
+        "clause_all": 7,
+        "vector_full_curated": 5,
+        "vector_full_all": 6,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 5,
+        "hybrid_full_all": 5,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "lease_13",
+      "risk_theme": "提前終止罰則偏重",
+      "expected": [
+        "民法§250",
+        "民法§252"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "lease_14",
+      "risk_theme": "設備清單不足",
+      "expected": [
+        "民法§423",
+        "租賃住宅市場發展及管理條例§12"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 3,
+        "full_all": 3,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 1,
+        "vector_full_all": 2,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 2,
+        "hybrid_full_all": 2,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "lease_15",
+      "risk_theme": "水電管理費不明",
+      "expected": [
+        "民法§247-1",
+        "民法§427",
+        "租賃住宅市場發展及管理條例§5"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 7,
+        "full_all": 7,
+        "clause_curated": 5,
+        "clause_all": 5,
+        "vector_full_curated": 5,
+        "vector_full_all": 7,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 7,
+        "hybrid_full_all": 8,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "lease_16",
+      "risk_theme": "入屋檢查界線不明",
+      "expected": [
+        "民法§423",
+        "民法§429"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "lease_17",
+      "risk_theme": "遺留物處理不明",
+      "expected": [
+        "租賃住宅市場發展及管理條例§12"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 3,
+        "full_all": 3,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 2,
+        "vector_full_all": 2,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 3,
+        "hybrid_full_all": 3,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "lease_21",
+      "risk_theme": "押金不得任意沒收",
+      "expected": [
+        "民法§252",
+        "租賃住宅市場發展及管理條例§7"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 4,
+        "full_all": 4,
+        "clause_curated": 2,
+        "clause_all": 2,
+        "vector_full_curated": 1,
+        "vector_full_all": 2,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": 2,
+        "hybrid_full_all": 2,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "lease_22",
+      "risk_theme": "修繕責任過度轉嫁",
+      "expected": [
+        "民法§429",
+        "租賃住宅市場發展及管理條例§8"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 5,
+        "full_all": 5,
+        "clause_curated": 7,
+        "clause_all": 7,
+        "vector_full_curated": 4,
+        "vector_full_all": 5,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 5,
+        "hybrid_full_all": 5,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 4
+      }
+    },
+    {
+      "case_id": "lease_23",
+      "risk_theme": "隱私與居住安寧風險",
+      "expected": [
+        "民法§423",
+        "民法§429"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 4
+      }
+    },
+    {
+      "case_id": "lease_24",
+      "risk_theme": "單方調整租金",
+      "expected": [
+        "民法§247-1",
+        "民法§442"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 11,
+        "hybrid_clause_all": 10
+      }
+    },
+    {
+      "case_id": "lease_25",
+      "risk_theme": "終止權過度限制",
+      "expected": [
+        "民法§424",
+        "租賃住宅市場發展及管理條例§11"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 2,
+        "full_all": 2,
+        "clause_curated": 4,
+        "clause_all": 4,
+        "vector_full_curated": 7,
+        "vector_full_all": 9,
+        "vector_clause_curated": 6,
+        "vector_clause_all": 6,
+        "hybrid_full_curated": 4,
+        "hybrid_full_all": 4,
+        "hybrid_clause_curated": 10,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "lease_26",
+      "risk_theme": "違約金可能過高",
+      "expected": [
+        "民法§250",
+        "民法§252"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 10,
+        "vector_clause_all": 11,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": 12
+      }
+    },
+    {
+      "case_id": "lease_27",
+      "risk_theme": "修繕請求權受限制",
+      "expected": [
+        "民法§430",
+        "民法§435",
+        "租賃住宅市場發展及管理條例§8"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 5,
+        "full_all": 5,
+        "clause_curated": 7,
+        "clause_all": 7,
+        "vector_full_curated": 5,
+        "vector_full_all": 6,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 5,
+        "hybrid_full_all": 5,
+        "hybrid_clause_curated": 10,
+        "hybrid_clause_all": 10
+      }
+    },
+    {
+      "case_id": "lease_28",
+      "risk_theme": "單方解約條款",
+      "expected": [
+        "土地法§100",
+        "民法§453",
+        "租賃住宅市場發展及管理條例§10"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 1,
+        "full_all": 1,
+        "clause_curated": 3,
+        "clause_all": 3,
+        "vector_full_curated": 6,
+        "vector_full_all": 7,
+        "vector_clause_curated": 4,
+        "vector_clause_all": 4,
+        "hybrid_full_curated": 2,
+        "hybrid_full_all": 2,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "lease_29",
+      "risk_theme": "用途限制不明且重罰",
+      "expected": [
+        "民法§247-1",
+        "民法§252",
+        "消費者保護法§14",
+        "消費者保護法§17",
+        "租賃住宅市場發展及管理條例§7"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 4,
+        "full_all": 4,
+        "clause_curated": 2,
+        "clause_all": 2,
+        "vector_full_curated": 3,
+        "vector_full_all": 6,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": 3,
+        "hybrid_full_all": 3,
+        "hybrid_clause_curated": 3,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "lease_30",
+      "risk_theme": "付款證明不足",
+      "expected": [
+        "民法§324"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "labor_11",
+      "risk_theme": "工作內容不明",
+      "expected": [
+        "勞動基準法施行細則§7"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": 2,
+        "vector_full_all": 2,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": 4,
+        "hybrid_full_all": 3,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "labor_12",
+      "risk_theme": "調動條款不明",
+      "expected": [
+        "勞動基準法§10-1"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 12,
+        "full_all": 12,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 12,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 3,
+        "hybrid_full_all": 5,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_13",
+      "risk_theme": "獎金計算不明",
+      "expected": [
+        "勞動基準法§2",
+        "勞動基準法§29"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 6,
+        "vector_full_all": 7,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 2,
+        "hybrid_full_curated": 6,
+        "hybrid_full_all": 8,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_15",
+      "risk_theme": "加班認定爭議",
+      "expected": [
+        "勞動基準法§24",
+        "勞動基準法§32"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 5,
+        "full_all": 5,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 7,
+        "vector_clause_all": 8,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "labor_16",
+      "risk_theme": "保密範圍過廣",
+      "expected": [
+        "民法§247-1",
+        "營業秘密法§2"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 9,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": null,
+        "hybrid_clause_all": null
+      }
+    },
+    {
+      "case_id": "labor_17",
+      "risk_theme": "最低服務年限疑慮",
+      "expected": [
+        "勞動基準法§15-1"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 10,
+        "hybrid_full_all": 10,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_18",
+      "risk_theme": "工時紀錄不明",
+      "expected": [
+        "勞動基準法§30"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 4,
+        "hybrid_full_curated": 11,
+        "hybrid_full_all": 11,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_19",
+      "risk_theme": "休假程序不明",
+      "expected": [
+        "勞動基準法§38",
+        "勞動基準法§70",
+        "勞動基準法§71",
+        "勞動基準法施行細則§7"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 3,
+        "full_all": 3,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 1,
+        "vector_full_all": 1,
+        "vector_clause_curated": 10,
+        "vector_clause_all": 10,
+        "hybrid_full_curated": 1,
+        "hybrid_full_all": 1,
+        "hybrid_clause_curated": 5,
+        "hybrid_clause_all": 5
+      }
+    },
+    {
+      "case_id": "labor_20",
+      "risk_theme": "智慧財產權歸屬過寬",
+      "expected": [
+        "專利法§8",
+        "專利法§9",
+        "著作權法§11",
+        "著作權法§21"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 2,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_21",
+      "risk_theme": "加班費概括包入薪資",
+      "expected": [
+        "勞動基準法§24",
+        "勞動基準法§39"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 1,
+        "full_all": 1,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 10,
+        "hybrid_full_all": 11,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_22",
+      "risk_theme": "離職違約金過高",
+      "expected": [
+        "勞動基準法§15",
+        "勞動基準法§15-1",
+        "民法§252"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 6,
+        "clause_all": 6,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": 6,
+        "hybrid_full_all": 7,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 2
+      }
+    },
+    {
+      "case_id": "labor_23",
+      "risk_theme": "競業禁止過寬且無補償",
+      "expected": [
+        "勞動基準法§9-1",
+        "勞動基準法施行細則§7-1",
+        "勞動基準法施行細則§7-2",
+        "勞動基準法施行細則§7-3"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_24",
+      "risk_theme": "社會保險風險",
+      "expected": [
+        "勞工保險條例§6",
+        "勞工職業災害保險及保護法§6",
+        "勞工退休金條例§6",
+        "就業保險法§5"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 7,
+        "clause_all": 7,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 2,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_25",
+      "risk_theme": "試用期無薪或任意解僱",
+      "expected": [
+        "勞動基準法§11",
+        "勞動基準法§12",
+        "勞動基準法§16",
+        "勞動基準法§21",
+        "勞動基準法§22"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": 6,
+        "vector_full_all": 7,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": 1,
+        "hybrid_full_all": 1,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_26",
+      "risk_theme": "任意扣薪",
+      "expected": [
+        "勞動基準法§22",
+        "勞動基準法§26"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 2,
+        "clause_all": 2,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": null,
+        "vector_clause_all": null,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 7,
+        "hybrid_clause_all": 9
+      }
+    },
+    {
+      "case_id": "labor_27",
+      "risk_theme": "責任制濫用",
+      "expected": [
+        "勞動基準法§24",
+        "勞動基準法§30",
+        "勞動基準法§84-1"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": 5,
+        "full_all": 5,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 1,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 2,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_28",
+      "risk_theme": "勞動契約偽裝承攬",
+      "expected": [
+        "勞動基準法§2",
+        "民法§482",
+        "民法§490"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 3,
+        "clause_all": 3,
+        "vector_full_curated": 2,
+        "vector_full_all": 2,
+        "vector_clause_curated": 2,
+        "vector_clause_all": 2,
+        "hybrid_full_curated": 3,
+        "hybrid_full_all": 3,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_29",
+      "risk_theme": "違約責任過重",
+      "expected": [
+        "民法§250",
+        "民法§252",
+        "民法§756-2",
+        "民法§756-3"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": 1,
+        "clause_all": 1,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 3,
+        "vector_clause_all": 3,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    },
+    {
+      "case_id": "labor_30",
+      "risk_theme": "權利行使受限制",
+      "expected": [
+        "勞動基準法§74",
+        "民法§247-1"
+      ],
+      "expected_in_curated": true,
+      "ranks": {
+        "full_curated": null,
+        "full_all": null,
+        "clause_curated": null,
+        "clause_all": null,
+        "vector_full_curated": null,
+        "vector_full_all": null,
+        "vector_clause_curated": 1,
+        "vector_clause_all": 6,
+        "hybrid_full_curated": null,
+        "hybrid_full_all": null,
+        "hybrid_clause_curated": 1,
+        "hybrid_clause_all": 1
+      }
+    }
+  ]
+}

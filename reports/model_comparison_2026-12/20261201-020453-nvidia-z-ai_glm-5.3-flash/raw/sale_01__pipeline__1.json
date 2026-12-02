@@ -1,0 +1,39 @@
+{
+  "case_id": "sale_01",
+  "contract_type": "sale",
+  "expected_risk_level": "低風險",
+  "arm": "pipeline",
+  "run": 1,
+  "rule_risk_level": "中風險",
+  "findings": [
+    {
+      "rule_id": "shared_high_penalty",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "level": "高風險",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "legal_basis": [
+        [
+          "民法",
+          "250"
+        ],
+        [
+          "民法",
+          "252"
+        ]
+      ]
+    }
+  ],
+  "report": "",
+  "tool_calls": [
+    "search_statutes"
+  ],
+  "provided": [],
+  "error": "TimeoutError: The read operation timed out",
+  "usage": {
+    "requests": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0,
+    "retries": 0
+  }
+}

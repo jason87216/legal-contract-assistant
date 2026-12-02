@@ -1,0 +1,13 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "openai",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "runs": 1,
+  "temperature": 0.2,
+  "reasoning_effort": "low",
+  "timeout_seconds": 240.0,
+  "clauses": [
+    "H-lease-4"
+  ],
+  "started": "2026-12-02T00:28:23"
+}

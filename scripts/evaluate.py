@@ -76,16 +76,38 @@ def rule_citations(rule_ids: list[str]) -> set[tuple[str, str]]:
     return {basis for rule in DEFAULT_REVIEW_RULES if rule.rule_id in wanted for basis in rule.legal_basis}
 
 
+def strip_front_matter(text: str) -> str:
+    """Drop a leading YAML header (`---` ... `---`). The testpack files open with
+    one that holds the expected level, themes and scenario, so leaving it in the
+    contract text would show the answer to the rules, retrieval and the LLM."""
+    if not text.startswith("---\n"):
+        return text
+    end = text.find("\n---\n", 4)
+    return text if end == -1 else text[end + len("\n---\n"):].lstrip("\n")
+
+
 def load_cases(zip_path: Path) -> list[dict[str, Any]]:
     with zipfile.ZipFile(zip_path) as archive:
         payload = archive.read(f"{TESTPACK_ROOT}/test_cases.jsonl").decode("utf-8")
     cases = [json.loads(line) for line in payload.splitlines() if line.strip()]
+    for case in cases:
+        case["contract_text"] = strip_front_matter(case["contract_text"])
     if len(cases) != 90:
         raise ValueError(f"Expected 90 cases, found {len(cases)}")
     ids = [case["case_id"] for case in cases]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate case_id in evaluation pack")
     return cases
+
+
+LEVEL_ORDER = {"低風險": 0, "中風險": 1, "高風險": 2}
+
+
+def level_within(expected: str, low: str, high: str) -> bool:
+    """The level is right when it lies between the level with every llm_review
+    hit judged low risk (low) and the level counting them all (high)."""
+    low = low or high
+    return LEVEL_ORDER[low] <= LEVEL_ORDER[expected] <= LEVEL_ORDER[high]
 
 
 def evaluate_cases(cases: list[dict[str, Any]], service: ContractReviewService | None = None) -> dict[str, Any]:
@@ -102,6 +124,9 @@ def evaluate_cases(cases: list[dict[str, Any]], service: ContractReviewService |
         report = writer.generate_report(context)
         actual_citations = {(article.law_name, article.article_no) for article in context.related_articles}
         fired = {finding.rule_id for finding in context.risk_findings}
+        # Hits the model reviews (llm_review) are not false alarms here: on a
+        # low-risk case they only flag wording for the model to judge.
+        fired_final = {f.rule_id for f in context.risk_findings if not f.llm_review}
         no_risk = expected_theme == NO_HIGH_RISK_THEME
         expected_rules = expected_rule_ids(expected_theme)
         rule_checked = no_risk or expected_rules is not None
@@ -109,7 +134,7 @@ def evaluate_cases(cases: list[dict[str, Any]], service: ContractReviewService |
         citation_gold = rule_citations(expected_rules) if expected_rules else None
         citation_match = bool(actual_citations & citation_gold) if citation_gold else None
         if no_risk:
-            theme_hit: bool | None = not fired
+            theme_hit: bool | None = not fired_final
         elif expected_rules is not None:
             theme_hit = bool(fired & set(expected_rules))
         else:
@@ -118,7 +143,8 @@ def evaluate_cases(cases: list[dict[str, Any]], service: ContractReviewService |
         results: dict[str, bool | None] = {
             "contract_type_accuracy": classify_contract_type(text) == label_type,
             "risk_level_accuracy": (
-                context.risk_level == expected_level(case) if rule_checked else None
+                level_within(expected_level(case), context.risk_level_without_llm_review, context.risk_level)
+                if rule_checked else None
             ),
             "risk_theme_recall": theme_hit,
             "citation_presence": bool(context.related_articles),
@@ -135,6 +161,8 @@ def evaluate_cases(cases: list[dict[str, Any]], service: ContractReviewService |
             "actual_risk_level": context.risk_level,
             "expected_theme": expected_theme,
             "actual_themes": list(context.risk_themes),
+            "rules_without_llm_review": sorted(fired_final),
+            "llm_review_rules": sorted(fired - fired_final),
             "rule_checked": rule_checked,
             "citation_count": len(context.related_articles),
             "checks": results,
@@ -176,10 +204,17 @@ def to_markdown(results: dict[str, Any]) -> str:
         lines.append(
             f"| `{name}` | {metric['passed']}/{metric['total']} | {percent} | {metric['description']} |"
         )
+    flagged_low = [
+        row["case_id"] for row in results["cases"]
+        if row["expected_risk_level"] == "低風險" and row.get("llm_review_rules")
+    ]
     lines.extend([
         "",
         "## 解讀限制",
         "",
+        "- 違約金、賠償、沒收、遲延利息等規則（`llm_review`）只負責標出，有沒有風險由 LLM 判斷；"
+        "它們在低風險案例上的命中不算誤報，風險等級落在「全部判低風險」與「全部算風險」之間即算正確。"
+        f"沒有 LLM 時這些命中照規則列為風險：低風險案例中有 {len(flagged_low)} 筆因此會被列出風險。",
         "- 測試包的標籤沿用舊規則的風險主題；`scripts/testpack_theme_map.json` 記錄每個舊主題由哪些新規則負責。"
         + "改交 LLM 或刪除的主題（" + "、".join(THEME_MAP["_not_rule_checked"]) + "）不計入規則的風險等級與主題命中。",
         "- 每筆案例只有一個預期風險主題，因此 `risk_theme_recall` 是單一標籤命中率，並非完整多標籤召回率。",

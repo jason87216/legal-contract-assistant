@@ -1,0 +1,280 @@
+{
+  "base_commit": "7b2ec7c5a37a265c85352122ce35bbea46e923cb",
+  "started": "2026-12-02T02:38:54",
+  "runs": 3,
+  "expected_clauses": 46,
+  "expected_reports_per_model": 138,
+  "sets": {
+    "tuning": 8,
+    "heldout": 16,
+    "templates": 13,
+    "probes": 9
+  },
+  "labels": {
+    "risk": 20,
+    "normal": 26
+  },
+  "clauses": [
+    {
+      "id": "labor_01",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "labor_03",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "labor_04",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "labor_05",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "sale_01",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "sale_02",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "sale_04",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "loan_05",
+      "set": "tuning",
+      "label": "risk"
+    },
+    {
+      "id": "H-lease-1",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-lease-2",
+      "set": "heldout",
+      "label": "normal"
+    },
+    {
+      "id": "H-lease-4",
+      "set": "heldout",
+      "label": "normal"
+    },
+    {
+      "id": "H-lease-5",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-labor-1",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-work-1",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-work-2",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-work-7",
+      "set": "heldout",
+      "label": "normal"
+    },
+    {
+      "id": "H-work-8",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-work-9",
+      "set": "heldout",
+      "label": "normal"
+    },
+    {
+      "id": "H-sale-2",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-sale-3",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-sale-4",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-sale-5",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-sale-6",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "H-mandate-3",
+      "set": "heldout",
+      "label": "risk"
+    },
+    {
+      "id": "T-lease-1",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-lease-2",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-lease-3",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-sale-1",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-sale-2",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-sale-3",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-sale-4",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-sale-5",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-loan-1",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-loan-2",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-loan-3",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-mandate-1",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "T-mandate-2",
+      "set": "templates",
+      "label": "normal"
+    },
+    {
+      "id": "P-loan-1",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-labor-1",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-labor-2",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-labor-3",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-labor-4",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-mandate-1",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-sale-1",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-work-1",
+      "set": "probes",
+      "label": "normal"
+    },
+    {
+      "id": "P-work-2",
+      "set": "probes",
+      "label": "normal"
+    }
+  ],
+  "source_sha256": {
+    "eval/judgment_clauses.jsonl": "666d75fcdb9646fe4cac5b480d3b0e759bd4553322053d7f37daa937fb98e835",
+    "eval/judgment_heldout.jsonl": "7af71e67c468997b59a3ad5ef5d84d11c8049a03a44badc255df423b5b953a84",
+    "eval/lawful_probes.jsonl": "ae3c3500dd8d402d0930fa6cf42b2731f02fbf524f0e9c7dc316af4370f09f5b",
+    "eval/template_clauses.jsonl": "2b87ada1f2685f74f7f1d0a66d89f20e5b27e55b3fb4ff8bf8ec1fe92eb1cd2f",
+    "scripts/evaluate.py": "b0d884c15ae271bebfd72e961e2ad344b8f48fbdee0afe7d3c782b9a253721a3",
+    "scripts/evaluate_judgments.py": "38684365bac4379a292112825e2aa252e4195f098ddef607e54685ec0a6b1c23",
+    "scripts/evaluate_llm.py": "60fcfff642354d4ed550e5bc563cd78fe0cd4e2020a61c121fd422056d9f87f4",
+    "scripts/evaluate_system.py": "c67bf938ea0678d5aa8a404e94f59ab91daa0441694b09388f51c955a9d9e94d",
+    "src/legal_contract_assistant/__init__.py": "aa1869b2b0adb1e5d64c8cc8149ba565a284e71be63fac8c1283922b1ecada08",
+    "src/legal_contract_assistant/contract_review.py": "26d00d846fb88b970455a2dbab452a6e09da76ab2d18e0a89052e8a2083e2a26",
+    "src/legal_contract_assistant/data/__init__.py": "8308d0e8e8f7b160ef92be8b681c6669f3fa6666c9ebfefdb983a26417062374",
+    "src/legal_contract_assistant/data/contract_scope_seed.json": "d1532368d053a847be9125f71c243ff666c8df25ce0b8f59b630a891e41d3491",
+    "src/legal_contract_assistant/data/contract_statutes_seed.json": "211f5bf6da67994dc06c78a14b3514498e9ef376e34ccd7340452253e6935d92",
+    "src/legal_contract_assistant/data/contract_terms_seed.json": "d713df6d06c3c731184a069f7c048611a138a025dcf96e4d588a2f814984bc73",
+    "src/legal_contract_assistant/data/llm_checklist_seed.json": "8b47fe233ea5db98bb13c8782b0df331e8be11e6f6658c880d9eab22b734dbfa",
+    "src/legal_contract_assistant/data/official_statutes.json": "5754c96c47bfe551390864217d8c2d14cc754194465ffc4f35328e569eb3e37f",
+    "src/legal_contract_assistant/data/review_rules_seed.json": "f7660d13d884889e587137e0f8081c189188fc5e0dd2e9075cc248e2b85b53f0",
+    "src/legal_contract_assistant/document_parser.py": "0799296a97c2d74538550f8e9a444a1f28b98e94ac5ad0a646a06da138bca539",
+    "src/legal_contract_assistant/llm.py": "58cb3857783c63a49458988cc9ce0fa27528fdc18597f239076a51b1984587d4",
+    "src/legal_contract_assistant/main.py": "31ea705ac236cf2cd96b3704bc4aaf682fb09bb85b6fab4accbecfb2d1253c64",
+    "src/legal_contract_assistant/mcp_server.py": "5095ffd5aaa47aaaa046085fe0fe672815d8e7dd386585cbe8db710ac55f74a3",
+    "src/legal_contract_assistant/moj_client.py": "31a879f5c98eecb383176e19d6f9a100db43556b775a8176c94c36ff5c168a53",
+    "src/legal_contract_assistant/review_rules.py": "d2c4997b0213323c3c03f1a14ba81f5780cbda25fce1102f5613af9640a5e43c",
+    "src/legal_contract_assistant/statute_cache.py": "87730043ff23e627785775ef309e9d6c64da2d50ae5c6a0b0d89570785e1e408",
+    "src/legal_contract_assistant/statute_lookup.py": "39f10b16f10e71ee4a64fe51ad205aa05c67238d3187a2ceb5c3257ed264865c",
+    "src/legal_contract_assistant/statute_tools.py": "b767ba4a073437acd66931b747ab3253b76b731bbc8107440bd2165c7ad60dac",
+    "src/legal_contract_assistant/statutes.py": "5347ebd05cabb1d14135142af623bca6405dbb98090663115b01ea90efad9bf1",
+    "src/legal_contract_assistant/vector_index.py": "1ac5e73921592b5066f7aad629824fa89c6b226f88474f225c670f32c9502ee6",
+    "src/legal_contract_assistant/web_app.py": "5fc8bf3f5501f6cbc30ad8f8ee585c93ecccc7b282105b267aa21d6625248d0d"
+  }
+}

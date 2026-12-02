@@ -1,0 +1,36 @@
+{
+  "provider": "nvidia",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "prompt": "Reply with exactly OK. Do not add explanation.",
+  "request_body": {
+    "model": "z-ai/glm-5.3-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with exactly OK. Do not add explanation."
+      }
+    ],
+    "max_tokens": 1024,
+    "stream": false
+  },
+  "configured_key_present": true,
+  "http_status": 200,
+  "response_model": "z-ai/glm-5.3-flash",
+  "finish_reason": "stop",
+  "reply": "OK",
+  "usage": {
+    "prompt_tokens": 22,
+    "completion_tokens": 63,
+    "total_tokens": 85,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 61
+    }
+  },
+  "success": true,
+  "matches_requested_reply": true,
+  "seconds": 13.798
+}

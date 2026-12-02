@@ -1,0 +1,102 @@
+{
+  "gemini": {
+    "wrongly_dismissed": [
+      "loan_05"
+    ],
+    "correctly_dismissed": [
+      "H-lease-2"
+    ],
+    "correctly_kept": [
+      "H-lease-1",
+      "H-labor-1",
+      "H-mandate-3"
+    ],
+    "kept_false_alarm": [
+      "H-work-7"
+    ],
+    "unstable": [
+      "H-work-9",
+      "H-sale-3"
+    ],
+    "unparsed": [
+      "H-lease-4",
+      "H-work-2"
+    ]
+  },
+  "nvidia": {
+    "wrongly_dismissed": [],
+    "correctly_dismissed": [],
+    "correctly_kept": [
+      "loan_05",
+      "H-lease-1",
+      "H-labor-1",
+      "H-work-2",
+      "H-mandate-3"
+    ],
+    "kept_false_alarm": [
+      "H-lease-2",
+      "H-work-7",
+      "H-work-9"
+    ],
+    "unstable": [
+      "H-sale-3"
+    ],
+    "unparsed": [
+      "H-lease-4"
+    ]
+  },
+  "execution": {
+    "gemini": {
+      "folder": "20261201-201111-gemini-flash-latest",
+      "model": "gemini-flash-latest",
+      "reports": 20,
+      "errors": 0,
+      "empty": 0,
+      "requests": 20,
+      "api_seconds": 591.43,
+      "mean_api_seconds": 29.571499999999997,
+      "configured_clauses": [
+        "H-lease-2",
+        "H-lease-4",
+        "H-work-7",
+        "H-work-9",
+        "H-lease-1",
+        "H-work-2",
+        "H-labor-1",
+        "H-sale-3",
+        "H-mandate-3",
+        "loan_05"
+      ],
+      "runs": 2,
+      "reasoning_effort": null,
+      "timeout_seconds": 120
+    },
+    "nvidia": {
+      "folder": "20261201-202120-z-ai_glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "reports": 20,
+      "errors": 0,
+      "empty": 0,
+      "requests": 20,
+      "api_seconds": 1597.0500000000002,
+      "mean_api_seconds": 79.8525,
+      "configured_clauses": [
+        "H-lease-2",
+        "H-lease-4",
+        "H-work-7",
+        "H-work-9",
+        "H-lease-1",
+        "H-work-2",
+        "H-labor-1",
+        "H-sale-3",
+        "H-mandate-3",
+        "loan_05"
+      ],
+      "runs": 2,
+      "reasoning_effort": "low",
+      "timeout_seconds": 240
+    }
+  },
+  "report_count": 112,
+  "successful_api_requests": 113
+}

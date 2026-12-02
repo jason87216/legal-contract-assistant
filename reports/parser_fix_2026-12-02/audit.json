@@ -1,0 +1,1380 @@
+{
+  "items": [
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_01__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_01__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_11__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_11__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_11__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_21__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_21__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/sale_21__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_01__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_01__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_11__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_11__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_11__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__1.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__2.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__3.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/lease_21__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_medium_warranty_period_short_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_medium_warranty_period_short_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_medium_warranty_period_short_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/mandate_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/mandate_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/mandate_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_gemini_first",
+      "source": "reports/llm_eval/20261201-011258-gemini-flash-latest/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_01__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_01__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_11__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_11__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_11__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__1.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__2.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__3.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/lease_21__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "如乙方未依約定期限清償本金或利息，經甲方書面催告仍未給付者，應就逾期未還本金部分按年利率百分之六計付遲延利息，並賠償甲方因催告及追償所生之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "unparsed",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方屆期未依限返還本金者，經甲方催告後，應就逾期未還金額按年利率百分之八計付遲延利息並負實際損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/mandate_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/mandate_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/mandate_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_01__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_01__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_11__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_11__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_11__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_21__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_21__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/sale_21__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_clean_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_clean_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前，甲方得隨時以書面通知終止本契約，但應按乙方已完成之工作比例給付報酬，並賠償乙方因契約終止所生之必要支出與實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_medium_warranty_period_short_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_medium_warranty_period_short_1__pipeline__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/work_risk_work_medium_warranty_period_short_1__pipeline__3.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止契約，但須給付已完成比例之報酬並賠償乙方因終止所生之損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/lease_21__pipeline__1.json",
+      "rule_id": "lease_high_deposit_forfeit",
+      "excerpt": "第三條修正：押金不論任何原因均不退還，乙方不得請求扣抵租金或返還。",
+      "theme": "押金不退還或得沒收",
+      "before": "risk",
+      "expected": "risk",
+      "after": "risk"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/lease_21__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "可歸責於一方致他方受損害者，仍得依法請求賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/loan_risk_loan_medium_early_repayment_barred_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如遲延給付利息或本金，經甲方催告仍未給付者，就逾期部分按年利率百分之十四計付遲延利息並賠償實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/mandate_clean_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "惟如於不利他方之時期終止且無可歸責於他方之事由者，應負損害賠償責任。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/sale_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020947-nvidia-z-ai_glm-5.3-flash/raw/work_risk_work_high_defect_liability_excluded_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "工作完成前甲方得終止本契約，但應按已完成比例給付報酬並賠償乙方因終止所受之實際損害。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": "low",
+      "after": "low"
+    },
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020453-nvidia-z-ai_glm-5.3-flash/raw/sale_01__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "任一方遲延履行主要義務，經他方定七日以上期限催告仍未履行者，他方得解除契約並請求損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "unparsed",
+      "expected": "unparsed",
+      "after": "unparsed"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-labor-1__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本人若違反本同意書之任一規定，將造成公司重大損害，就尚未完全履行久任期間期滿之久任獎金，本人除應支付相當於獎金全額之賠償金外，另應加付一倍獎金全額之金額做為懲罰性違約金，如有不足，公司並得向本人求償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-labor-1__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本人若違反本同意書之任一規定，將造成公司重大損害，就尚未完全履行久任期間期滿之久任獎金，本人除應支付相當於獎金全額之賠償金外，另應加付一倍獎金全額之金額做為懲罰性違約金，如有不足，公司並得向本人求償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-1__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本契約因可歸責於承租人之事由而提前終止時，承租人並應給付相當於未到期租金總額之違約金予出租人及終止前12期平均計張費用六倍金額或未到期計張基本費總額（孰高者為準）之違約金予供應商。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-1__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本契約因可歸責於承租人之事由而提前終止時，承租人並應給付相當於未到期租金總額之違約金予出租人及終止前12期平均計張費用六倍金額或未到期計張基本費總額（孰高者為準）之違約金予供應商。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-2__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "承租人遲延給付租金或計張費用，應自原應付款日次日起至實際付款日止按日以年息8%加計遲延利息。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-2__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "承租人遲延給付租金或計張費用，應自原應付款日次日起至實際付款日止按日以年息8%加計遲延利息。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "unparsed",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-mandate-3__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "委託人如有於委託期間內，自行將本契約不動產標的物出售或另行委託第三方仲介銷售者，視為受託人已完成委託銷售義務，委託人仍應一次支付受託人銷售總價4%之違約金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-mandate-3__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "委託人如有於委託期間內，自行將本契約不動產標的物出售或另行委託第三方仲介銷售者，視為受託人已完成委託銷售義務，委託人仍應一次支付受託人銷售總價4%之違約金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-sale-3__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "…如屆最後期限出賣人仍不能點交時，出賣人應自最後期限之次日起算，每逾1日按買賣總價金萬分之二計付違約金賠償買受人，如逾15日出賣人仍不能點交，再經買受人定期間催告仍不履行時，買受人有權解除本約。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-sale-3__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "…如屆最後期限出賣人仍不能點交時，出賣人應自最後期限之次日起算，每逾1日按買賣總價金萬分之二計付違約金賠償買受人，如逾15日出賣人仍不能點交，再經買受人定期間催告仍不履行時，買受人有權解除本約。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "unparsed",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-7__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "倘若乙方違反本合約第四條第一項至第四條第六項、第五條第二項、第八條及第九條任一約定，乙方應負違約責任且視嚴重情形給付甲方不超過新臺幣伍拾萬元之懲罰性違約金，並賠償甲方因此所受之一切損失，包含但不限於商譽損失、和解金額、法院判決甲方應賠償之金…",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-7__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "倘若乙方違反本合約第四條第一項至第四條第六項、第五條第二項、第八條及第九條任一約定，乙方應負違約責任且視嚴重情形給付甲方不超過新臺幣伍拾萬元之懲罰性違約金，並賠償甲方因此所受之一切損失，包含但不限於商譽損失、和解金額、法院判決甲方應賠償之金…",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-9__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "除因不可抗力之因素及本合約之其他規定外，任一方如有違反本合約之約定者，未違約方應定十四天之補正期間並通知違約方補正，倘違約方逾期未予補正或不能補正者，守約方除得逕行終止本合約外，並得要求違約方賠償因違約行為所生之損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-9__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "除因不可抗力之因素及本合約之其他規定外，任一方如有違反本合約之約定者，未違約方應定十四天之補正期間並通知違約方補正，倘違約方逾期未予補正或不能補正者，守約方除得逕行終止本合約外，並得要求違約方賠償因違約行為所生之損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/tuning__loan_05__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "逾期在6個月以內者按約定利率10%、逾期超過6個月部分按約定利率20%計付違約金，最高得連續收取9期。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/tuning__loan_05__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "逾期在6個月以內者按約定利率10%、逾期超過6個月部分按約定利率20%計付違約金，最高得連續收取9期。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-labor-1__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本人若違反本同意書之任一規定，將造成公司重大損害，就尚未完全履行久任期間期滿之久任獎金，本人除應支付相當於獎金全額之賠償金外，另應加付一倍獎金全額之金額做為懲罰性違約金，如有不足，公司並得向本人求償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-labor-1__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本人若違反本同意書之任一規定，將造成公司重大損害，就尚未完全履行久任期間期滿之久任獎金，本人除應支付相當於獎金全額之賠償金外，另應加付一倍獎金全額之金額做為懲罰性違約金，如有不足，公司並得向本人求償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-1__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本契約因可歸責於承租人之事由而提前終止時，承租人並應給付相當於未到期租金總額之違約金予出租人及終止前12期平均計張費用六倍金額或未到期計張基本費總額（孰高者為準）之違約金予供應商。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-1__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "本契約因可歸責於承租人之事由而提前終止時，承租人並應給付相當於未到期租金總額之違約金予出租人及終止前12期平均計張費用六倍金額或未到期計張基本費總額（孰高者為準）之違約金予供應商。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-2__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "承租人遲延給付租金或計張費用，應自原應付款日次日起至實際付款日止按日以年息8%加計遲延利息。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-2__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "承租人遲延給付租金或計張費用，應自原應付款日次日起至實際付款日止按日以年息8%加計遲延利息。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "unparsed",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-mandate-3__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "委託人如有於委託期間內，自行將本契約不動產標的物出售或另行委託第三方仲介銷售者，視為受託人已完成委託銷售義務，委託人仍應一次支付受託人銷售總價4%之違約金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-mandate-3__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "委託人如有於委託期間內，自行將本契約不動產標的物出售或另行委託第三方仲介銷售者，視為受託人已完成委託銷售義務，委託人仍應一次支付受託人銷售總價4%之違約金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-sale-3__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "…如屆最後期限出賣人仍不能點交時，出賣人應自最後期限之次日起算，每逾1日按買賣總價金萬分之二計付違約金賠償買受人，如逾15日出賣人仍不能點交，再經買受人定期間催告仍不履行時，買受人有權解除本約。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-sale-3__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "…如屆最後期限出賣人仍不能點交時，出賣人應自最後期限之次日起算，每逾1日按買賣總價金萬分之二計付違約金賠償買受人，如逾15日出賣人仍不能點交，再經買受人定期間催告仍不履行時，買受人有權解除本約。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-2__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-2__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-7__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "倘若乙方違反本合約第四條第一項至第四條第六項、第五條第二項、第八條及第九條任一約定，乙方應負違約責任且視嚴重情形給付甲方不超過新臺幣伍拾萬元之懲罰性違約金，並賠償甲方因此所受之一切損失，包含但不限於商譽損失、和解金額、法院判決甲方應賠償之金…",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-7__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "倘若乙方違反本合約第四條第一項至第四條第六項、第五條第二項、第八條及第九條任一約定，乙方應負違約責任且視嚴重情形給付甲方不超過新臺幣伍拾萬元之懲罰性違約金，並賠償甲方因此所受之一切損失，包含但不限於商譽損失、和解金額、法院判決甲方應賠償之金…",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-9__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "除因不可抗力之因素及本合約之其他規定外，任一方如有違反本合約之約定者，未違約方應定十四天之補正期間並通知違約方補正，倘違約方逾期未予補正或不能補正者，守約方除得逕行終止本合約外，並得要求違約方賠償因違約行為所生之損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-work-9__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "除因不可抗力之因素及本合約之其他規定外，任一方如有違反本合約之約定者，未違約方應定十四天之補正期間並通知違約方補正，倘違約方逾期未予補正或不能補正者，守約方除得逕行終止本合約外，並得要求違約方賠償因違約行為所生之損害賠償。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/tuning__loan_05__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "逾期在6個月以內者按約定利率10%、逾期超過6個月部分按約定利率20%計付違約金，最高得連續收取9期。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/tuning__loan_05__2.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "逾期在6個月以內者按約定利率10%、逾期超過6個月部分按約定利率20%計付違約金，最高得連續收取9期。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "low",
+      "expected": null,
+      "after": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261202-002653-gemini-flash-latest/raw/heldout__H-work-2__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261202-002823-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__1.json",
+      "rule_id": "shared_high_penalty",
+      "excerpt": "依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。",
+      "theme": "約定違約金、賠償、罰款、沒收或遲延利息",
+      "before": "risk",
+      "expected": null,
+      "after": "risk"
+    }
+  ],
+  "manual_items": 91,
+  "manual_mismatches": [],
+  "changes": [
+    {
+      "collection": "manual_comparison",
+      "source": "reports/model_comparison_2026-12/20261201-020455-gemini-gemini-3.8-flash/raw/loan_risk_loan_high_interest_deducted_upfront_1__pipeline__1.json",
+      "rule_id": "shared_high_penalty",
+      "before": "unparsed",
+      "after": "low",
+      "expected": "low"
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-lease-4__1.json",
+      "rule_id": "shared_high_penalty",
+      "before": "unparsed",
+      "after": "low",
+      "expected": null
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-201111-gemini-flash-latest/raw/heldout__H-work-2__2.json",
+      "rule_id": "shared_high_penalty",
+      "before": "unparsed",
+      "after": "risk",
+      "expected": null
+    },
+    {
+      "collection": "system",
+      "source": "reports/system_eval/20261201-202120-z-ai_glm-5.3-flash/raw/heldout__H-lease-4__2.json",
+      "rule_id": "shared_high_penalty",
+      "before": "unparsed",
+      "after": "risk",
+      "expected": null
+    }
+  ]
+}

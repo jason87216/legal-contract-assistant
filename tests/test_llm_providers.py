@@ -88,7 +88,8 @@ def test_gemini_provider_posts_generate_content_payload(monkeypatch) -> None:
     assert captured["url"].startswith(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     )
-    assert "key=test-key" in captured["url"]
+    assert "test-key" not in captured["url"]  # keys in URLs leak into error messages and logs
+    assert captured["headers"]["x-goog-api-key"] == "test-key"
     assert captured["headers"]["Content-Type"] == "application/json"
     assert captured["body"]["generationConfig"]["maxOutputTokens"] == 8192
     assert captured["body"]["contents"][0]["role"] == "user"
@@ -272,9 +273,11 @@ def test_anthropic_provider_handles_native_tool_calling(monkeypatch) -> None:
 
 def test_gemini_provider_handles_native_tool_calling(monkeypatch) -> None:
     calls = []
+    requests = []
 
     def fake_post_json(url, headers, body):  # noqa: ANN001
         calls.append(body)
+        requests.append((url, headers))
         if len(calls) == 1:
             return {
                 "candidates": [
@@ -313,6 +316,7 @@ def test_gemini_provider_handles_native_tool_calling(monkeypatch) -> None:
     report = provider.generate_report(_context())
 
     assert report == "gemini final report"
+    assert all("test-key" not in url and headers["x-goog-api-key"] == "test-key" for url, headers in requests)
     assert calls[0]["tools"][0]["functionDeclarations"]
     assert "functionResponse" in calls[1]["contents"][-1]["parts"][0]
     assert tool_runner.calls[-1] == ("search_statutes", {"query": "repair", "contract_mode": "lease"})
@@ -343,3 +347,22 @@ def test_gemini_provider_runs_required_statute_search_even_without_model_tool_ca
     assert report == "gemini final report without function call"
     assert tool_runner.calls[0][0] == "search_statutes"
     assert provider.last_tool_call_count == 1
+
+
+def test_post_json_error_does_not_echo_url_query(monkeypatch) -> None:
+    from urllib.error import URLError
+
+    import pytest
+
+    from src.legal_contract_assistant import llm
+
+    def fail(request, timeout):  # noqa: ANN001
+        raise URLError("rate limited")
+
+    monkeypatch.setattr(llm, "urlopen", fail)
+
+    with pytest.raises(RuntimeError) as error:
+        llm._post_json("https://example.test/v1/models?key=secret-value", headers={}, body={})
+
+    assert "secret-value" not in str(error.value)
+    assert "https://example.test/v1/models" in str(error.value)

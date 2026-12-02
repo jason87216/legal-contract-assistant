@@ -61,8 +61,11 @@ def evaluate_judgments(path: Path = CLAUSES) -> dict[str, Any]:
             outcome = "not_scored"
         elif clause["label"] == "risk":
             outcome = "caught" if expected & set(fired) else "missed"
+        elif not fired:
+            outcome = "clean"
         else:
-            outcome = "false_alarm" if fired else "clean"
+            # llm_review rules only flag wording for the model to judge.
+            outcome = "llm_review" if all(rule.llm_review for rule in fired.values()) else "false_alarm"
         rows.append({
             "id": clause["id"],
             "contract_type": clause["contract_type"],
@@ -70,6 +73,7 @@ def evaluate_judgments(path: Path = CLAUSES) -> dict[str, Any]:
             "outcome": outcome,
             "expected": sorted(expected),
             "fired": sorted(fired),
+            "fired_llm_review": sorted(rid for rid, rule in fired.items() if rule.llm_review),
             "court_articles": sorted(court),
             "court_covered": sorted(court & basis),
             "clause": clause["clause"],
@@ -89,14 +93,16 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "risk_caught": count("risk", "caught", t),
             "risk_scored": count("risk", "caught", t) + count("risk", "missed", t),
             "normal_false_alarm": count("normal", "false_alarm", t),
-            "normal_scored": count("normal", "false_alarm", t) + count("normal", "clean", t),
+            "normal_scored": count("normal", "false_alarm", t) + count("normal", "clean", t)
+            + count("normal", "llm_review", t),
         }
         for t in types
     }
     caught = [r for r in rows if r["outcome"] == "caught" and r["court_articles"]]
     court_total = sum(len(r["court_articles"]) for r in caught)
     court_hit = sum(len(r["court_covered"]) for r in caught)
-    fired_total = sum(len(r["fired"]) for r in rows if r["outcome"] in ("caught", "missed", "false_alarm", "clean"))
+    fired_total = sum(len(r["fired"]) for r in rows
+                      if r["outcome"] in ("caught", "missed", "false_alarm", "clean", "llm_review"))
     fired_expected = sum(len(set(r["fired"]) & set(r["expected"])) for r in rows if r["label"] == "risk")
     return {
         "per_type": per_type,
@@ -109,6 +115,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "court_articles": court_total,
         "court_articles_covered": court_hit,
         "not_scored": sum(1 for r in rows if r["outcome"] == "not_scored"),
+        "normal_llm_review": sum(1 for r in rows if r["outcome"] == "llm_review"),
     }
 
 
@@ -116,17 +123,25 @@ def _ratio(a: int, b: int) -> str:
     return f"{a}/{b}（{a / b:.0%}）" if b else "—"
 
 
-def to_markdown(result: dict[str, Any]) -> str:
+TUNING_NOTE = "判決書引述的條款逐條跑規則。標註由 Claude Code 完成、使用者已審核；審核後依這批條款調整過規則，屬調整集，不是未見過的測試集。"
+HELDOUT_NOTE = ("判決書引述的條款逐條跑規則。這批原是保留的測試集：標註由 Claude Code 擬、使用者審核確認後才第一次跑規則，"
+                "預期規則也在跑規則前依規則主題指定（2026-11-30，第一次：風險抓到 10/19、正常誤報 1/12）。"
+                "第一次計分後，使用者改了 4 條標註，並決定違約金、賠償、沒收、遲延利息類條款改由 LLM 判斷，規則跟著改；"
+                "所以這份分數已不是規則在未見過資料上的表現。")
+
+
+def to_markdown(result: dict[str, Any], heldout: bool = False) -> str:
     s = result["summary"]
     out = [
-        "# 判決條款評測",
+        "# 判決條款評測（保留測試集）" if heldout else "# 判決條款評測",
         "",
-        "判決書引述的條款逐條跑規則。標註由 Claude Code 完成、使用者已審核；審核後依這批條款調整過規則，屬調整集，不是未見過的測試集。",
+        HELDOUT_NOTE if heldout else TUNING_NOTE,
         "",
         "| 指標 | 結果 |",
         "| --- | --- |",
         f"| 風險條款被抓到（預期規則有觸發） | {_ratio(s['risk_caught'], s['risk_scored'])} |",
         f"| 正常條款誤報（任一規則觸發） | {_ratio(s['normal_false_alarm'], s['normal_scored'])} |",
+        f"| 正常條款只被交 LLM 判斷的規則標出（不算誤報；沒有 LLM 時列為風險） | {s['normal_llm_review']} 條 |",
         f"| 觸發的規則中屬於預期規則 | {_ratio(s['rule_hits_expected'], s['rule_hits'])} |",
         f"| 抓到的風險條款：法院適用條文被規則法條涵蓋 | {_ratio(s['court_articles_covered'], s['court_articles'])} |",
         f"| 不計分（交給 LLM 檢查或使用者決定不計） | {s['not_scored']} 條 |",
@@ -136,14 +151,24 @@ def to_markdown(result: dict[str, Any]) -> str:
     ]
     for ctype, v in s["per_type"].items():
         out.append(f"| {ctype} | {_ratio(v['risk_caught'], v['risk_scored'])} | {_ratio(v['normal_false_alarm'], v['normal_scored'])} |")
-    labels = {"missed": "漏抓", "false_alarm": "誤報", "caught": "抓到", "clean": "正常", "not_scored": "不計分"}
-    out += ["", "## 逐條結果", "", "| 條款 | 標註 | 結果 | 預期規則 | 觸發規則 | 法院條文（規則涵蓋） |", "| --- | --- | --- | --- | --- | --- |"]
+    labels = {"missed": "漏抓", "false_alarm": "誤報", "caught": "抓到", "clean": "正常", "not_scored": "不計分",
+              "llm_review": "標出交 LLM"}
+    out += [
+        "",
+        "## 逐條結果",
+        "",
+        "觸發規則後面有 * 的只負責標出用詞，由 LLM 依上下文判斷；正常條款只被這類規則標出時記為「標出交 LLM」，不算誤報。沒有 LLM 時，產品照規則把它們列為風險。",
+        "",
+        "| 條款 | 標註 | 結果 | 預期規則 | 觸發規則 | 法院條文（規則涵蓋） |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
     for r in result["rows"]:
         court = "、".join(f"{law}§{no}" + ("✓" if [law, no] in [list(c) for c in r["court_covered"]] else "")
                          for law, no in r["court_articles"]) or "—"
+        fired = "、".join(rid + ("*" if rid in r["fired_llm_review"] else "") for rid in r["fired"])
         out.append(
             f"| {r['id']} | {r['label']} | {labels[r['outcome']]} | {'、'.join(r['expected']) or '—'} "
-            f"| {'、'.join(r['fired']) or '—'} | {court} |"
+            f"| {fired or '—'} | {court} |"
         )
     problems = [r for r in result["rows"] if r["outcome"] in ("missed", "false_alarm")]
     if problems:
@@ -158,8 +183,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--clauses", default=str(CLAUSES))
     parser.add_argument("--out", default=str(ROOT / "reports" / "judgment_clauses.md"))
+    parser.add_argument("--heldout", action="store_true",
+                        help="label the report as the held-out test set (eval/judgment_heldout.jsonl)")
     args = parser.parse_args()
-    markdown = to_markdown(evaluate_judgments(Path(args.clauses)))
+    markdown = to_markdown(evaluate_judgments(Path(args.clauses)), heldout=args.heldout)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(markdown, encoding="utf-8")
     print(markdown)

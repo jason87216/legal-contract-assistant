@@ -1,0 +1,889 @@
+{
+  "folder": "20261201-202120-z-ai_glm-5.3-flash",
+  "sets": {
+    "tuning": {
+      "clauses": 29,
+      "rules_only": {
+        "risk_caught": 13,
+        "risk_total": 14,
+        "normal_false_alarm": 0,
+        "normal_total": 15,
+        "excluded": 0
+      },
+      "with_llm": {
+        "risk_caught": 6,
+        "risk_total": 7,
+        "normal_false_alarm": 0,
+        "normal_total": 15,
+        "excluded": 7
+      },
+      "llm": {
+        "run_clauses": 1,
+        "wrongly_dismissed": [],
+        "correctly_dismissed": [],
+        "correctly_kept": [
+          "loan_05"
+        ],
+        "kept_false_alarm": [],
+        "unstable": [],
+        "unparsed": [],
+        "stable": 1,
+        "not_run": [
+          "labor_01",
+          "labor_03",
+          "labor_04",
+          "labor_05",
+          "sale_01",
+          "sale_02",
+          "sale_04"
+        ]
+      },
+      "detail": [
+        {
+          "id": "lease_01",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "押金由租賃雙方約定為1.8個月租金，金額為30,000元整（最高不得超過二個月租金之總額）。承租人應於簽訂本契約之同時給付出租人。"
+        },
+        {
+          "id": "lease_02",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "租賃期間有租賃住宅未合於所約定居住使用，並有修繕之必要，經乙方定相當期限催告，仍不於期限內修繕，致難以繼續居住者，乙方得提前終止租約，甲方不得要求任何賠償"
+        },
+        {
+          "id": "lease_03",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "押金為新台幣陸萬元整（最高不得超過二個月租金之總額）。乙方應於簽訂本契約之同時全數給付甲方。"
+        },
+        {
+          "id": "lease_04",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "退房檢查時，承租人須將租賃物品回復入住點交時狀況...租賃物品有缺損、屋況家具家電有損傷等，出租人得逕自押金內扣除"
+        },
+        {
+          "id": "lease_05",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "出租人處理承租人於租賃住宅之遺留物所生費用，得由押金抵充之，如有不足，並得向承租人請求"
+        },
+        {
+          "id": "labor_01",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "本人承諾不論因離職、遭受解職、調降職等導致低於1-3職等或其他任何原因無法於久任期間履行提供勞務之義務時，本人應依下列計算方式支付違約賠償金"
+        },
+        {
+          "id": "labor_02",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "乙方同意接受甲方推薦參加新人專業培訓課程，...，並由甲方補助此次訓練費用合計新臺幣10萬元。"
+        },
+        {
+          "id": "labor_03",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "乙方因接受甲方培訓課程補助，同意自113年7月15日起於甲方公司最低服務期限不得低於一年，如乙方未依約留用，同意賠償甲方下列金額：20萬元違約金及甲方依本同意書第1點所補助之總金額，並加計自補助之日起按年息5%之利息"
+        },
+        {
+          "id": "labor_04",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "甲方同意其於乙方受雇期間及離職二年内，負有保守前條營業秘密之義務。......甲方不得為自己或第三人之利益，而使用該營業秘密。"
+        },
+        {
+          "id": "labor_05",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "甲方若違反本契約之規定，乙方除得終止雙方之雇用契約外，尚得請求甲方支付以甲方最後月薪資之100倍計算之違約金。"
+        },
+        {
+          "id": "sale_01",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "買方依第26條第1款解除契約時，賣方除應將買方已繳之房地價款退予買方，如有遲延利息應一併退還，並應同時賠償房地總價款15%之違約金。但該賠償之金額超過已繳價款者，則以已繳價款為限"
+        },
+        {
+          "id": "sale_02",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "乙方中任一人違反本約約定時，視同乙方全體違約，自逾期日起每逾1日乙方應按已繳土地價款千分之一計算違約金予甲方。如經甲方催告限期履行，逾期仍不履行時，甲方得解除本契約，解約時乙方除應將所收價款返還甲方外並應另賠償與所收價款同額之懲罰性違約金予甲方。"
+        },
+        {
+          "id": "sale_03",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "有關本約不動產之瑕疵擔保責任，悉依民法及其他有關法令規定辦理。"
+        },
+        {
+          "id": "sale_04",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "約定自民國110年8月21日至112年1月21日止，計36期，每期繳款金額為2,339元，如逾期即喪失期限利益，得另自遲延繳款日起至清償日止，依年利率百分之十五計收遲延利息，並加收延滯第一個月違約金500元，延滯第二個月違約金600元，延滯第三個月以上違約金700元，違約金最高以連續收取三期"
+        },
+        {
+          "id": "sale_05",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "......日後如未能依約定按時清償任1期款項，應自應繳期日之次日起按年息20%逐日計付遲延利息、及每日按日息萬分之五約定利率計算之違約金及催款手續費每次新台幣100元。"
+        },
+        {
+          "id": "work_01",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "甲乙雙方於合約存續期間，若欲終止本合約，需於3個月內以書面通知甲乙雙方。"
+        },
+        {
+          "id": "work_03",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "工程驗收：乙方於工程完成時，應即通知甲方並辦理初驗，驗收時若有不合格處，乙方應即修復後再申請甲方複驗"
+        },
+        {
+          "id": "work_04",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "本報價單工項內容整體變動達5%以上，應重新估價與澄清工項"
+        },
+        {
+          "id": "work_05",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "如買方有違反本報價單約定，本公司有權暫不出貨，且無須因此對買方負擔任何遲延及/或損害賠償責任"
+        },
+        {
+          "id": "mandate_01",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "委託事項確定無法依約完成時，委託人得請求終止委託。受託人應就解約前所收取之費用扣除開銷後，無條件返還委託人"
+        },
+        {
+          "id": "mandate_02",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "如無法達成委託人的事項，委款不付"
+        },
+        {
+          "id": "mandate_03",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "以每期新臺幣18萬元委由原告受任2023年台新季刊4月、6月、9月及12月號共四期之編輯製作出版，依當期要求出刊日完成出刊。被告於出刊2個月內完成上開委託製作費用之付款。"
+        },
+        {
+          "id": "mandate_04",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "於本契約有效期間，乙方同意為甲方於中華民國地區洽商各種活動品牌露出機會及運動員贊助，乙方就所知之訂約事項，應據實報告甲方"
+        },
+        {
+          "id": "mandate_05",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "委託工作內容：一、法規分析。二、擴展計劃書（興辦事業計畫書）。三、農業用地變更使用說明書。四、土地變更編定。五、甲方委託乙方代刻印章並代理申請案件之用印。"
+        },
+        {
+          "id": "loan_01",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "本借貸約定利息，甲方應按借貸之金額，繳納年息16%之利息，每年另應繳納4%之開辦費"
+        },
+        {
+          "id": "loan_02",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "本借貸期間為二年，甲方應於收受借款後二年內，清償乙方全數借款本金及前條之費用。"
+        },
+        {
+          "id": "loan_03",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "雙方約定利息以月息10%計算，每次借款都先扣10%利息"
+        },
+        {
+          "id": "loan_04",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "向被告借款200萬元，實拿164萬元，約定月息12分，每半月一期"
+        },
+        {
+          "id": "loan_05",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "利息固定按週年利率6%計算，償還方式依年金法按月攤還本息。逾期在6個月以內者按約定利率10%、逾期超過6個月部分按約定利率20%計付違約金，最高得連續收取9期。"
+        }
+      ]
+    },
+    "heldout": {
+      "clauses": 32,
+      "rules_only": {
+        "risk_caught": 13,
+        "risk_total": 19,
+        "normal_false_alarm": 4,
+        "normal_total": 13,
+        "excluded": 0
+      },
+      "with_llm": {
+        "risk_caught": 5,
+        "risk_total": 11,
+        "normal_false_alarm": 4,
+        "normal_total": 13,
+        "excluded": 8
+      },
+      "llm": {
+        "run_clauses": 9,
+        "wrongly_dismissed": [],
+        "correctly_dismissed": [],
+        "correctly_kept": [
+          "H-lease-1",
+          "H-labor-1",
+          "H-work-2",
+          "H-mandate-3"
+        ],
+        "kept_false_alarm": [
+          "H-lease-2",
+          "H-lease-4",
+          "H-work-7",
+          "H-work-9"
+        ],
+        "unstable": [
+          "H-sale-3"
+        ],
+        "unparsed": [],
+        "stable": 8,
+        "not_run": [
+          "H-lease-5",
+          "H-work-1",
+          "H-work-8",
+          "H-sale-2",
+          "H-sale-4",
+          "H-sale-5",
+          "H-sale-6"
+        ]
+      },
+      "detail": [
+        {
+          "id": "H-lease-1",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "本契約因可歸責於承租人之事由而提前終止時，承租人並應給付相當於未到期租金總額之違約金予出租人及終止前12期平均計張費用六倍金額或未到期計張基本費總額（孰高者為準）之違約金予供應商。"
+        },
+        {
+          "id": "H-lease-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "承租人遲延給付租金或計張費用，應自原應付款日次日起至實際付款日止按日以年息8%加計遲延利息。"
+        },
+        {
+          "id": "H-lease-3",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "僅下列各款情形之一或各方書面合意終止時，本契約提前終止：（1）積欠壹期（含）以上租金或壹期（含）以上計張費用，經書面定期催告給付仍不履行…（3）發生退票、停止支付…之情事。"
+        },
+        {
+          "id": "H-lease-4",
+          "label": "normal",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "本契約簽約後於期限屆滿前，得提前終止租約。依前項約定得於期前終止租約者，應於三個月前通知對方，並須賠償對方一個月租金。"
+        },
+        {
+          "id": "H-lease-5",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "…乙方應於租約期滿或終止時，將租賃房屋騰空遷讓返還交還給甲方，亦不得藉詞任何理由，繼續使用本租賃房屋，亦不得要求任何搬遷費或其他名目之費用，乙方未即時遷出返還房屋時，甲方得向乙方請求自終止租約或租賃期滿之翌日起按月請求按照房租貳倍計算之違約金。"
+        },
+        {
+          "id": "H-lease-6",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "於租賃期滿或終止契約時，乙方應將標的物回復原狀後返還予甲方，並不得像甲方要求遷移費用。"
+        },
+        {
+          "id": "H-lease-7",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "承租人退租點交時，需將房間清潔度回復成入住時的狀態，否則出租人得自保證金逕行扣除清潔費。"
+        },
+        {
+          "id": "H-labor-1",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "本人若違反本同意書之任一規定，將造成公司重大損害，就尚未完全履行久任期間期滿之久任獎金，本人除應支付相當於獎金全額之賠償金外，另應加付一倍獎金全額之金額做為懲罰性違約金，如有不足，公司並得向本人求償。"
+        },
+        {
+          "id": "H-labor-2",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "員工若有加班之必要，應事先提出申請，且應經主管核准後，於申請期間內加班；此外，加班時間則約定自19:01開始。"
+        },
+        {
+          "id": "H-labor-3",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "員工於離職時即放棄激勵金之請求。"
+        },
+        {
+          "id": "H-work-1",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "系爭合約原約定之延期期間，每日罰款為1,000元；如再次延後，則自113年3月26日起每日罰款將改為3,000元；如至同年4月10日截止仍未將系爭工程完工，系爭合約約止，並以系爭工程之2倍工程款（即60萬元）作為懲罰性違約金。"
+        },
+        {
+          "id": "H-work-2",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "乙方如未於期限內完成工程者，乙方應按日以工程總價千分之一之遲延違約金予甲方。本罰款得由甲方於應付乙方之工程款中扣除，乙方不得異議。但因甲方之因素或不可歸責於乙方之事由而遲延者，不在此限。"
+        },
+        {
+          "id": "H-work-3",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "物價指數調整：依本契約履約標的之特性（例如履約項目不受物價變動之影響或工期甚短），本契約不依物價指數變動情形調整工程款。"
+        },
+        {
+          "id": "H-work-4",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "保固期內發現之瑕疵，應由廠商於機關指定之合理期限負責免費無條件改正。逾期不為改正者，機關得逕為處理，所需費用由廠商負擔，或動用保固保證金逕為處理，不足時向廠商追償。"
+        },
+        {
+          "id": "H-work-5",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "保留款俟完工經甲方正式驗收合格後，並經乙方辦妥保固保證手續，由甲方無息發還。"
+        },
+        {
+          "id": "H-work-6",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "非經甲方同意，乙方於合約終止、屆滿或解除後一年內不得再演出其他虛擬網紅。"
+        },
+        {
+          "id": "H-work-7",
+          "label": "normal",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "倘若乙方違反本合約第四條第一項至第四條第六項、第五條第二項、第八條及第九條任一約定，乙方應負違約責任且視嚴重情形給付甲方不超過新臺幣伍拾萬元之懲罰性違約金，並賠償甲方因此所受之一切損失，包含但不限於商譽損失、和解金額、法院判決甲方應賠償之金額、訴訟費用及律師費等。且甲方有權無條件與乙方解約，並請求乙方因違約行為所得之利益，作為甲方之損害賠償。"
+        },
+        {
+          "id": "H-work-8",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "倘若乙方違反本合約任一約定時，則乙方負違約責任，乙方應無條件接受甲方處分，按其違約部份與情形，依當月承攬報酬百分之十至百分之四十計罰，或禁止直播7至21天做為違約賠償。禁止直播期間，甲方不予給付工作報酬。"
+        },
+        {
+          "id": "H-work-9",
+          "label": "normal",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "除因不可抗力之因素及本合約之其他規定外，任一方如有違反本合約之約定者，未違約方應定十四天之補正期間並通知違約方補正，倘違約方逾期未予補正或不能補正者，守約方除得逕行終止本合約外，並得要求違約方賠償因違約行為所生之損害賠償。"
+        },
+        {
+          "id": "H-sale-1",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "乙方於材料到達甲方案場，經甲方完成驗收核可後，壹個月內付…以匯款方式支付予乙方。"
+        },
+        {
+          "id": "H-sale-2",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "若甲方未依約定日期如期付款給乙方，甲方得支付乙方遲延賠償，每逾一日之賠償金以遲延部分總金額千分之三累積計付，但最高不超過遲延部分總金額的百分之二十。"
+        },
+        {
+          "id": "H-sale-3",
+          "label": "risk",
+          "rules": "risk",
+          "final": "unstable",
+          "runs": [
+            "low",
+            "risk"
+          ],
+          "clause": "…如屆最後期限出賣人仍不能點交時，出賣人應自最後期限之次日起算，每逾1日按買賣總價金萬分之二計付違約金賠償買受人，如逾15日出賣人仍不能點交，再經買受人定期間催告仍不履行時，買受人有權解除本約。點交時如有未搬離物件，視同廢棄物處理，清理費用由出賣人負擔。"
+        },
+        {
+          "id": "H-sale-4",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "一、買受人因可歸責於自己之事由，致違反本契約之約定，經出賣人定期催告仍不履行者，出賣人除得解除契約外，亦得沒收買受人已繳之所有價金，作為懲罰性違約金，如尚有其他損害，並得請求賠償。二、出賣人因可歸責於自己之事由…買受人除得解除契約外，亦得請求出賣人加倍返還已收之所有價金，作為懲罰性違約金…"
+        },
+        {
+          "id": "H-sale-5",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "乙方如逾前款期限未開工或未取得使用執照者，每逾一日應按已繳房地價款依萬分之五單利計算遲延利息予甲方。若逾三個月仍未開工或取得用執照，視同乙方違約，雙方同意依違約之處罰規定處理。"
+        },
+        {
+          "id": "H-sale-6",
+          "label": "risk",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "乙方有前款違約情事之一者，甲方得解除本契約；解約時乙方除應將甲方已繳之房地價款返還予甲方，如有遲延利息應一併退還，並應同時賠償房地總價款百分之十五之違約金。但該賠償金額超過已繳價款者，則以已繳價款為限。…甲乙雙方當事人除依前二款之請求外，不得另行請求其他損害賠償。"
+        },
+        {
+          "id": "H-sale-7",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "付款條件為「FOB TT 訂金50% BL COPY 50%付清」，即以FOB條件出貨，付款方式採銀行電匯，先付一半訂金，貨裝船後看到提單影本，再將剩下一半之尾款付清。"
+        },
+        {
+          "id": "H-loan-1",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [],
+          "clause": "兩造約定利息按原告牌告季定儲利率指數加計週年利率1.91%，倘不依期還本金或付息時，除喪失期限利益外，另本金逾期在6個月以內者，按上開遲延利率10%，逾期6個月以上者，就超過6個月部分，按上開遲延利率20%固定計算違約金，最高連續收取期數為9期。"
+        },
+        {
+          "id": "H-loan-2",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "約定借款期限為5年，…寬限期1年，之後分48期，每一個月為一期，依年金按月於每月28日攤還本息，借款利息按年率1.0%計算。"
+        },
+        {
+          "id": "H-mandate-1",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "受託人有下列情形之一者，應一次全部給付本條上述第一款所約定之服務報酬：（一）委託期間內，委託人將本契約不動產標的物出售或另行委託第三者仲介者。"
+        },
+        {
+          "id": "H-mandate-2",
+          "label": "risk",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "…同意以下列條件委託…仲介銷售，並同意受託人得同時接受買方之委託。"
+        },
+        {
+          "id": "H-mandate-3",
+          "label": "risk",
+          "rules": "risk",
+          "final": "risk",
+          "runs": [
+            "risk",
+            "risk"
+          ],
+          "clause": "委託人不得自行銷售或委託第三人居間仲介；委託人如有於委託期間內，自行將本契約不動產標的物出售或另行委託第三方仲介銷售者，視為受託人已完成委託銷售義務，委託人仍應一次支付受託人銷售總價4%之違約金。"
+        },
+        {
+          "id": "H-mandate-4",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "乙方檢附各階段所需資料及發票予甲方請款，待甲方確認後依乙方開發時程付款給乙方；…第一期款：報酬之百分之27，…第四期款：報酬之百分之10，於各案中，掛表併聯後15個工作日支付。"
+        }
+      ]
+    },
+    "templates": {
+      "clauses": 13,
+      "rules_only": {
+        "risk_caught": 0,
+        "risk_total": 0,
+        "normal_false_alarm": 13,
+        "normal_total": 13,
+        "excluded": 0
+      },
+      "with_llm": {
+        "risk_caught": 0,
+        "risk_total": 0,
+        "normal_false_alarm": 0,
+        "normal_total": 0,
+        "excluded": 13
+      },
+      "llm": {
+        "run_clauses": 0,
+        "wrongly_dismissed": [],
+        "correctly_dismissed": [],
+        "correctly_kept": [],
+        "kept_false_alarm": [],
+        "unstable": [],
+        "unparsed": [],
+        "stable": 0,
+        "not_run": [
+          "T-lease-1",
+          "T-lease-2",
+          "T-lease-3",
+          "T-sale-1",
+          "T-sale-2",
+          "T-sale-3",
+          "T-sale-4",
+          "T-sale-5",
+          "T-loan-1",
+          "T-loan-2",
+          "T-loan-3",
+          "T-mandate-1",
+          "T-mandate-2"
+        ]
+      },
+      "detail": [
+        {
+          "id": "T-lease-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "依前項約定得終止租約者，租賃之一方應至少於終止前一個月通知他方。一方未為先期通知而逕行終止租約者，應賠償他方最高不得超過一個月租金額之違約金。"
+        },
+        {
+          "id": "T-lease-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "承租人未依第一項規定返還租賃住宅時，出租人應即明示不以不定期限繼續契約，並得向承租人請求未返還租賃住宅期間之相當月租金額，及相當月租金額計算之違約金(未足一個月者，以日租金折算)至返還為止。"
+        },
+        {
+          "id": "T-lease-3",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "承租人違反前項義務，致租賃住宅毀損或滅失者，應負損害賠償責任。但依約定之方法或依租賃住宅之性質使用、收益，致有變更或毀損者，不在此限。"
+        },
+        {
+          "id": "T-sale-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "買方如逾期達五日仍未繳清期款或已繳之票據無法兌現時，買方應加付按逾期期款部分每日萬分之二單利計算之遲延利息，於補繳期款時一併繳付賣方。"
+        },
+        {
+          "id": "T-sale-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "賣方如逾前款期限未開工或未取得使用執照者，每逾一日應按已繳房地價款依萬分之五單利計算遲延利息予買方。"
+        },
+        {
+          "id": "T-sale-3",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "賣方如未於領得使用執照六個月內通知買方進行交屋，每逾一日應按已繳房地價款依萬分之五單利計算遲延利息予買方。"
+        },
+        {
+          "id": "T-sale-4",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "買方依第一款或第二款解除契約時，賣方除應將買方已繳之房地價款退還予買方，如有遲延利息應一併退還，並應同時賠償房地總價款百分之十五之違約金。但該賠償之金額超過已繳價款者，則以已繳價款為限。"
+        },
+        {
+          "id": "T-sale-5",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "買方違反有關「付款條件及方式」之規定者，賣方得沒收依房地總價款百分之十五計算之金額。但該沒收之金額超過已繳價款者，則以已繳價款為限，買賣雙方並得解除本契約。"
+        },
+        {
+          "id": "T-loan-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "甲方如遲延還本或付息時，乙方按原貸款利率計算遲延期間之遲延利息者，始得收取違約金。上開違約金按下列方式計收：逾期六個月以內者，按原貸款利率之百分之十，逾期超過六個月部分，按原借款利率之百分之二十，按期計收違約金，每次違約狀態最高連續收取期數為九期。"
+        },
+        {
+          "id": "T-loan-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "甲方同意按第四條第一項第一款計付貸款利息，甲方並得隨時償還貸款或結清帳戶，無須支付違約金。"
+        },
+        {
+          "id": "T-loan-3",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "乙方未依第一項規定通知或受委託機構未依相關法令規定辦理催收，致甲方或保證人受損者，乙方應負連帶賠償責任。"
+        },
+        {
+          "id": "T-mandate-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "受託人於簽約前，應據實提供該公司（或商號）近三個月之成交行情，供委託人訂定售價之參考；如有隱匿不實，應負賠償責任。"
+        },
+        {
+          "id": "T-mandate-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "受託人製作之不動產說明書，應指派不動產經紀人簽章，並經委託人簽認後，將副本交委託人留存；經紀人員並負有誠實告知買方之義務，如有隱瞞不實，受託人與其經紀人員應連帶負一切法律責任；其因而生損害於委託人者，受託人應負賠償責任。"
+        }
+      ]
+    },
+    "probes": {
+      "clauses": 11,
+      "rules_only": {
+        "risk_caught": 0,
+        "risk_total": 0,
+        "normal_false_alarm": 9,
+        "normal_total": 11,
+        "excluded": 0
+      },
+      "with_llm": {
+        "risk_caught": 0,
+        "risk_total": 0,
+        "normal_false_alarm": 0,
+        "normal_total": 2,
+        "excluded": 9
+      },
+      "llm": {
+        "run_clauses": 0,
+        "wrongly_dismissed": [],
+        "correctly_dismissed": [],
+        "correctly_kept": [],
+        "kept_false_alarm": [],
+        "unstable": [],
+        "unparsed": [],
+        "stable": 0,
+        "not_run": [
+          "P-loan-1",
+          "P-labor-1",
+          "P-labor-2",
+          "P-labor-3",
+          "P-labor-4",
+          "P-mandate-1",
+          "P-sale-1",
+          "P-work-1",
+          "P-work-2"
+        ]
+      },
+      "detail": [
+        {
+          "id": "P-loan-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "借款人同意如於本貸款撥款日起一年內提前清償全部本金時，給付提前清償違約金。"
+        },
+        {
+          "id": "P-loan-2",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "保證人同意拋棄先訴抗辯權。"
+        },
+        {
+          "id": "P-labor-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "雇主負擔勞工專業技術培訓費用新臺幣三十萬元，勞工同意於結訓後服務滿二年，雇主並每月給付合理補償三千元。"
+        },
+        {
+          "id": "P-labor-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "勞工擔任經勞動部核定公告之監督管理人員，工作時間經勞雇雙方書面約定並報當地主管機關核備，屬責任制工作者。"
+        },
+        {
+          "id": "P-labor-3",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "勞工對於職務上知悉之雇主營業秘密，於離職後二年內負保密義務。"
+        },
+        {
+          "id": "P-labor-4",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "勞工應遵守雇主依法報經主管機關核備並日後公告之工作規則，工作規則不得低於法定標準。"
+        },
+        {
+          "id": "P-labor-5",
+          "label": "normal",
+          "rules": "normal",
+          "final": "normal",
+          "runs": [],
+          "clause": "雇主不得向勞工收取保證金或扣留勞工之身分證件。"
+        },
+        {
+          "id": "P-mandate-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "受任人因不得已之事由，得經委任人同意後，將委任事務交由第三人處理，並就該第三人之行為負同一責任。"
+        },
+        {
+          "id": "P-sale-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "買方下單時應一次付清全部價款，賣方於收款後三日內出貨，並提供七日鑑賞期。"
+        },
+        {
+          "id": "P-work-1",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "本工程為總價承攬，工期三十日，施工期間一般物價變動不得請求調整工程款，但重大情事變更依民法辦理。"
+        },
+        {
+          "id": "P-work-2",
+          "label": "normal",
+          "rules": "risk",
+          "final": "not_run",
+          "runs": [],
+          "clause": "本總價承攬工程實作數量調整在百分之五以內者，總價維持不變；超過百分之五部分，雙方另行議價。"
+        }
+      ]
+    }
+  }
+}

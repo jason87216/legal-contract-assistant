@@ -1,0 +1,41 @@
+{
+  "_note": "Chosen before the NVIDIA contract pilot: one case per contract type; two low, two medium, two high labels. Original case text and labels unchanged. Expand only if runtime permits.",
+  "cases": [
+    {
+      "source": "testpack",
+      "case_id": "sale_01",
+      "contract_type": "sale",
+      "expected_risk_level": "低風險"
+    },
+    {
+      "source": "testpack",
+      "case_id": "lease_21",
+      "contract_type": "lease",
+      "expected_risk_level": "高風險"
+    },
+    {
+      "source": "testpack",
+      "case_id": "labor_11",
+      "contract_type": "labor",
+      "expected_risk_level": "中風險"
+    },
+    {
+      "source": "generated",
+      "case_id": "work_risk_work_high_defect_liability_excluded_1",
+      "contract_type": "work",
+      "expected_risk_level": "高風險"
+    },
+    {
+      "source": "generated",
+      "case_id": "mandate_clean_1",
+      "contract_type": "mandate",
+      "expected_risk_level": "低風險"
+    },
+    {
+      "source": "generated",
+      "case_id": "loan_risk_loan_medium_early_repayment_barred_1",
+      "contract_type": "loan",
+      "expected_risk_level": "中風險"
+    }
+  ]
+}

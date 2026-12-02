@@ -1,0 +1,42 @@
+{
+  "provider": "gemini",
+  "requested_model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "prompt": "Reply with exactly OK. Do not add explanation.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Reply with exactly OK. Do not add explanation."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 1024
+    }
+  },
+  "configured_key_present": true,
+  "http_status": 200,
+  "response_model": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "reply": "OK",
+  "usage": {
+    "promptTokenCount": 11,
+    "candidatesTokenCount": 1,
+    "totalTokenCount": 96,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 11
+      }
+    ],
+    "thoughtsTokenCount": 84,
+    "serviceTier": "standard"
+  },
+  "success": true,
+  "matches_requested_reply": true,
+  "seconds": 2.516
+}
