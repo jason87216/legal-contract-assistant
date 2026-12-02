@@ -30,7 +30,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\start-gui.ps1
 ```
 
-第一次啟動會自動建立 `.venv` 並安裝 Python 依賴，會花幾分鐘。
+第一次啟動會自動建立 `.venv` 並安裝 Python 依賴，需要網路，會花幾分鐘。之後只有 `requirements.txt` 變更或套件缺漏時才重新安裝，已安裝好的環境可以離線啟動。腳本等後端回應 `/api/health` 才開瀏覽器；60 秒內沒回應會顯示提示，請稍後手動開啟網址。
 
 ## 3. 第一次測試
 

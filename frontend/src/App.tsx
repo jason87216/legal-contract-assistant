@@ -169,8 +169,8 @@ function App() {
       const response = await fetch(`/api/settings/provider/${selectedProvider}`, { method: "DELETE" });
       await updateProvider(response, "API key 清除失敗");
       setStatus("API key 已清除");
-    } catch {
-      setStatus("API key 清除失敗");
+    } catch (error) {
+      setStatus(error instanceof Error ? `API key 清除失敗：${error.message}` : "API key 清除失敗");
     }
   }
 
